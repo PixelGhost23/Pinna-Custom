@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreTransferable
 
 struct DeviceView: View {
     @EnvironmentObject private var buds: BudsController
@@ -85,6 +86,14 @@ struct InfoRow: View {
     }
 }
 
+/// The log plus Bluetooth LE diagnostics, built only when actually shared:
+/// encoding it on every redraw of the Diagnostics screen would cost time.
+struct LogExport: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: { (_: LogExport) in BudsController.shared.exportText })
+    }
+}
+
 /// Connection status and a shareable log for support.
 struct DiagnosticsView: View {
     @EnvironmentObject private var buds: BudsController
@@ -124,12 +133,12 @@ struct DiagnosticsView: View {
                          footer: L("If something doesn't work, send this log. It only contains details about the connection to your earbuds.")) {
                 HStack {
                     Button(copied ? L("Copied") : L("Copy")) {
-                        UIPasteboard.general.string = buds.logText
+                        UIPasteboard.general.string = buds.exportText
                         copied = true
                         Haptics.tap()
                     }
                     .glassButton()
-                    ShareLink(item: buds.logText) { Label(L("Share"), systemImage: "square.and.arrow.up") }
+                    ShareLink(item: LogExport(), preview: SharePreview(L("Log"))) { Label(L("Share"), systemImage: "square.and.arrow.up") }
                         .glassButton()
                     Spacer()
                 }

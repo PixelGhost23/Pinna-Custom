@@ -105,6 +105,10 @@ final class BudsController: NSObject, ObservableObject {
     private var volumeControl: CBCharacteristic?
     private var volumeCounter: UInt8 = 0
     private var batteryRoles: [ObjectIdentifier: Int] = [:]  // 0x010D left, 0x010E right, 0x0110 case
+    /// Diagnostics label of each Battery Service level characteristic, e.g. `180F#1`.
+    private var batteryInstances: [ObjectIdentifier: String] = [:]
+    /// Raw Bluetooth LE record exported with the log; never feeds what is displayed.
+    private var diagnostics = BLEDiagnostics()
     private var merge = BatteryMerge()
     private var advUpdated: Date?
     private var lowBattery = LowBatteryWatch()
@@ -268,6 +272,20 @@ final class BudsController: NSObject, ObservableObject {
         return ([header] + log.map { "[\(f.string(from: $0.date))] \($0.text)" }).joined(separator: "\n")
     }
 
+    /// Raw Bluetooth LE diagnostics since launch, as JSON (format `pinna-ble-diagnostics/1`).
+    var diagnosticsJSON: String {
+        diagnostics.json(context: BLEDiagnostics.Context(
+            app: "\(AppInfo.name) \(AppInfo.version)", model: model.name, modelNumber: modelNumber, firmware: firmware,
+            learnedTokenHex: token.map { BLEDiagnostics.hex([UInt8]($0)) },
+            knownIdentities: knownIDs.map(\.uuidString).sorted(), currentPeripheral: peripheral?.identifier.uuidString))
+    }
+
+    /// What *Copy* and *Share* export: the log followed by the diagnostics.
+    /// *Report on GitHub* keeps sending only the log (it is public and URL-limited).
+    var exportText: String {
+        logText + "\n\n--- Bluetooth LE diagnostics (JSON) ---\n" + diagnosticsJSON
+    }
+
     // MARK: - Internals
 
     private func note(_ text: String) {
@@ -416,6 +434,7 @@ final class BudsController: NSObject, ObservableObject {
         state = .connecting
         connectIssued = Date()
         note("Connecting to \(tag(p))")
+        diagnostics.record(.connecting, peripheral: p.identifier, name: p.name)
         central.connect(p, options: connectOptions)
         startAlternates(except: p.identifier)
     }
@@ -468,6 +487,28 @@ final class BudsController: NSObject, ObservableObject {
         syncLiveActivity()
     }
 
+    /// Keeps Galaxy Buds frames (verified header or the unverified variant) and
+    /// anything our own earbud identities advertise; ignores other devices.
+    /// Nothing is kept while no earbuds are chosen.
+    private func recordAdvertisement(_ p: CBPeripheral, _ a: [String: Any], rssi: Int, manufacturer: Data?,
+                                     verdict: AdvertisementGate.Verdict, hasSelection: Bool) {
+        guard hasSelection else { return }
+        let budsHeader: Bool
+        switch verdict.header {
+        case .verified, .variant: budsHeader = true
+        default: budsHeader = false
+        }
+        let ours = p.identifier == knownID || p.identifier == peripheral?.identifier || knownIDs.contains(p.identifier)
+        guard budsHeader || ours else { return }
+        let serviceData = (a[CBAdvertisementDataServiceDataKey] as? [CBUUID: Data]) ?? [:]
+        let services = (a[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID]) ?? []
+        diagnostics.recordAdvertisement(
+            peripheral: p.identifier, name: (a[CBAdvertisementDataLocalNameKey] as? String) ?? p.name, rssi: rssi,
+            connectable: (a[CBAdvertisementDataIsConnectable] as? NSNumber)?.boolValue, manufacturer: manufacturer,
+            serviceData: Dictionary(uniqueKeysWithValues: serviceData.map { ($0.key.uuidString, $0.value) }),
+            serviceUUIDs: services.map(\.uuidString), verdict: verdict, learnedToken: token)
+    }
+
     /// Starts, updates or ends the battery Live Activity to match the current state.
     func syncLiveActivity() {
         LiveBattery.sync(name: deviceName, battery: battery, connected: state == .ready,
@@ -487,6 +528,7 @@ extension BudsController: CBCentralManagerDelegate {
         p.delegate = self
         state = .connecting
         note("Restored link to \(tag(p)) (\(p.state == .connected ? "connected" : "pending"))")
+        diagnostics.record(.restored, peripheral: p.identifier, name: p.name, detail: p.state == .connected ? "connected" : "pending")
     }
 
     func centralManagerDidUpdateState(_ central: CBCentralManager) {
@@ -526,6 +568,7 @@ extension BudsController: CBCentralManagerDelegate {
             if serviceData[Self.dataPathService] != nil, !knownIDs.contains(p.identifier),
                let ours = deviceName, name == ours {
                 note("Found the other earbud \(tag(p))")
+                diagnostics.record(.otherEarbudFound, peripheral: p.identifier, name: name, bytes: serviceData[Self.dataPathService])
                 rememberIdentity(p.identifier)
             }
             if knownIDs.contains(p.identifier) || p.identifier == knownID {
@@ -542,15 +585,16 @@ extension BudsController: CBCentralManagerDelegate {
             }
         }
         // With no earbuds chosen (after Forget) any Samsung buds nearby would show their battery.
-        guard knownID != nil || peripheral != nil,
-              let data = manufacturer, AdvertisementDecoder.isBudsFrame(data) else { return }
-        let tokens = token.map { [$0] } ?? []
-        guard let decoded = AdvertisementDecoder.decode(data, tokens: tokens), decoded.hasBatteryValues else { return }
-        if token == nil, let t = decoded.token, rssi.intValue > -75 {
+        // The gate takes the same decision as before 1.12.1-custom and names the reason.
+        let hasSelection = knownID != nil || peripheral != nil
+        let verdict = AdvertisementGate.evaluate(manufacturer: manufacturer, hasSelection: hasSelection,
+                                                 learnedToken: token, rssi: rssi.intValue)
+        recordAdvertisement(p, a, rssi: rssi.intValue, manufacturer: manufacturer, verdict: verdict, hasSelection: hasSelection)
+        guard let decoded = verdict.accepted, let data = manufacturer else { return }
+        if let t = verdict.learnToken {
             token = t
             UserDefaults.standard.set(t, forKey: "pinna.adv.token")
         }
-        guard decoded.token == nil || decoded.token == token else { return }
         merge.set(.adv, BatteryMerge.left, decoded.a)
         merge.set(.adv, BatteryMerge.right, decoded.b)
         merge.set(.adv, BatteryMerge.caseRole, decoded.caseLevel)
@@ -584,7 +628,8 @@ extension BudsController: CBCentralManagerDelegate {
         }
         detectModelByName()
         note("Connected to \(tag(p))")
-        rx = nil; batteryRoles.removeAll(); merge.clear(.gatt)
+        diagnostics.record(.connected, peripheral: p.identifier, name: p.name, detail: isAlternate ? "alternate identity answered first" : nil)
+        rx = nil; batteryRoles.removeAll(); batteryInstances.removeAll(); merge.clear(.gatt)
         p.discoverServices([Self.dataPathService, Self.batteryService, Self.deviceInfo, Self.volumeService])
     }
 
@@ -597,6 +642,7 @@ extension BudsController: CBCentralManagerDelegate {
     }
 
     func centralManager(_ central: CBCentralManager, didFailToConnect p: CBPeripheral, error: Error?) {
+        diagnostics.record(.connectFailed, peripheral: p.identifier, name: p.name, detail: error?.localizedDescription)
         guard p.identifier == peripheral?.identifier else { return }
         note("Connection failed: \(error?.localizedDescription ?? "-")")
         retryNotBefore = Date().addingTimeInterval(3)
@@ -605,6 +651,9 @@ extension BudsController: CBCentralManagerDelegate {
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral p: CBPeripheral, error: Error?) {
+        diagnostics.record(.disconnected, peripheral: p.identifier, name: p.name,
+                           detail: [p.identifier == peripheral?.identifier ? "current link" : "not the current link",
+                                    error?.localizedDescription].compactMap { $0 }.joined(separator: ": "))
         guard p.identifier == peripheral?.identifier else { return }
         // A restart we asked for falls through to the reconnect below.
         if restartAfterCancellation == p.identifier { restartAfterCancellation = nil }
@@ -630,6 +679,8 @@ extension BudsController: CBPeripheralDelegate {
     func peripheral(_ p: CBPeripheral, didDiscoverServices error: Error?) {
         guard p.identifier == peripheral?.identifier else { return }   // a dropped attempt or old link
         let services = p.services ?? []
+        diagnostics.record(.services, peripheral: p.identifier, name: p.name,
+                           detail: services.map(\.uuid.uuidString).joined(separator: ", ") + (error.map { " (error: \($0.localizedDescription))" } ?? ""))
         if !services.contains(where: { $0.uuid == Self.dataPathService }) {
             state = .noControlPath
             note("No Samsung data channel on this device")
@@ -648,6 +699,11 @@ extension BudsController: CBPeripheralDelegate {
                 note("Control ready")
                 if UIApplication.shared.applicationState == .background { central.stopScan() }
             case (Self.batteryService, Self.batteryLevel):
+                let n = (p.services ?? []).filter { $0.uuid == Self.batteryService }.firstIndex { $0 === s } ?? -1
+                let instance = "180F#\(n)"
+                batteryInstances[ObjectIdentifier(c)] = instance
+                diagnostics.record(.batteryCharacteristic, peripheral: p.identifier, name: p.name, instance: instance,
+                                   detail: "properties 0x" + String(c.properties.rawValue, radix: 16))
                 p.discoverDescriptors(for: c)
                 p.readValue(for: c)
                 p.setNotifyValue(true, for: c)
@@ -673,6 +729,16 @@ extension BudsController: CBPeripheralDelegate {
     /// 0x010D left, 0x010E right, 0x0110 case.
     func peripheral(_ p: CBPeripheral, didUpdateValueFor d: CBDescriptor, error: Error?) {
         guard p.identifier == peripheral?.identifier else { return }   // a dropped attempt or old link
+        if d.uuid == Self.presentation, let c = d.characteristic {
+            let raw = d.value as? Data
+            let format = raw.flatMap(BLEDiagnostics.presentationFormat)
+            diagnostics.record(.presentationFormat, peripheral: p.identifier, name: p.name,
+                               instance: batteryInstances[ObjectIdentifier(c)],
+                               role: format.map { BLEDiagnostics.roleName($0.description) } ?? "unreadable",
+                               bytes: raw,
+                               detail: [format.map { String(format: "namespace %02X", $0.namespace) },
+                                        error.map { "error: \($0.localizedDescription)" }].compactMap { $0 }.joined(separator: "; "))
+        }
         guard d.uuid == Self.presentation, let c = d.characteristic, let data = d.value as? Data, data.count >= 7 else { return }
         let b = [UInt8](data)
         let role = Int(b[5]) | (Int(b[6]) << 8)
@@ -683,6 +749,18 @@ extension BudsController: CBPeripheralDelegate {
 
     func peripheral(_ p: CBPeripheral, didUpdateValueFor c: CBCharacteristic, error: Error?) {
         guard p.identifier == peripheral?.identifier else { return }   // a dropped attempt or old link
+        if c.uuid == Self.batteryLevel {
+            let role = batteryRoles[ObjectIdentifier(c)]
+            let roleName = BLEDiagnostics.roleName(role)
+            let outcome: String
+            if let error { outcome = "error: \(error.localizedDescription)" }
+            else if role == nil { outcome = "role not known yet (2904 pending); applied when it arrives" }
+            else if roleName.hasPrefix("unmapped") { outcome = "unmapped role: stored but not displayed" }
+            else if let v = c.value?.first, v > 100 { outcome = "above 100: unavailable" }
+            else { outcome = "applied" }
+            diagnostics.record(.batteryValue, peripheral: p.identifier, name: p.name,
+                               instance: batteryInstances[ObjectIdentifier(c)], role: roleName, bytes: c.value, detail: outcome)
+        }
         guard error == nil, let data = c.value else { return }
         switch c.uuid {
         case Self.batteryLevel:
@@ -696,14 +774,24 @@ extension BudsController: CBPeripheralDelegate {
             UserDefaults.standard.set(text, forKey: "pinna.model")
             model = BudsModel.detect(modelNumber: text, name: deviceName)
             note("Model \(text) → \(model.name)")
+            diagnostics.record(.deviceInfo, peripheral: p.identifier, name: p.name, bytes: data, detail: "model number \(text)")
         case Self.firmware:
             firmware = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .controlCharacters.union(.whitespaces))
+            diagnostics.record(.deviceInfo, peripheral: p.identifier, name: p.name, bytes: data, detail: "firmware \(firmware ?? "")")
         case Self.volumeState:
             let b = [UInt8](data)
             if b.count >= 3 { volume = Int(b[0]); muted = b[1] != 0; volumeCounter = b[2] }
         default:
             break
         }
+    }
+
+    /// Diagnostics only: whether battery notifications were really enabled.
+    func peripheral(_ p: CBPeripheral, didUpdateNotificationStateFor c: CBCharacteristic, error: Error?) {
+        guard p.identifier == peripheral?.identifier, c.uuid == Self.batteryLevel else { return }
+        diagnostics.record(.notifyState, peripheral: p.identifier, name: p.name, instance: batteryInstances[ObjectIdentifier(c)],
+                           role: BLEDiagnostics.roleName(batteryRoles[ObjectIdentifier(c)]),
+                           detail: error.map { "error: \($0.localizedDescription)" } ?? (c.isNotifying ? "notifying" : "not notifying"))
     }
 
     func peripheral(_ p: CBPeripheral, didWriteValueFor c: CBCharacteristic, error: Error?) {
