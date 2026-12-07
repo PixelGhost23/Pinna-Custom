@@ -11,10 +11,10 @@ A status is only raised with evidence; the evidence column says what that is.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Existing regression tests (`Tests/main.swift`) | Pending CI | Unchanged file; not runnable in the cloud container (no Swift toolchain) |
-| Auralis presentation tests (`Tests/Auralis/main.swift`) | Pending CI | Not runnable locally for the same reason. Token values cross-checked against `tokens.json` with a script (16 solid colours, all equal) |
+| Existing regression tests (`Tests/main.swift`) | **Not run** (CI had no runner) | Unchanged file; not runnable in the cloud container (no Swift toolchain) |
+| Auralis presentation tests (`Tests/Auralis/main.swift`) | **Not run** (CI had no runner) | Not runnable locally for the same reason. Token values cross-checked against `tokens.json` with a script (16 solid colours, all equal) |
 | Translation key check | Expected to pass | No `Localizable.strings` file changed |
-| `xcodegen generate` + unsigned Debug build | Pending CI | `Verify` run on macOS 26 / Xcode 26 |
+| `xcodegen generate` + unsigned Debug build | **Not verified** | `Verify` run 47942272610 (commit `714b841`), attempts 1 and 2: *“The job was not acquired by Runner of type hosted even after multiple attempts”* (GitHub notice: macOS arm64 capacity constraints). No step ran. Infrastructure, not a code result; not retried further. Build on a Mac (MAC_SETUP.md) |
 | Physical iPhone + Buds4 Pro | Not done | Checklist below |
 
 ## Stages
@@ -33,7 +33,7 @@ A status is only raised with evidence; the evidence column says what that is.
 | J Settings | Implemented | Devices, Appearance, Home layout, Notifications, Widgets, Developer, Hardware lab, Diagnostics, About, Licences |
 | K Widgets & system | Implemented | Restyled; same kinds, IDs, intents and App Group; widget deep links |
 | L Accessibility | Implemented (deviations below) | Not checked with VoiceOver on a device |
-| M Tests | Implemented | Pending CI run |
+| M Tests | Implemented | Not yet executed: CI got no macOS runner; run them on a Mac |
 
 ## Screens
 
