@@ -579,6 +579,74 @@ phase4Settings.ambientCustomization = AmbientCustomization(enabled: true, left: 
 let roundTrip = try! JSONDecoder().decode(BudsSettings.self, from: try! JSONEncoder().encode(phase4Settings))
 precondition(roundTrip == phase4Settings)
 
+// MARK: - Named EQ presets, import/export, A/B
+
+var library = EQPresetLibrary()
+precondition(library.save(name: "   ", bands: [1]) == nil)                      // empty names refused
+let podcast = library.save(name: " Podcast ", bands: [0, 2, 4, 6, 8, 10, 12, -15])!
+precondition(podcast.name == "Podcast" && podcast.bands == [0, 2, 4, 6, 8, 10, 10, -10, 0])   // trimmed, clamped, padded
+library.save(name: "podcast", bands: [1, 1, 1, 1, 1, 1, 1, 1, 1])                 // same name: updated, not duplicated
+precondition(library.presets.count == 1 && library.presets[0].bands == Array(repeating: 1, count: 9))
+let bass = library.save(name: "Bass", bands: [6, 5, 4, 0, 0, 0, 0, 0, 0])!
+precondition(!library.rename(bass.id, to: "PODCAST") && library.rename(bass.id, to: "Deep bass"))
+for i in 0..<200 { library.save(name: "Preset \(i)", bands: [i % 21 - 10]) }  // no artificial limit
+precondition(library.presets.count == 202)
+// Export → import round trip into an empty library; names and bands survive, ids do not leak.
+let exported = library.exportJSON(only: [bass.id])
+precondition(!String(decoding: exported, as: UTF8.self).contains(bass.id.uuidString))
+var other = EQPresetLibrary()
+let imported = try! other.importJSON(exported)
+precondition(imported.count == 1 && imported[0].name == "Deep bass" && imported[0].bands == [6, 5, 4, 0, 0, 0, 0, 0, 0])
+_ = try! other.importJSON(exported)                                               // clash → "Deep bass (2)"
+precondition(other.presets.map(\.name) == ["Deep bass", "Deep bass (2)"])
+// Invalid files import nothing.
+func importError(_ json: String) -> EQPresetLibrary.ImportError? {
+    var lib = EQPresetLibrary()
+    do { try lib.importJSON(Data(json.utf8)); return nil } catch { precondition(lib.presets.isEmpty); return error as? EQPresetLibrary.ImportError }
+}
+precondition(importError("not json") == .notJSON)
+precondition(importError(#"{"format":"other/1","presets":[]}"#) == .unsupportedFormat("other/1"))
+precondition(importError(#"{"format":"pinna-eq-presets/1","presets":[]}"#) == .noPresets)
+precondition(importError(#"{"format":"pinna-eq-presets/1","presets":[{"name":"A","bands":[0,0,0,0,0,0,0,0,0]},{"name":"B","bands":[0,0,0]}]}"#) == .invalidPreset(index: 1))
+precondition(importError(#"{"format":"pinna-eq-presets/1","presets":[{"name":"A","bands":[11,0,0,0,0,0,0,0,0]}]}"#) == .invalidPreset(index: 0))
+precondition(importError(#"{"format":"pinna-eq-presets/1","presets":[{"name":" ","bands":[0,0,0,0,0,0,0,0,0]}]}"#) == .invalidPreset(index: 0))
+// A/B comparison alternates between the two curves.
+var ab = ABComparison(a: [1], b: [2])
+precondition(ab.current == [1, 0, 0, 0, 0, 0, 0, 0, 0] && ab.showingA)
+precondition(ab.toggle() == [2, 0, 0, 0, 0, 0, 0, 0, 0] && !ab.showingA)
+precondition(ab.toggle() == [1, 0, 0, 0, 0, 0, 0, 0, 0])
+// The stored library is Codable.
+precondition(try! JSONDecoder().decode(EQPresetLibrary.self, from: JSONEncoder().encode(library)) == library)
+
+// MARK: - Listening profiles
+
+var commute = BudsSettings()
+commute.noiseMode = .anc; commute.ambientLevel = 4; commute.voiceDetect = true; commute.sirenDetect = true
+commute.equalizer = BudsCommand.customPreset; commute.customEqualizer = [3, 3, 3, 0, 0, 0, 0, 0, 0]; commute.balance = 14
+let profile4 = ListeningProfile.capture(name: "Commute", from: commute, model: buds4pro)
+precondition(profile4.noiseMode == .anc && profile4.ancLevel == nil)            // Buds4 Pro: no ANC level slider
+precondition(profile4.sirenDetect == true && profile4.customBands == [3, 3, 3, 0, 0, 0, 0, 0, 0])
+let ids4 = profile4.steps(for: buds4pro).map(\.command.id)
+precondition(ids4 == [0x78, 0x84, 0x7A, 0xDE, 0x89, 0x86, 0x8F])                 // noise first, curve after it
+precondition(profile4.steps(for: buds4pro).allSatisfy { CommandSafety.isAllowed($0.command) })
+// On a model without siren detect or custom EQ those steps are skipped, never improvised.
+let buds2 = BudsModel.detect(modelNumber: "SM-R177")
+precondition(!profile4.steps(for: buds2).map(\.command.id).contains(0xDE) && !profile4.steps(for: buds2).map(\.command.id).contains(0x89))
+// Applying records only what was sent.
+var applied = BudsSettings()
+var sentIDs: [UInt8] = []
+let result = profile4.apply(for: buds4pro, to: &applied) { c in sentIDs.append(c.id); return c.id != 0xDE }   // siren write fails
+precondition(result.sent == 6 && result.failed == 1)
+precondition(applied.noiseMode == .anc && applied.sirenDetect == nil && applied.equalizer == BudsCommand.customPreset && applied.balance == 14)
+var nothing = BudsSettings()
+let none = profile4.apply(for: buds4pro, to: &nothing) { _ in false }
+precondition(none.sent == 0 && none.failed == 7 && nothing == BudsSettings())
+// Fields left nil are untouched; out-of-range presets are not sent.
+precondition(ListeningProfile(name: "Quiet", noiseMode: .anc).steps(for: buds4pro).map(\.command.id) == [0x78])
+precondition(ListeningProfile(name: "Bad", equalizer: 9).steps(for: buds4pro).isEmpty)
+precondition(ListeningProfile(name: "Custom without curve", equalizer: BudsCommand.customPreset).steps(for: buds4pro).isEmpty)
+precondition(try! JSONDecoder().decode(ListeningProfile.self, from: JSONEncoder().encode(profile4)) == profile4)
+
 // MARK: - Command safety
 
 for id in CommandSafety.forbidden { precondition(!CommandSafety.isAllowed(id)) }
