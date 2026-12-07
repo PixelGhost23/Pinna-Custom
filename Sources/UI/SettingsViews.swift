@@ -129,6 +129,19 @@ struct SoundView: View {
                         RowDivider()
                         CustomEqualizerEditor()
                     }
+                    if buds.model.has(.customEqualizer) {
+                        RowDivider()
+                        NavigationLink { EQPresetsView() } label: {
+                            HStack {
+                                Label(L("EQ presets"), systemImage: "list.bullet.rectangle")
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(16)
+                    }
                 }
             }
             if buds.model.has(.balance) {

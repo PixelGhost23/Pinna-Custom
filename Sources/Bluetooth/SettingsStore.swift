@@ -104,6 +104,21 @@ final class SettingsStore: ObservableObject {
     func setHold(left: Int, right: Int) { apply(.touchHold(left: left, right: right)) { $0.holdLeft = left; $0.holdRight = right } }
     func setTouch(_ t: TouchSettings) { apply(.touch(t, layout: model.touchLayout)) { $0.touch = t } }
 
+    /// Sends a listening profile; each setting that was sent is recorded as requested.
+    /// Returns how many commands were sent and how many failed.
+    @discardableResult
+    func applyProfile(_ profile: ListeningProfile) -> (sent: Int, failed: Int) {
+        var v = values
+        let result = profile.apply(for: model, to: &v) { controller.send($0) }
+        if result.sent > 0 {
+            values = v
+            save()
+            if let mode = v.noiseMode { WidgetSync.shared.update { $0.noiseMode = mode.rawValue } }
+            Haptics.tap()
+        }
+        return result
+    }
+
     func toggleFind() {
         let start = !findingBuds
         if controller.send(.find(start)) {

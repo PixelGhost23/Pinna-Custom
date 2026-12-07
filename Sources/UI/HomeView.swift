@@ -460,6 +460,10 @@ private struct MenuLinks: View {
                 MenuRow(title: L("Sound"), subtitle: L("Equalizer, balance, calls"), symbol: "slider.vertical.3", color: .pink) { SoundView() }
                 Divider().padding(.leading, 60)
             }
+            if m.has(.equalizer) || m.noiseModes.count > 1 {
+                MenuRow(title: L("Listening profiles"), subtitle: L("Noise control and sound in one tap"), symbol: "person.crop.circle.badge.checkmark", color: .orange) { ProfilesView() }
+                Divider().padding(.leading, 60)
+            }
             if m.has(.touchLock) || m.has(.touchHold) || m.has(.lighting) {
                 MenuRow(title: m.has(.lighting) ? L("Gestures & lights") : L("Gestures"), subtitle: L("Pinches, hold, swipe"), symbol: "hand.tap.fill", color: .purple) { TouchView() }
                 Divider().padding(.leading, 60)
