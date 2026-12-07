@@ -252,9 +252,12 @@ private struct BatteryCard: View {
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
             }
             HStack(spacing: 0) {
-                BatteryRing(label: L("Left"), symbol: "l.circle", level: buds.battery.left)
-                BatteryRing(label: L("Right"), symbol: "r.circle", level: buds.battery.right)
-                BatteryRing(label: L("Case"), symbol: "earbuds.case", level: buds.battery.caseLevel)
+                BatteryRing(label: L("Left"), symbol: "l.circle", level: buds.battery.left,
+                            lastKnown: BatteryMerge.isLastKnown(buds.battery.left, role: BatteryMerge.left, fresh: buds.battery.fresh))
+                BatteryRing(label: L("Right"), symbol: "r.circle", level: buds.battery.right,
+                            lastKnown: BatteryMerge.isLastKnown(buds.battery.right, role: BatteryMerge.right, fresh: buds.battery.fresh))
+                BatteryRing(label: L("Case"), symbol: "earbuds.case", level: buds.battery.caseLevel,
+                            lastKnown: BatteryMerge.isLastKnown(buds.battery.caseLevel, role: BatteryMerge.caseRole, fresh: buds.battery.fresh))
             }
             if buds.state == .ready, let left = history.timeLeft {
                 Label(L("≈ %@ left", BatteryFormat.duration(left)), systemImage: "clock")
@@ -273,6 +276,8 @@ private struct BatteryRing: View {
     let label: String
     let symbol: String
     let level: Int?
+    /// Not confirmed by the earbuds recently: shown dimmed and labelled "Last known".
+    var lastKnown = false
 
     var body: some View {
         VStack(spacing: 8) {
@@ -282,18 +287,27 @@ private struct BatteryRing: View {
                     .trim(from: 0, to: CGFloat(level ?? 0) / 100)
                     .stroke(Palette.battery(level).gradient, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
+                    .opacity(lastKnown ? 0.4 : 1)
                     .animation(Motion.smooth, value: level)
+                    .animation(Motion.smooth, value: lastKnown)
                 VStack(spacing: 0) {
                     Text(level.map { "\($0)" } ?? "–").font(.title3.bold()).contentTransition(.numericText())
+                        .foregroundStyle(lastKnown ? HierarchicalShapeStyle.secondary : HierarchicalShapeStyle.primary)
                     if level != nil { Text("%").font(.caption2).foregroundStyle(.secondary) }
                 }
             }
             .frame(width: 74, height: 74)
             Label(label, systemImage: symbol).font(.caption).foregroundStyle(.secondary).labelStyle(.titleOnly)
+            Text(L("Last known"))
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .opacity(lastKnown ? 1 : 0)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(label) \(level.map { "\($0) %" } ?? L("unknown"))")
+        .accessibilityLabel(lastKnown && level != nil
+            ? L("%@ %ld %%, last known", label, level ?? 0)
+            : "\(label) \(level.map { "\($0) %" } ?? L("unknown"))")
     }
 }
 

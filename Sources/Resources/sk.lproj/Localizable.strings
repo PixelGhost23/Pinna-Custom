@@ -272,3 +272,5 @@
 "Import presets" = "Importovať predvoľby";
 "Imported %ld presets" = "Importované predvoľby: %ld";
 "This file is not a Pinna preset file, or a preset in it is invalid. Nothing was imported." = "Tento súbor nie je súborom predvolieb Pinna alebo obsahuje neplatnú predvoľbu. Nič sa neimportovalo.";
+"Last known" = "Posledná známa";
+"%@ %ld %%, last known" = "%@ %ld %%, posledná známa hodnota";

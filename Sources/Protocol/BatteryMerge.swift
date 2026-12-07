@@ -17,6 +17,12 @@ struct BatteryMerge {
     /// A reading observed within this interval counts as fresh.
     static let freshInterval: TimeInterval = 120
 
+    /// A shown value that no source has confirmed within `freshInterval`: display it as
+    /// "last known", never as current. No value means nothing to mark.
+    static func isLastKnown(_ value: Int?, role: Int, fresh: Set<Int>) -> Bool {
+        value != nil && !fresh.contains(role)
+    }
+
     /// One role's merged value and how current it is.
     struct Reading: Equatable {
         let value: Int

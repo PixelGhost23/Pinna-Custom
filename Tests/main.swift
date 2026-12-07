@@ -345,6 +345,10 @@ precondition(m4.value(BatteryMerge.left) == 82 && !m4.reading(BatteryMerge.left,
 // Old readings become last-known after `freshInterval`.
 precondition(!m4.reading(BatteryMerge.caseRole, now: f0 + 10 + BatteryMerge.freshInterval + 1)!.isFresh)
 precondition(m4.reading(BatteryMerge.caseRole, now: f0 + 10 + BatteryMerge.freshInterval + 1)!.value == 69)
+// Display: a value without a fresh role is "last known"; no value is never marked.
+precondition(BatteryMerge.isLastKnown(69, role: BatteryMerge.caseRole, fresh: [BatteryMerge.left]))
+precondition(!BatteryMerge.isLastKnown(82, role: BatteryMerge.left, fresh: [BatteryMerge.left]))
+precondition(!BatteryMerge.isLastKnown(nil, role: BatteryMerge.right, fresh: []))
 // GATT stays authoritative where it is current, and a broadcast "unavailable" does not make it stale.
 m4.setRaw(.gatt, BatteryMerge.right, 0x64, now: f0 + 20)
 precondition(m4.reading(BatteryMerge.right, now: f0 + 21)!.isFresh && m4.value(BatteryMerge.right) == 100)

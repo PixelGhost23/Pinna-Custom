@@ -272,3 +272,5 @@
 "Import presets" = "프리셋 가져오기";
 "Imported %ld presets" = "프리셋 %ld개를 가져왔습니다";
 "This file is not a Pinna preset file, or a preset in it is invalid. Nothing was imported." = "이 파일은 Pinna 프리셋 파일이 아니거나 잘못된 프리셋이 있습니다. 아무것도 가져오지 않았습니다.";
+"Last known" = "마지막 값";
+"%@ %ld %%, last known" = "%@ %ld %%, 마지막으로 확인된 값";

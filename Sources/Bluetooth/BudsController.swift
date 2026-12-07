@@ -19,7 +19,7 @@ struct BatteryLevels: Equatable {
     var caseLevel: Int?
     var updated: Date?
     /// Roles (`BatteryMerge.left/right/caseRole`) whose value is fresh; the others
-    /// are last-known values (see `BatteryMerge.Reading.isFresh`). Not shown yet.
+    /// are last-known values (see `BatteryMerge.Reading.isFresh`).
     var fresh: Set<Int> = []
     var isEmpty: Bool { left == nil && right == nil && caseLevel == nil }
 }
@@ -122,6 +122,9 @@ final class BudsController: NSObject, ObservableObject {
     private var merge = BatteryMerge()
     private var advUpdated: Date?
     private var lowBattery = LowBatteryWatch()
+    /// Re-publishes the battery once readings may have aged past `freshInterval`, so a value
+    /// turns "last known" even when the earbuds go silent and no packet triggers a publish.
+    private var staleCheck: DispatchWorkItem?
     private var retryTimer: Timer?
     private var observers: [NSObjectProtocol] = []
     private var token: Data? = UserDefaults.standard.data(forKey: "pinna.adv.token")
@@ -269,6 +272,7 @@ final class BudsController: NSObject, ObservableObject {
         deviceName = name; modelNumber = nil; firmware = nil; model = .unknown
         detectModelByName()
         battery = BatteryLevels(); merge = BatteryMerge(); advUpdated = nil; lowBattery = LowBatteryWatch()
+        staleCheck?.cancel(); staleCheck = nil
         association.reset(); lastAssociationNote = nil; candidateIdentitiesNoted = []
         BatteryHistoryStore.shared.clear()
         note("New earbuds picked: \(name ?? "?")")
@@ -535,19 +539,32 @@ final class BudsController: NSObject, ObservableObject {
         if model == .unknown { model = BudsModel.detect(modelNumber: nil, name: deviceName) }
     }
 
-    private func publishBattery() {
+    private func scheduleStaleCheck(_ levels: BatteryLevels) {
+        staleCheck?.cancel()
+        staleCheck = nil
+        guard !levels.fresh.isEmpty else { return }
+        let item = DispatchWorkItem { [weak self] in self?.publishBattery(aging: true) }
+        staleCheck = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + BatteryMerge.freshInterval + 1, execute: item)
+    }
+
+    /// `aging`: called by the stale check, not by a new reading, so nothing was observed now.
+    private func publishBattery(aging: Bool = false) {
         let now = Date()
         let roles = [BatteryMerge.left, BatteryMerge.right, BatteryMerge.caseRole]
         let merged = BatteryLevels(left: merge.value(BatteryMerge.left), right: merge.value(BatteryMerge.right),
                                    caseLevel: merge.value(BatteryMerge.caseRole),
-                                   updated: merge.hasGATT ? now : advUpdated,
+                                   updated: aging ? battery.updated : (merge.hasGATT ? now : advUpdated),
                                    fresh: Set(roles.filter { merge.reading($0, now: now)?.isFresh == true }))
         let changed = (merged.left, merged.right, merged.caseLevel) != (battery.left, battery.right, battery.caseLevel)
-        // Same values: refresh the "updated" time at most every 30 s, not on every packet.
-        if !changed, let last = battery.updated, let now = merged.updated, now.timeIntervalSince(last) < 30 { return }
+        scheduleStaleCheck(merged)
+        // Same values and freshness: refresh the "updated" time at most every 30 s, not on every packet.
+        if !changed, merged.fresh == battery.fresh, let last = battery.updated, let now = merged.updated, now.timeIntervalSince(last) < 30 { return }
         guard merged != battery else { return }
+        let onlyAged = aging && !changed
         battery = merged
-        BatteryHistoryStore.shared.record(merged)
+        // A value turning "last known" is not a new observation: keep it out of the history.
+        if !onlyAged { BatteryHistoryStore.shared.record(merged) }
         guard changed else { return }
         let t = { (v: Int?) in v.map { "\($0)" } ?? "–" }
         note("Battery L \(t(merged.left)) R \(t(merged.right)) case \(t(merged.caseLevel))")

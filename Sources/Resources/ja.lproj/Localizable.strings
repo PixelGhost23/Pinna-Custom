@@ -272,3 +272,5 @@
 "Import presets" = "プリセットを読み込む";
 "Imported %ld presets" = "%ld 件のプリセットを読み込みました";
 "This file is not a Pinna preset file, or a preset in it is invalid. Nothing was imported." = "このファイルは Pinna のプリセットファイルではないか、無効なプリセットが含まれています。何も読み込まれませんでした。";
+"Last known" = "最終取得値";
+"%@ %ld %%, last known" = "%@ %ld %%、最終取得値";

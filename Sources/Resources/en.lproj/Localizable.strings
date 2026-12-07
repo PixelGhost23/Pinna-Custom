@@ -272,3 +272,5 @@
 "Import presets" = "Import presets";
 "Imported %ld presets" = "Imported %ld presets";
 "This file is not a Pinna preset file, or a preset in it is invalid. Nothing was imported." = "This file is not a Pinna preset file, or a preset in it is invalid. Nothing was imported.";
+"Last known" = "Last known";
+"%@ %ld %%, last known" = "%@ %ld %%, last known";

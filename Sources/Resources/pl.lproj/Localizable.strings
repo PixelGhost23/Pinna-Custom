@@ -272,3 +272,5 @@
 "Import presets" = "Importuj ustawienia";
 "Imported %ld presets" = "Zaimportowano ustawienia: %ld";
 "This file is not a Pinna preset file, or a preset in it is invalid. Nothing was imported." = "To nie jest plik ustawień Pinna lub zawiera nieprawidłowe ustawienie. Nic nie zaimportowano.";
+"Last known" = "Ostatnia znana";
+"%@ %ld %%, last known" = "%@ %ld %%, ostatnia znana wartość";
