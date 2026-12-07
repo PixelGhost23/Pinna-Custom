@@ -114,6 +114,9 @@ struct BudsCommand: Equatable {
     static func adaptiveVolume(_ on: Bool) -> BudsCommand { .init(ID.adaptiveVolume, [flag(on)], "Adaptive volume") }
     /// Selects the custom curve with an explicit preset byte (lab: Pinna uses 6, GalaxyBudsClient 7).
     static func equalizerRaw(_ value: UInt8) -> BudsCommand { .init(ID.equalizer, [value], "Equalizer \(value)") }
+    /// NOISE_REDUCTION_LEVEL with a raw level (lab only). Buds3 Pro uses 0…4 and a Buds4 Pro status
+    /// capture reports 4, but the Buds4 Pro range is unconfirmed, so values are limited to 0…4.
+    static func ancLevelRaw(_ level: UInt8) -> BudsCommand { .init(ID.ancLevel, [min(level, 4)], "ANC level \(min(level, 4))") }
 
     /// Buds4-generation LOCK_TOUCHPAD, 12 bytes (GalaxyBudsClient `LockTouchpadEncoder`):
     /// `[0 reserved, 1 master, single, double, triple, hold, call double, call hold, swipe,

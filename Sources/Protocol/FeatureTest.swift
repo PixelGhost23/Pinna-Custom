@@ -8,6 +8,9 @@ struct FeatureTest: Identifiable {
         case equalizer, customEqualizer, balance, sidetone, gamingMode, pauseMedia, inEarCalls
         case gestures, tap, doubleTap, tripleTap, hold, swipe, callsDoubleTap, callsHold, lighting
         case touchHold, touchHoldModes, edgeVolume, seamless, neckStretch, find
+        // Phase 4 lab probes (Buds4 Pro, experimental; see PROTOCOL_EVIDENCE.md)
+        case sirenDetect, voiceDetectTimeout, ambientCustomize, adaptiveEqualizer, adaptiveVolume
+        case ancStrengthRaw, customPresetIndex, gestures12
     }
     struct Step {
         let label: String
@@ -20,6 +23,10 @@ struct FeatureTest: Identifiable {
     var hint: String?
     /// Empty for values the app only reads.
     var steps: [Step] = []
+    /// New for this model and not yet confirmed on hardware.
+    var experimental = false
+    /// Shown before a step is sent; the tester must confirm it (English key).
+    var warning: String?
     var id: String { kind.rawValue }
 
     /// Everything that can be tested on `m`.
@@ -107,15 +114,79 @@ struct FeatureTest: Identifiable {
             add(.find, "Find earbuds", hint: "Take the earbuds out of your ears first – the sound is loud.",
                 Step("Start", .find(true)), Step("Stop", .find(false)))
         }
+        if m.id == "buds4pro" { tests += buds4ProLab(m) }
         return tests
     }
 
-    /// GitHub issue text, one line per test. The id tells apart tests that share a title.
-    static func report(_ m: BudsModel, modelNumber: String?, firmware: String?, results: [String: Bool]) -> String {
-        let lines = all(for: m).map { t -> String in
-            let mark = results[t.id].map { $0 ? "✅" : "❌" } ?? "▫️"
-            return "\(mark) \(t.title) (\(t.id))"
+    /// Experimental Buds4 Pro probes. Every command comes from GalaxyBudsClient evidence and is
+    /// in `CommandSafety.allowed`; nothing is sent until the tester taps a step.
+    private static func buds4ProLab(_ m: BudsModel) -> [FeatureTest] {
+        func lab(_ kind: Kind, _ title: String, hint: String? = nil, warning: String? = nil, _ steps: Step...) -> FeatureTest {
+            FeatureTest(kind: kind, title: title, hint: hint, steps: steps, experimental: true, warning: warning)
         }
-        return "**\(m.name)** \(modelNumber ?? "-") fw \(firmware ?? "-")\n✅ works, ❌ doesn't work, ▫️ not tested\n\n" + lines.joined(separator: "\n")
+        var custom = AmbientCustomization(); custom.enabled = true
+        custom.left = AmbientCustomization.maxSide; custom.right = 0; custom.tone = AmbientCustomization.maxTone
+        let bass = [10, 10, 10, 0, 0, 0, -10, -10, -10]
+        var pinchOff = TouchSettings(); pinchOff.tap = false
+        return [
+            lab(.sirenDetect, "Siren detect", hint: "Play a siren sound near the earbuds.",
+                Step("On", .sirenDetect(true)), Step("Off", .sirenDetect(false))),
+            lab(.voiceDetectTimeout, "Voice detect ends after", hint: "Turn on Voice detect, speak, then time how long ambient sound stays on.",
+                Step("5 s", .voiceDetect(true), .voiceDetectTimeout(.seconds5)),
+                Step("10 s", .voiceDetect(true), .voiceDetectTimeout(.seconds10)),
+                Step("15 s", .voiceDetect(true), .voiceDetectTimeout(.seconds15))),
+            lab(.ambientCustomize, "Customize ambient sound", hint: "On: left louder, right quiet, brightest tone.",
+                Step("On", .noise(.ambient), .customizeAmbient(custom)), Step("Off", .customizeAmbient(AmbientCustomization()))),
+            lab(.adaptiveEqualizer, "Adaptive EQ", hint: "The earbuds can't report this setting; finish on the value you want.",
+                Step("On", .adaptiveEqualizer(true)), Step("Off", .adaptiveEqualizer(false))),
+            lab(.adaptiveVolume, "Adaptive volume", hint: "The earbuds can't report this setting; finish on the value you want.",
+                Step("On", .adaptiveVolume(true)), Step("Off", .adaptiveVolume(false))),
+            lab(.ancStrengthRaw, "Cancelling strength", hint: "Finish on level 4: a Buds4 Pro capture reported 4.",
+                Step("Level 0", .noise(.anc), .ancLevelRaw(0)), Step("Level 4", .noise(.anc), .ancLevelRaw(4))),
+            lab(.customPresetIndex, "Custom preset index", hint: "Both send a strong bass curve. Mark which index makes it audible.",
+                Step("Index 6", .customEqualizer(bass), .equalizerRaw(6)), Step("Index 7", .customEqualizer(bass), .equalizerRaw(7))),
+            lab(.gestures12, "Gestures (12-byte layout)", hint: "Pinch off: a single pinch should stop working.",
+                warning: "This layout also sends lighting 0 and quick launch 0, which the app can't read back. Only continue if you can check gestures afterwards.",
+                Step("Pinch off", .earbudsControl(pinchOff, lighting: 0, quickLaunch: 0)),
+                Step("All on", .earbudsControl(TouchSettings(), lighting: 0, quickLaunch: 0))),
+        ]
+    }
+
+    /// What the app sends after a test to put back the settings it shows. `nil`: the app doesn't
+    /// know the previous value (the earbuds can't report it over LE), so nothing is sent.
+    static func restoreCommands(_ kind: Kind, model m: BudsModel, values v: BudsSettings, customBands: [Int],
+                                holdModes: (left: Set<NoiseMode>, right: Set<NoiseMode>)) -> [BudsCommand]? {
+        let noise = BudsCommand.noise(v.noiseMode ?? .off)
+        let equalizer: [BudsCommand] = (m.has(.customEqualizer) ? [.customEqualizer(customBands)] : []) + [.equalizer(v.equalizer)]
+        switch kind {
+        case .battery, .volume: return []
+        case .anc, .ambient, .adaptive: return [noise]
+        case .ancLevel: return [.ancLevel(v.ancLevel, levels: m.ancLevels), noise]
+        case .ambientLevel: return [.ambientLevel(v.ambientLevel, levels: m.ambientLevels), noise]
+        case .voiceDetect: return [.voiceDetect(v.voiceDetect)]
+        case .ancOneEarbud: return [.ancOneEarbud(v.ancOneEarbud, padded: m.paddedAncOneEarbud)]
+        case .equalizer, .customEqualizer, .customPresetIndex: return equalizer
+        case .balance: return [.balance(v.balance)]
+        case .sidetone: return [.sidetone(v.sidetone)]
+        case .gamingMode: return [.gamingMode(v.gamingMode)]
+        case .pauseMedia: return [.pauseMediaOnRemove(v.pauseMediaOnRemove)]
+        case .inEarCalls: return [.inEarCalls(v.inEarCalls)]
+        case .gestures, .tap, .doubleTap, .tripleTap, .hold, .swipe, .callsDoubleTap, .callsHold, .lighting, .gestures12:
+            return [.touch(v.touch, layout: m.touchLayout)]
+        case .touchHold: return [.touchHold(left: v.holdLeft, right: v.holdRight)]
+        case .touchHoldModes:
+            return [.touchHoldNoiseModes(left: holdModes.left, right: holdModes.right), .touchHold(left: v.holdLeft, right: v.holdRight)]
+        case .edgeVolume: return [.edgeVolume(v.edgeVolume)]
+        case .seamless: return [.seamless(v.seamless)]
+        case .neckStretch: return [.neckStretch(v.neckStretch)]
+        case .find: return [.find(false)]
+        // Samsung: siren detect is off by default.
+        case .sirenDetect: return [.sirenDetect(v.sirenDetect ?? false)]
+        case .voiceDetectTimeout:
+            return [.voiceDetect(v.voiceDetect)] + (v.voiceDetectTimeout.map { [BudsCommand.voiceDetectTimeout($0)] } ?? [])
+        case .ambientCustomize: return [.customizeAmbient(v.ambientCustomization ?? AmbientCustomization()), noise]
+        case .ancStrengthRaw: return [noise]
+        case .adaptiveEqualizer, .adaptiveVolume: return nil
+        }
     }
 }
