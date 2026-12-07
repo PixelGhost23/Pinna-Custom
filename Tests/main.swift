@@ -428,6 +428,26 @@ precondition(aging.candidateCount == 0)
 precondition(gate4(b4, learned: otherToken, rssi: -50).rejection == .tokenMismatch)
 precondition(gate4(b4, learned: nil, rssi: -50).learnToken == b4Token)
 
+// MARK: - Other-earbud identity policy
+
+let ourName = "Galaxy Buds4 Pro (A1B2)"
+precondition(EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKnown: false, connectable: true,
+                                           evidence: [.dataPathServiceData]) == .adopt(reason: "same name, Samsung data path in service data"))
+if case .adopt = EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKnown: false, connectable: true,
+                                               evidence: [.connectedToPhoneWithDataPath]) {} else { preconditionFailure("phone-connected earbud not adopted") }
+if case .candidate = EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKnown: false, connectable: true,
+                                                   evidence: [.leAudioServices]) {} else { preconditionFailure("LE Audio same-name should be a candidate") }
+if case .candidate = EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKnown: false, connectable: true,
+                                                   evidence: []) {} else { preconditionFailure("same name alone should be a candidate") }
+precondition(EarbudIdentityPolicy.evaluate(name: "Galaxy Buds4 Pro (FFFF)", ourName: ourName, isKnown: false, connectable: true,
+                                           evidence: [.dataPathServiceData]) == .ignore)
+precondition(EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKnown: true, connectable: true,
+                                           evidence: [.dataPathServiceData]) == .ignore)
+precondition(EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKnown: false, connectable: false,
+                                           evidence: [.dataPathServiceData]) == .ignore)   // the battery broadcaster
+precondition(EarbudIdentityPolicy.evaluate(name: ourName, ourName: nil, isKnown: false, connectable: true,
+                                           evidence: [.dataPathServiceData]) == .ignore)
+
 // MARK: - Protocol (Pinna 1.0)
 
 func frameHex(_ d: Data) -> String { hex(d) }
