@@ -45,6 +45,8 @@ struct AdvertisedBattery {
     /// Complete manufacturer-data blob in hex. Used by scenario comparison:
     /// a single status byte does not change in the user's captures.
     let frameHex: String
+    /// Decoded through an experimental header variant (Buds4 Pro `06`), not the verified `03`.
+    var experimental = false
 }
 
 enum AdvertisementDecoder {
@@ -63,10 +65,23 @@ enum AdvertisementDecoder {
     /// Samsung model+colour id carried in the Easy Setup advertisement
     /// (big-endian at offset 14, e.g. 0x0154 = 340 = Buds3 Pro Silver).
     static func modelColorID(_ data: Data) -> Int? {
-        let b = [UInt8](data)
-        guard b.count >= 16, isBudsFrame(data) else { return nil }
+        switch headerMatch(data) {
+        case .verified, .buds4ProExperimental: return rawColorID([UInt8](data))
+        default: return nil
+        }
+    }
+
+    private static func rawColorID(_ b: [UInt8]) -> Int? {
+        guard b.count >= 16 else { return nil }
         return (Int(b[14]) << 8) | Int(b[15])
     }
+
+    /// Header variants accepted for battery, each only for the model whose
+    /// colour ID the same frame carries. `06` was captured from Galaxy Buds4 Pro
+    /// SM-R640 (fw R640XXU0AZD2, 949 frames, colour ID 0x0167 = 359): case and
+    /// right earbud matched GATT; the left field is still to be confirmed by a
+    /// left-earbud GATT link. Other variants stay diagnostics-only.
+    static let experimentalHeaderVariants: [UInt8: String] = [0x06: "buds4pro"]
 
     static func isBudsFrame(_ data: Data) -> Bool {
         let b = [UInt8](data)
@@ -83,8 +98,12 @@ enum AdvertisementDecoder {
     enum HeaderMatch: Equatable {
         /// Company ID and all nine prefix bytes match (`isBudsFrame`).
         case verified
+        /// Buds4 Pro header (`06` at `headerVariantIndex`) in a frame whose colour ID
+        /// belongs to Galaxy Buds4 Pro. Experimental: decoded only in the captured layout.
+        case buds4ProExperimental
         /// Company ID and the prefix match except at `headerVariantIndex`, whose
-        /// value is carried here. **Unverified:** never decoded for battery.
+        /// value is carried here. **Unverified:** never decoded for battery
+        /// (includes `06` from a frame whose colour ID is not a Buds4 Pro).
         case variant(UInt8)
         /// Samsung company ID, but not this header.
         case otherSamsung
@@ -99,7 +118,13 @@ enum AdvertisementDecoder {
         if isBudsFrame(data) { return .verified }
         let prefix = Array(b[2..<(2 + easySetupPrefix.count)])
         let othersMatch = prefix.indices.allSatisfy { $0 == headerVariantIndex || prefix[$0] == easySetupPrefix[$0] }
-        return othersMatch ? .variant(prefix[headerVariantIndex]) : .otherSamsung
+        guard othersMatch else { return .otherSamsung }
+        let variant = prefix[headerVariantIndex]
+        if let modelID = experimentalHeaderVariants[variant], let color = rawColorID(b),
+           BudsModel.detect(colorID: color).id == modelID {
+            return .buds4ProExperimental
+        }
+        return .variant(variant)
     }
 
     /// Diagnostics only. Decodes a `.variant` frame *as if* it had the verified
@@ -128,11 +153,21 @@ enum AdvertisementDecoder {
 
     static func decode(_ data: Data, tokens: [Data] = []) -> AdvertisedBattery? {
         let b = [UInt8](data)
-        guard isBudsFrame(data) else { return nil }
+        let header = headerMatch(data)
+        guard header == .verified || header == .buds4ProExperimental else { return nil }
 
         var blockStart: Int?
         var matchedToken: Data?
         var matchedByToken = false
+
+        if header == .buds4ProExperimental {
+            // Only the layout every captured Buds4 Pro frame had: 39 bytes, block at
+            // offset 26 (status, token, case, left?, right), suffix starting with 00.
+            // No token search and no shortened frames until a capture shows them.
+            guard b.count == canonicalFullLength,
+                  blockIsValid(b, at: canonicalBlockOffset, strictSuffix: true) else { return nil }
+            return makeBattery(b, start: canonicalBlockOffset, matchedToken: nil, experimental: true)
+        }
 
         // Preferred path: the learned identity can appear anywhere in the blob,
         // so a changed block length or a different merge order still decodes.
@@ -170,7 +205,10 @@ enum AdvertisementDecoder {
         }
 
         guard let start = blockStart, blockIsValid(b, at: start, strictSuffix: !matchedByToken) else { return nil }
+        return makeBattery(b, start: start, matchedToken: matchedToken, experimental: false)
+    }
 
+    private static func makeBattery(_ b: [UInt8], start: Int, matchedToken: Data?, experimental: Bool) -> AdvertisedBattery? {
         let token = matchedToken ?? blockToken(b, at: start)
         let status = b[start]
         let valueStart = start + 1 + tokenLength
@@ -199,7 +237,8 @@ enum AdvertisementDecoder {
             frameLength: b.count,
             batteryCount: values.count,
             rawValues: values,
-            frameHex: frameHex
+            frameHex: frameHex,
+            experimental: experimental
         )
     }
 

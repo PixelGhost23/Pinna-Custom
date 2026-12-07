@@ -243,6 +243,82 @@ for n in 0..<(BLEDiagnostics.maxAdvertisements + 2) {
 }
 precondition(bounded.advertisements.count == BLEDiagnostics.maxAdvertisements && bounded.droppedAdvertisements == 2)
 
+// MARK: - Galaxy Buds4 Pro `06` header (experimental support)
+
+// Sanitized fixture from SM-R640 fw R640XXU0AZD2 captures: real structure and battery
+// bytes (case 0x45 = 69, left? 0x50 = 80, right 0x64 = 100), synthetic token AA BB CC DD EE 01.
+let b4Hex = "75 00 42 09 81 02 14 15 06 21 01 08 17 0C 01 67 06 3C 00 00 00 00 00 00 00 00 00 AA BB CC DD EE 01 45 50 64 00 05 04"
+let b4 = data(b4Hex)
+let b4Token = data("AA BB CC DD EE 01")
+func b4With(_ values: String) -> Data { data(b4Hex.replacingOccurrences(of: "01 45 50 64 00", with: "01 \(values) 00")) }
+precondition(b4.count == 39)
+precondition(AdvertisementDecoder.headerMatch(b4) == .buds4ProExperimental)
+precondition(!AdvertisementDecoder.isBudsFrame(b4))                      // `isBudsFrame` stays "verified 03"
+precondition(AdvertisementDecoder.modelColorID(b4) == 359 && BudsModel.detect(colorID: 359).id == "buds4pro")
+let b4Decoded = AdvertisementDecoder.decode(b4)!
+precondition(b4Decoded.caseLevel == 69 && b4Decoded.a == 80 && b4Decoded.b == 100)
+precondition(b4Decoded.experimental && !full.experimental)
+precondition(b4Decoded.token == b4Token && b4Decoded.status == 0x00 && b4Decoded.suffix == [0x00, 0x05, 0x04])
+precondition(b4Decoded.rawValues == [0x45, 0x50, 0x64] && b4Decoded.validBatteryCount == 3)
+precondition(AdvertisementDecoder.decode(b4, tokens: [b4Token])?.a == 80)
+precondition(AdvertisementDecoder.unverifiedVariantPreview(b4) == nil)    // supported now: no "preview"
+// Observed battery regions, each channel independent.
+precondition(AdvertisementDecoder.decode(b4With("45 51 64"))!.a == 81)
+let rightGone = AdvertisementDecoder.decode(b4With("45 52 65"))!         // 0x65 = 101: unavailable
+precondition(rightGone.caseLevel == 69 && rightGone.a == 82 && rightGone.b == nil && rightGone.validBatteryCount == 2)
+let caseGone = AdvertisementDecoder.decode(b4With("65 50 64"))!
+precondition(caseGone.caseLevel == nil && caseGone.a == 80 && caseGone.b == 100)
+let ffLeft = AdvertisementDecoder.decode(b4With("45 FF 64"))!            // 255: unavailable, not clamped
+precondition(ffLeft.a == nil && ffLeft.caseLevel == 69 && ffLeft.b == 100 && ffLeft.rawValues == [0x45, 0xFF, 0x64])
+precondition(AdvertisementDecoder.decode(b4With("00 64 00"))!.caseLevel == 0)   // 0 and 100 are valid
+precondition(!AdvertisementDecoder.decode(b4With("65 FF 65"))!.hasBatteryValues)
+// Advertising-only (26 bytes): recognised, no battery block.
+let b4AdvOnly = Data(b4.prefix(26))
+precondition(AdvertisementDecoder.headerMatch(b4AdvOnly) == .buds4ProExperimental)
+precondition(AdvertisementDecoder.decode(b4AdvOnly) == nil && AdvertisementDecoder.decode(b4AdvOnly, tokens: [b4Token]) == nil)
+// Only the captured layout: exactly 39 bytes, block at 26, suffix starting with 00.
+for n in 0..<39 { precondition(AdvertisementDecoder.decode(Data(b4.prefix(n)), tokens: [b4Token]) == nil) }
+precondition(AdvertisementDecoder.decode(b4 + Data([0]), tokens: [b4Token]) == nil)
+var b4BadSuffix = [UInt8](b4); b4BadSuffix[36] = 0x01
+precondition(AdvertisementDecoder.decode(Data(b4BadSuffix), tokens: [b4Token]) == nil)
+let b4Shifted = Data(b4.prefix(26)) + Data([0xAA, 0xBB]) + Data(b4[26...])
+precondition(AdvertisementDecoder.decode(b4Shifted, tokens: [b4Token]) == nil)   // no token search for 06
+// Unsupported variants stay diagnostics-only.
+var b4OtherColor = [UInt8](b4); b4OtherColor[15] = 0x54                  // 06 with the Buds3 Pro colour ID 340
+precondition(AdvertisementDecoder.headerMatch(Data(b4OtherColor)) == .variant(0x06))
+precondition(AdvertisementDecoder.decode(Data(b4OtherColor)) == nil)
+var b4Buds4 = [UInt8](b4); b4Buds4[15] = 0x63                            // 06 with Galaxy Buds4 (non-Pro) 355
+precondition(AdvertisementDecoder.headerMatch(Data(b4Buds4)) == .variant(0x06))
+for other: UInt8 in [0x00, 0x04, 0x05, 0x07, 0xFF] {
+    var m = [UInt8](b4); m[8] = other
+    precondition(AdvertisementDecoder.headerMatch(Data(m)) == .variant(other))
+    precondition(AdvertisementDecoder.decode(Data(m)) == nil)
+    precondition(gate(Data(m), learned: b4Token).rejection == .unverifiedHeaderVariant)
+}
+// Gate: tokens, signal, model.
+func gate4(_ d: Data, learned: Data? = nil, rssi: Int = -50, model: String? = "buds4pro") -> AdvertisementGate.Verdict {
+    AdvertisementGate.evaluate(manufacturer: d, hasSelection: true, learnedToken: learned, rssi: rssi, selectedModelID: model)
+}
+precondition(gate4(b4, learned: b4Token).accepted?.b == 100 && gate4(b4, learned: b4Token).learnToken == nil)
+precondition(gate4(b4, learned: otherToken).rejection == .tokenMismatch)          // someone else's Buds4 Pro
+precondition(gate4(b4).learnToken == b4Token)                                       // strong signal, right model
+precondition(gate4(b4, rssi: -80).rejection == .weakSignalBeforeTokenLearned)     // weak: association decides
+precondition(gate4(b4, rssi: -80).decoded?.token == b4Token)
+precondition(gate4(b4, model: "buds3pro").rejection == .modelMismatchBeforeTokenLearned)
+precondition(gate4(frame, model: "buds4pro").rejection == .modelMismatchBeforeTokenLearned)  // nearby Buds3 Pro
+precondition(gate4(b4, learned: b4Token, model: "buds3pro").accepted != nil)        // learned token is the identity
+precondition(gate4(b4, model: "unknown").learnToken == b4Token && gate4(b4, model: nil).learnToken == b4Token)
+precondition(gate4(b4AdvOnly, learned: b4Token).rejection == .noBatteryBlock)
+precondition(gate4(b4With("65 FF 65"), learned: b4Token).rejection == .noValidBatteryValues)
+precondition(gate4(b4With("45 52 65"), learned: b4Token).accepted?.b == nil)       // partial frame still applies
+precondition(gate4(b4With("45 52 65"), learned: b4Token).accepted?.a == 82)
+// Backward compatibility: the Buds3 Pro path is unchanged with a matching or unknown model.
+precondition(gate4(frame, model: "buds3pro").learnToken == token && gate4(frame, learned: token, model: "buds3pro").accepted?.a == 88)
+precondition(AdvertisementGate.modelConsistent(frame, "buds3pro") && AdvertisementGate.modelConsistent(b4, "buds4pro"))
+precondition(!AdvertisementGate.modelConsistent(b4, "buds3pro") && AdvertisementGate.modelConsistent(advertisingOnly, nil))
+// Diagnostics label.
+precondition(BLEDiagnostics.describe(.buds4ProExperimental) == "buds4pro 06 (experimental)")
+
 // MARK: - Protocol (Pinna 1.0)
 
 func frameHex(_ d: Data) -> String { hex(d) }

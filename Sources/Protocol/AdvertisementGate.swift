@@ -9,8 +9,9 @@ enum AdvertisementRejection: String, Codable, CaseIterable {
     case notSamsung
     /// Samsung company ID, but not the Galaxy Buds Easy Setup header.
     case otherSamsungHeader
-    /// Header matches except the byte at `headerVariantIndex` (e.g. `06` seen
-    /// on Buds4 Pro). Not decoded until a capture confirms the layout.
+    /// Header matches except the byte at `headerVariantIndex`, and the variant is
+    /// not allowlisted for the model the frame names (e.g. `06` from a non-Buds4 Pro
+    /// colour ID, or any other value). Not decoded until a capture confirms the layout.
     case unverifiedHeaderVariant
     /// Verified header, but no battery block where the decoder looks for one
     /// (advertising-only frame, or a blob of unknown length without a learned token).
@@ -18,14 +19,19 @@ enum AdvertisementRejection: String, Codable, CaseIterable {
     /// Battery block found, but every value was above 100 (unavailable).
     case noValidBatteryValues
     /// No token learned yet and the signal was too weak to learn it from this frame.
+    /// `TokenAssociation` may still learn it from GATT corroboration or consistency.
     case weakSignalBeforeTokenLearned
+    /// No token learned yet and the frame's model ID names another model than the
+    /// chosen earbuds: never learned from, whatever the signal strength.
+    case modelMismatchBeforeTokenLearned
     /// The block's token is not the one learned for the chosen earbuds.
     case tokenMismatch
 }
 
 /// The decision `BudsController` takes on each advertisement, as a pure
-/// function so it can be tested and its reasons exported. Behaviour is
-/// identical to Pinna 1.12.1: only the reasons are new.
+/// function so it can be tested and its reasons exported. For the verified `03`
+/// header and no known model, the decision is identical to Pinna 1.12.1. New:
+/// the experimental Buds4 Pro header, and no token learning from another model.
 enum AdvertisementGate {
     static let tokenLearnRSSI = -75
 
@@ -40,7 +46,9 @@ enum AdvertisementGate {
         let rejection: AdvertisementRejection?
     }
 
-    static func evaluate(manufacturer: Data?, hasSelection: Bool, learnedToken: Data?, rssi: Int) -> Verdict {
+    /// `selectedModelID`: `BudsModel.id` of the chosen earbuds, nil or "unknown" when not known.
+    static func evaluate(manufacturer: Data?, hasSelection: Bool, learnedToken: Data?, rssi: Int,
+                         selectedModelID: String? = nil) -> Verdict {
         func reject(_ r: AdvertisementRejection, _ h: AdvertisementDecoder.HeaderMatch, _ d: AdvertisedBattery? = nil) -> Verdict {
             Verdict(header: h, decoded: d, accepted: nil, learnToken: nil, rejection: r)
         }
@@ -51,11 +59,14 @@ enum AdvertisementGate {
         case .notSamsung: return reject(.notSamsung, header)
         case .otherSamsung: return reject(.otherSamsungHeader, header)
         case .variant: return reject(.unverifiedHeaderVariant, header)
-        case .verified: break
+        case .verified, .buds4ProExperimental: break
         }
         let tokens = learnedToken.map { [$0] } ?? []
         guard let decoded = AdvertisementDecoder.decode(data, tokens: tokens) else { return reject(.noBatteryBlock, header) }
         guard decoded.hasBatteryValues else { return reject(.noValidBatteryValues, header, decoded) }
+        if learnedToken == nil, !modelConsistent(data, selectedModelID) {
+            return reject(.modelMismatchBeforeTokenLearned, header, decoded)
+        }
         var effective = learnedToken
         var learn: Data?
         if learnedToken == nil, let t = decoded.token, rssi > tokenLearnRSSI {
@@ -66,5 +77,13 @@ enum AdvertisementGate {
             return reject(learnedToken == nil ? .weakSignalBeforeTokenLearned : .tokenMismatch, header, decoded)
         }
         return Verdict(header: header, decoded: decoded, accepted: decoded, learnToken: learn, rejection: nil)
+    }
+
+    /// False only when both the frame's model and the chosen model are known and differ.
+    static func modelConsistent(_ frame: Data, _ selectedModelID: String?) -> Bool {
+        guard let selected = selectedModelID, selected != BudsModel.unknown.id,
+              let color = AdvertisementDecoder.modelColorID(frame) else { return true }
+        let frameModel = BudsModel.detect(colorID: color).id
+        return frameModel == BudsModel.unknown.id || frameModel == selected
     }
 }

@@ -56,6 +56,10 @@ struct BLEDiagnostics {
             case connecting, connected, disconnected, connectFailed, restored, otherEarbudFound
             case services, batteryCharacteristic, presentationFormat, batteryValue, notifyState
             case deviceInfo, error
+            /// Token association decisions for the battery broadcast (`TokenAssociation`).
+            case association
+            /// A connectable device that may be the other earbud, and why it was or was not adopted.
+            case earbudCandidate
         }
         let time: Date
         let peripheral: String
@@ -88,6 +92,8 @@ struct BLEDiagnostics {
         let events: [Event]
     }
 
+    /// Placeholder identifier for events that belong to no peripheral.
+    static let noPeripheral = UUID(uuidString: "00000000-0000-0000-0000-000000000000")!
     static let maxAdvertisements = 300
     static let maxEvents = 1000
 
@@ -164,6 +170,7 @@ struct BLEDiagnostics {
     static func describe(_ h: AdvertisementDecoder.HeaderMatch) -> String {
         switch h {
         case .verified: return "verified"
+        case .buds4ProExperimental: return "buds4pro 06 (experimental)"
         case .variant(let v): return String(format: "variant %02X", v)
         case .otherSamsung: return "otherSamsung"
         case .notSamsung: return "notSamsung"
