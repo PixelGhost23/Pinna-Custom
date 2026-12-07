@@ -448,6 +448,35 @@ precondition(EarbudIdentityPolicy.evaluate(name: ourName, ourName: ourName, isKn
 precondition(EarbudIdentityPolicy.evaluate(name: ourName, ourName: nil, isKnown: false, connectable: true,
                                            evidence: [.dataPathServiceData]) == .ignore)
 
+// MARK: - Sanitized export
+
+let realID = UUID(uuidString: "9FD13A2B-1111-2222-3333-444455556666")!
+let otherID = UUID(uuidString: "8E49AAAA-1111-2222-3333-444455556666")!
+var sdiag = BLEDiagnostics()
+sdiag.recordAdvertisement(peripheral: otherID, name: nil, rssi: -80, connectable: false, manufacturer: b4,
+                          serviceData: [:], serviceUUIDs: [], verdict: gate4(b4, learned: b4Token), learnedToken: b4Token, now: f0)
+sdiag.record(.connected, peripheral: realID, name: ourName, now: f0)
+let rawText = "Connected to \(ourName) [9FD1]\n" + sdiag.json(context: BLEDiagnostics.Context(
+    app: "Pinna test", model: "Galaxy Buds4 Pro", modelNumber: "SM-R640", firmware: "R640XXU0AZD2",
+    learnedTokenHex: "AA BB CC DD EE 01", knownIdentities: [realID.uuidString], currentPeripheral: realID.uuidString), now: f0)
+let sanitizer = DiagnosticsSanitizer(diagnostics: sdiag, identifiers: [realID], names: [ourName], tokenHexes: ["AA BB CC DD EE 01"])
+let clean = sanitizer.apply(rawText)
+for secret in [realID.uuidString, otherID.uuidString, ourName, "AA BB CC DD EE 01", "[9FD1]", "A1B2"] {
+    precondition(!clean.contains(secret), "sanitized export still contains \(secret)")
+}
+// Identifiers sort 8E49… < 9FD1…, so the broadcaster is D001 and the connected earbud D002.
+for pseudonym in ["D0010000-0000-4000-8000-000000000000", "D0020000-0000-4000-8000-000000000000",
+                  "Earbuds-1", "F0 00 00 00 00 01", "[D002]"] {
+    precondition(clean.contains(pseudonym), "sanitized export lacks \(pseudonym)")
+}
+precondition(clean.contains("75 00 42 09 81 02 14 15 06 21 01 08 17 0C 01 67"))    // non-identifying bytes kept
+precondition(clean.contains("F0 00 00 00 00 01 45 50 64 00 05 04"))                 // token replaced inside the raw frame
+precondition(clean.contains("\"model\" : \"Galaxy Buds4 Pro\"") && clean.contains("SM-R640"))
+precondition(sanitizer.apply(rawText) == clean)                                      // consistent
+precondition(DiagnosticsSanitizer(identifiers: [], names: ["Galaxy Buds4 Pro"], tokenHexes: ["00 00 00 00 00 00"]).apply("Galaxy Buds4 Pro 00 00 00 00 00 00")
+             == "Galaxy Buds4 Pro 00 00 00 00 00 00")                                // model names and padding untouched
+precondition(!DiagnosticsSanitizer.isTokenHex("AA BB") && DiagnosticsSanitizer.isTokenHex("AA BB CC DD EE 01"))
+
 // MARK: - Protocol (Pinna 1.0)
 
 func frameHex(_ d: Data) -> String { hex(d) }
