@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis Settings screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display: contents">
+
+<sc-if value="{{ r.settings }}" hint-placeholder-val="{{ true }}">
+<div class="sc fade">
+<h1 class="lt">Settings</h1>
+<div class="grp">
+<button class="row" onClick="{{ goDevices }}" style="min-height: 72px"><span class="ico" style="width: 46px; height: 46px; border-radius: 12px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.buds }}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span><span class="rl"><span style="font-weight: 600">{{ devName }}</span><span class="rs">{{ connTxt }}</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="grp">
+<button class="row" onClick="{{ goNotif }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.bell }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span><span class="rl">Notifications</span><span class="rv">{{ lowAlertTxt }}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goAppearance }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.ap }}" fill="none" stroke="currentColor" stroke-width="1.8"></path><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"></path></svg></span><span class="rl">Appearance</span><span class="rv">{{ themeTxt }}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goWidgets }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.wid }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span><span class="rl">Widgets and Control Centre</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="grp">
+<button class="row" onClick="{{ goDiag }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.diag }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg></span><span class="rl">Diagnostics</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goAbout }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.info }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">About Auralis</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="sec">
+<div class="grp">
+<div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.dev }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="rl"><span>Developer mode</span><span class="rs">Protocol details, the hardware lab and unverified commands</span></span><button class="{{ sw.dev.cls }}" onClick="{{ sw.dev.flip }}" role="switch" aria-checked="{{ sw.dev.aria }}" aria-label="Developer mode"><span></span></button></div>
+<sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><button class="row" onClick="{{ goDev }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.lab }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg></span><span class="rl">Developer</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.devices }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<sc-if value="{{ hasDevices }}" hint-placeholder-val="{{ true }}">
+<div class="grp">
+<sc-for list="{{ devices }}" as="d" hint-placeholder-count="2">
+<div class="row" style="gap: 10px; padding-right: 10px; min-height: 64px">
+<span style="width: 22px; flex: none; color: var(--ac)"><sc-if value="{{ d.cur }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-label="In use"><path d="{{ ic.check }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
+<span class="rl"><span>{{ d.name }}</span><span class="rs">{{ d.sub }}</span></span>
+<sc-if value="{{ d.other }}" hint-placeholder-val="{{ false }}"><button class="chip" style="color: var(--ac)" onClick="{{ d.use }}">Use</button></sc-if>
+<button class="rnd" style="width: 40px; height: 40px; border-radius: 20px; color: var(--rd)" onClick="{{ d.forget }}" aria-label="Forget {{ d.name }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ cb.hasBtn }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ reconnect }}">Reconnect</button></sc-if>
+</sc-if>
+<sc-if value="{{ noDevices }}" hint-placeholder-val="{{ false }}">
+<div class="grp" style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.buds }}" fill="none" stroke="var(--f3)" stroke-width="1.5" stroke-linecap="round"></path></svg>
+<span style="font-size: 20px; font-weight: 700">No earbuds</span>
+<span style="font-size: 15px; line-height: 21px; color: var(--f2)">Pair your earbuds in iOS Settings › Bluetooth, then add them here.</span>
+</div>
+</sc-if>
+<button class="btn2" onClick="{{ addDevice }}">Add earbuds</button>
+<span class="ft">Auralis keeps settings and battery history for each pair. Forgetting a pair here doesn’t unpair it from iPhone.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.appearance }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="sec"><div class="sh"><span>Theme</span></div><div class="seg" role="radiogroup" aria-label="Theme"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button class="{{ m.cls }}" onClick="{{ m.pick }}">{{ m.name }}</button></sc-for></div><span class="ft">System follows iPhone’s Light and Dark setting.</span></div>
+<div class="sec">
+<div class="sh"><span>Home layout</span></div>
+<div class="grp">
+<sc-for list="{{ homeRows }}" as="h" hint-placeholder-count="4"><div class="row" style="gap: 10px"><span class="rl">{{ h.name }}</span><button class="{{ h.upCls }}" onClick="{{ h.up }}" aria-label="{{ h.upA }}" style="width: 36px; height: 36px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="{{ h.dnCls }}" onClick="{{ h.down }}" aria-label="{{ h.dnA }}" style="width: 36px; height: 36px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="{{ h.sw.cls }}" onClick="{{ h.sw.flip }}" role="switch" aria-checked="{{ h.sw.aria }}" aria-label="{{ h.a11y }}"></button></div></sc-for>
+</div>
+<span class="ft">Choose what Home shows and in what order. Everything stays available in its tab.</span>
+</div>
+<div class="sec">
+<div class="sh"><span>Earbud colour</span></div>
+<div class="grp" style="padding: 18px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="display: flex; align-items: flex-end; gap: 12px"><dc-import name="G3Bud" side="L" w="48" finish="{{ fin }}" hint-size="48px,80px"></dc-import><dc-import name="G3Case" w="104" finish="{{ fin }}" hint-size="104px,85px"></dc-import><dc-import name="G3Bud" side="R" w="48" finish="{{ fin }}" hint-size="48px,80px"></dc-import></div>
+<div style="display: flex; gap: 8px"><sc-for list="{{ finishes }}" as="f" hint-placeholder-count="2"><button class="{{ f.cls }}" onClick="{{ f.pick }}">{{ f.name }}</button></sc-for></div>
+</div>
+<span class="ft">Auralis can’t read the colour of your earbuds, so choose the one that matches.</span>
+</div>
+<div class="sec">
+<div class="sh"><span>App icon</span></div>
+<div class="grp" style="padding: 16px; display: flex; justify-content: space-around">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true" style="border-radius: 13px"><defs><linearGradient id="aiL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F7F8"></stop><stop offset="1" stop-color="#D5DADE"></stop></linearGradient></defs><rect width="100" height="100" fill="url(#aiL)"></rect><g transform="translate(19.6 20.5) scale(0.59)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#1E2226" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#1E2226" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></g></svg><span class="rs">Light</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true" style="border-radius: 13px"><defs><linearGradient id="aiD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3035"></stop><stop offset="1" stop-color="#0E1013"></stop></linearGradient></defs><rect width="100" height="100" fill="url(#aiD)"></rect><g transform="translate(19.6 20.5) scale(0.59)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></g></svg><span class="rs">Dark</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true" style="border-radius: 13px"><rect width="100" height="100" fill="#050505"></rect><g transform="translate(19.6 20.5) scale(0.59)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#C8C8C8" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#C8C8C8" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#FFFFFF"></circle></g></svg><span class="rs">Tinted</span></div>
+</div>
+<span class="ft">iOS chooses the icon style from your Home Screen settings.</span>
+</div>
+<span class="ft">Auralis follows your text size, Bold Text, Increase Contrast and Reduce Motion settings.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.widgets }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="sec">
+<div class="sh"><span>Home Screen</span></div>
+<div style="display: flex; gap: 12px">
+<div style="width: 150px; height: 150px; border-radius: 26px; background: #1C1F23; color: #F2F4F5; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; flex: none" aria-label="Small battery widget preview">
+<span style="font-size: 13px; color: #A2AAB1; font-weight: 600">Buds4 Pro</span>
+<div style="display: flex; flex-direction: column; gap: 6px; font-variant-numeric: tabular-nums">
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Left</span><span>{{ bL.num }}%</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Right</span><span>{{ bR.num }}%</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: #A2AAB1"><span>Case</span><span>{{ bCase.num }}</span></div>
+</div></div>
+<div style="flex: 1; min-width: 0; height: 150px; border-radius: 26px; background: #1C1F23; color: #F2F4F5; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between" aria-label="Noise control widget preview">
+<span style="font-size: 13px; color: #A2AAB1; font-weight: 600">Noise control</span>
+<span style="font-size: 17px; font-weight: 600">{{ nmLong }}</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ keys }}" as="k" hint-placeholder-count="4"><span style="height: 28px; border-radius: 14px; background: {{ k.wbg }}; color: {{ k.wfg }}; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ k.name }}</span></sc-for></div>
+</div>
+</div>
+<span class="ft">Small and medium widgets show battery and switch noise control without opening the app. A large widget shows both. Add them from the Home Screen: touch and hold, then tap Edit › Add Widget.</span>
+</div>
+<div class="sec">
+<div class="sh"><span>Lock Screen and Control Centre</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Lock Screen widgets</span><span class="rs">Battery as a ring, a line or inline text</span></span></div>
+<div class="row"><span class="rl"><span>Control Centre controls</span><span class="rs">Noise cancelling (toggle), Ambient, Adaptive, Off</span></span></div>
+<div class="row"><span class="rl"><span>Live Activity</span><span class="rs">Battery in the Dynamic Island while connected</span></span><button class="{{ sw.liveAct.cls }}" onClick="{{ sw.liveAct.flip }}" role="switch" aria-checked="{{ sw.liveAct.aria }}" aria-label="Live Activity"><span></span></button></div>
+</div>
+</div>
+<div class="sec">
+<div class="sh"><span>Shortcuts and Siri</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Set noise control</span><span class="rs">“Set Auralis to Ambient”</span></span></div>
+<div class="row"><span class="rl"><span>Toggle noise cancelling</span></span></div>
+<div class="row"><span class="rl"><span>Apply a listening profile</span><span class="rs">New in Auralis</span></span></div>
+</div>
+<span class="ft">Widgets and controls send settings through the Auralis app in the background, so they work only while the earbuds are connected to this iPhone.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.developer }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="grp">
+<div class="row"><span class="rl"><span>Developer mode</span></span><button class="{{ sw.dev.cls }}" onClick="{{ sw.dev.flip }}" role="switch" aria-checked="{{ sw.dev.aria }}" aria-label="Developer mode"><span></span></button></div>
+<div class="row"><span class="rl"><span>Allow unverified commands</span><span class="rs">Sends commands not yet confirmed on Buds4 Pro, such as the custom EQ slot</span></span><button class="{{ sw.unv.cls }}" onClick="{{ sw.unv.flip }}" role="switch" aria-checked="{{ sw.unv.aria }}" aria-label="Allow unverified commands"><span></span></button></div>
+</div>
+<div class="grp">
+<button class="row" onClick="{{ goLab }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.lab }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg></span><span class="rl">Hardware lab</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goDiag }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.diag }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg></span><span class="rl">Diagnostics</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="sec">
+<div class="sh"><span>Reported and requested</span></div>
+<div class="grp">
+<sc-for list="{{ dvm.rows }}" as="x" hint-placeholder-count="8"><div class="row" style="align-items: flex-start; gap: 10px"><span class="rl"><span style="font-size: 15px">{{ x.k }}</span><span class="tag" style="font-size: 11px; line-height: 15px">{{ x.src }}</span></span><span style="font-size: 15px; color: var(--f2); text-align: right; max-width: 45%">{{ x.v }}</span></div></sc-for>
+</div>
+<span class="ft">Reported values come from the earbuds. Requested values are what Auralis last sent; the earbuds can’t be asked for them.</span>
+</div>
+<div class="sec">
+<div class="sh"><span>Buds4 Pro capabilities</span></div>
+<div class="grp"><sc-for list="{{ dvm.caps }}" as="x" hint-placeholder-count="8"><div class="row" style="min-height: 44px"><span class="rl" style="font-size: 15px">{{ x.n }}</span><span style="font-size: 13px; color: var(--f2); text-align: right">{{ x.v }}</span></div></sc-for></div>
+</div>
+<div class="sec">
+<div class="sh"><span>Recent commands</span></div>
+<div class="grp"><sc-for list="{{ logRows }}" as="l" hint-placeholder-count="6"><div class="row" style="min-height: 40px; gap: 8px; padding-top: 6px; padding-bottom: 6px"><span class="mono" style="font-size: 12px; color: var(--f3); flex: none">{{ l.t }}</span><span style="flex: 1; font-size: 13px; color: {{ l.kc }}">{{ l.text }}</span><span class="tag">{{ l.id }}</span></div></sc-for></div>
+<span class="ft">This prototype uses a simulated transport. In the app, the same log comes from BudsController.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.lab }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<span class="ft" style="padding: 0 4px">Try commands that aren’t confirmed on Buds4 Pro, then record what happened. Results stay on this iPhone until you export them.</span>
+<sc-if value="{{ customLocked }}" hint-placeholder-val="{{ true }}"><div class="grp row"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.lock }}" fill="none" stroke="var(--am)" stroke-width="1.8" stroke-linejoin="round"></path></svg><span class="rl"><span style="font-size: 15px; font-weight: 600">Tests are locked</span><span class="rs">Turn on Allow unverified commands in Developer to send tests.</span></span></div></sc-if>
+<sc-for list="{{ lab }}" as="x" hint-placeholder-count="4">
+<div class="grp" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 600">{{ x.name }}</span><span class="{{ x.stCls }}">{{ x.st }}</span></div>
+<span class="rs" style="font-size: 15px; line-height: 20px">{{ x.detail }}</span>
+<span class="tag">{{ x.cmd }}</span>
+<div style="display: flex; gap: 8px; align-items: center"><button class="btn2 {{ offCls }}" style="min-height: 36px; border-radius: 18px; font-size: 14px; padding: 0 14px" onClick="{{ x.test }}">Send test</button><div class="seg" style="flex: 1"><sc-for list="{{ x.outcomes }}" as="o" hint-placeholder-count="3"><button class="{{ o.cls }}" onClick="{{ o.pick }}" style="font-size: 12px; padding: 0 4px">{{ o.name }}</button></sc-for></div></div>
+</div>
+</sc-for>
+<div class="grp">
+<button class="row" onClick="{{ labExport }}"><span class="rl">Export anonymised results</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ labReset }}"><span class="rl">Restore my settings</span></button>
+</div>
+<span class="ft">Fit test, in-ear detection status and charging status can’t be tested: they need a connection type iOS apps can’t use.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.diagnostics }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="grp">
+<div class="row"><span class="rl">Connection</span><span class="rv">{{ connTxt }}</span></div>
+<div class="row"><span class="rl">Model</span><span class="rv">Galaxy Buds4 Pro</span></div>
+<div class="row"><span class="rl">Firmware</span><span class="rv">R640XXU0AYK2</span></div>
+<div class="row"><span class="rl">Transport</span><span class="rv">Bluetooth LE · simulated</span></div>
+</div>
+<div class="sec">
+<div class="sh"><span>Log</span><sc-if value="{{ hasLog }}" hint-placeholder-val="{{ true }}"><button class="lk" onClick="{{ clearLog }}" style="color: var(--rd)">Clear</button></sc-if></div>
+<sc-if value="{{ hasLog }}" hint-placeholder-val="{{ true }}">
+<div class="grp"><sc-for list="{{ logRows }}" as="l" hint-placeholder-count="6"><div class="row" style="min-height: 44px; gap: 10px; align-items: flex-start"><span class="mono" style="font-size: 12px; color: var(--f3); flex: none; padding-top: 2px">{{ l.t }}</span><span class="rl"><span style="font-size: 15px; color: {{ l.kc }}">{{ l.text }}</span><sc-if value="{{ l.hasId }}" hint-placeholder-val="{{ false }}"><span class="tag">{{ l.id }}</span></sc-if></span></div></sc-for></div>
+</sc-if>
+<sc-if value="{{ noLog }}" hint-placeholder-val="{{ false }}"><div class="grp" style="padding: 28px 20px; text-align: center"><span style="font-size: 15px; color: var(--f2)">No events yet. Connection changes and the settings Auralis sends appear here.</span></div></sc-if>
+</div>
+<button class="btn2" onClick="{{ share }}">Share anonymised report</button>
+<span class="ft">The report removes your earbuds’ address and name. Nothing is sent unless you share it.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.about }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0 4px; text-align: center">
+<svg width="96" height="96" viewBox="0 0 100 100" aria-label="Auralis app icon" style="border-radius: 22px; box-shadow: 0 6px 18px var(--sh)"><defs><linearGradient id="abD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3035"></stop><stop offset="1" stop-color="#0E1013"></stop></linearGradient></defs><rect width="100" height="100" fill="url(#abD)"></rect><g transform="translate(19.6 20.5) scale(0.59)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></g></svg>
+<span style="font-size: 28px; font-weight: 700">Auralis</span>
+<span style="font-size: 15px; color: var(--f2)">Companion for Galaxy Buds4 Pro</span>
+<span class="rs">Version 1.0 · design prototype</span>
+</div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Built on Pinna</span><span class="rs">by ZASAonSK · MIT License</span></span></div>
+<button class="row" onClick="{{ goLicenses }}"><span class="rl">Open-source licences</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="sec"><div class="sh"><span>Privacy</span></div><div class="grp"><div class="row"><span class="rs" style="font-size: 15px; line-height: 20px; color: var(--fg)">Everything stays on this iPhone. Auralis has no account, no analytics and no server.</span></div></div></div>
+<span class="ft">Auralis is an independent app. It isn’t made, endorsed or supported by Samsung. Galaxy and Galaxy Buds are trademarks of Samsung Electronics.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.licenses }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="grp">
+<div class="row"><span class="rl"><span>Pinna</span><span class="rs">ZASAonSK · MIT License</span></span></div>
+<div class="row"><span class="rl"><span>Inter Tight</span><span class="rs">The Inter Project Authors · SIL Open Font License 1.1 · used in the Auralis logo only</span></span></div>
+</div>
+<div class="sec">
+<div class="sh"><span>MIT License</span></div>
+<div class="grp" style="padding: 14px 16px"><span class="mono" style="font-size: 12px; line-height: 18px; color: var(--f2); white-space: pre-line">Copyright (c) ZASAonSK
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</span></div>
+<span class="ft">The production app shows the exact copyright line from Pinna’s LICENSE file.</span>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  renderVals() { return this.props.a || {}; }
+}
+</script>
+</body>
+</html>

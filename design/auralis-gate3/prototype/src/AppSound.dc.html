@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis Sound screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display: contents">
+
+<sc-if value="{{ r.sound }}" hint-placeholder-val="{{ true }}">
+<div class="sc fade">
+<h1 class="lt">Sound</h1>
+<sc-if value="{{ cb.show }}" hint-placeholder-val="{{ false }}"><div class="grp row" role="status"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.warn }}" fill="none" stroke="var(--am)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg><span class="rl"><span style="font-size: 15px; font-weight: 600">{{ cb.title }}</span><span class="rs">Changes can’t be sent until the earbuds reconnect.</span></span></div></sc-if>
+
+<div class="sec">
+<div class="sh"><span>Equalizer</span><sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag">0x86 · requested</span></sc-if></div>
+<div class="grp" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<svg width="100%" height="70" viewBox="0 0 330 70" preserveAspectRatio="none" aria-label="Gain curve for {{ eqName }}, approximate"><line x1="0" y1="35" x2="330" y2="35" stroke="var(--sep)"></line><path d="{{ eqCard }}" fill="none" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
+<span style="font-size: 22px; font-weight: 700">{{ eqName }}</span>
+<div class="{{ offCls }}" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ eqChips }}" as="c" hint-placeholder-count="7"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div>
+</div>
+<div class="grp">
+<button class="row" onClick="{{ goEq }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.eq }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">Custom EQ</span><span class="rv">Edit</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goPresets }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.prof }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">Saved presets</span><span class="rv">{{ presetCount }}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<span class="ft">The curve shows the gain Auralis asks for, not what reaches your ear. Samsung doesn’t publish its preset curves, so theirs are approximate.<sc-if value="{{ customLocked }}" hint-placeholder-val="{{ true }}"> Custom EQ is saved on this iPhone. Sending it to Buds4 Pro is still being verified.</sc-if></span>
+</div>
+
+<div class="sec">
+<div class="sh"><span>Listening</span></div>
+<div class="grp">
+<button class="row" onClick="{{ goProfiles }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.buds }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">Listening profiles</span><span class="rv">{{ profileTxt }}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goAmbient }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.amb }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">Ambient sound</span><span class="rv">{{ tray.ambTxt }}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Balance</span><span style="font-size: 15px; font-weight: 400; color: var(--f2)">{{ balTxt }}</span></div>
+<div class="grp row" style="gap: 14px"><span style="font-size: 15px; font-weight: 600; color: var(--f2)">L</span><input class="rng" type="range" min="0" max="32" step="1" value="{{ bal }}" onInput="{{ onBal }}" aria-label="Balance, {{ balTxt }}" aria-valuetext="{{ balTxt }}"><span style="font-size: 15px; font-weight: 600; color: var(--f2)">R</span></div>
+</div>
+
+<div class="sec">
+<div class="sh"><span>Needs a Samsung phone</span></div>
+<div class="grp"><div class="row"><span class="rl"><span style="font-size: 15px">360 Audio, Auto Switch</span><span class="rs">These rely on Samsung’s own software, so Auralis can’t offer them.</span></span></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.eqEditor }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push" style="padding-bottom: 48px">
+<div class="grp row" style="gap: 10px"><span class="rl"><span style="font-size: 17px; font-weight: 600">{{ ed.name }}</span><span class="rs">{{ ed.dirtyTxt }}</span></span><button class="txtb" onClick="{{ goPresets }}" style="font-size: 15px">Presets</button></div>
+<div class="seg" role="tablist" aria-label="Compare curves"><sc-for list="{{ ed.ab }}" as="t" hint-placeholder-count="2"><button class="{{ t.cls }}" onClick="{{ t.pick }}" role="tab">{{ t.name }}</button></sc-for></div>
+<div class="grp" style="padding: 10px 8px 8px">
+<svg width="100%" height="220" viewBox="0 0 354 220" style="display: block; touch-action: none; cursor: ns-resize" role="img" aria-label="Equalizer curve, 9 bands from 63 hertz to 16 kilohertz, minus 10 to plus 10 decibels. Use the band buttons and the stepper below to adjust." onPointerDown="{{ ed.pDown }}" onPointerMove="{{ ed.pMove }}" onPointerUp="{{ ed.pUp }}" onPointerLeave="{{ ed.pUp }}">
+<sc-for list="{{ ed.gridY }}" as="gy" hint-placeholder-count="5"><line x1="20" y1="{{ gy.y }}" x2="340" y2="{{ gy.y }}" stroke="var(--sep)" stroke-dasharray="2 4"></line><text x="350" y="{{ gy.ty }}" font-size="10" text-anchor="end" fill="var(--f3)" font-family="-apple-system, Inter, sans-serif">{{ gy.t }}</text></sc-for>
+<path d="{{ ed.pathB }}" fill="none" stroke="var(--f2)" stroke-width="{{ ed.bW }}" stroke-dasharray="5 5" opacity="{{ ed.bOp }}"></path>
+<g opacity="{{ ed.aOp }}"><path d="{{ ed.fillA }}" fill="var(--ac)" opacity="0.10"></path><path d="{{ ed.pathA }}" fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round"></path>
+<sc-for list="{{ ed.pts }}" as="pt" hint-placeholder-count="9"><circle cx="{{ pt.cx }}" cy="{{ pt.cy }}" r="{{ pt.r }}" fill="{{ pt.fill }}" stroke="var(--ac)" stroke-width="2"></circle></sc-for></g>
+</svg>
+<div style="display: flex; gap: 2px" role="group" aria-label="Bands"><sc-for list="{{ ed.bands }}" as="bd" hint-placeholder-count="9"><button class="{{ bd.cls }}" onClick="{{ bd.pick }}" aria-label="{{ bd.a11y }}"><span style="font-size: 13px; font-weight: 600; color: var(--fg)">{{ bd.v }}</span><span>{{ bd.f }}</span></button></sc-for></div>
+</div>
+<div class="grp row" style="gap: 12px"><button class="rnd" style="width: 44px; height: 44px; border-radius: 22px" onClick="{{ ed.minus }}" aria-label="Lower selected band"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.minus }}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button><span style="flex: 1; display: flex; flex-direction: column; align-items: center"><span style="font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums" aria-live="polite">{{ ed.selV }} dB</span><span class="rs">{{ ed.selF }} · −10 to +10</span></span><button class="rnd" style="width: 44px; height: 44px; border-radius: 22px" onClick="{{ ed.plus }}" aria-label="Raise selected band"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.plus }}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button></div>
+<div class="sec"><div class="sh"><span>Compare with</span><button class="lk" onClick="{{ ed.reset }}">Reset to flat</button></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ ed.refs }}" as="c" hint-placeholder-count="6"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div></div>
+<div class="sec">
+<div class="grp">
+<div class="row"><span class="rl"><span style="font-size: 15px; font-weight: 600">Send to earbuds</span><span class="rs"><span style="color: var(--am)">Experimental · </span>Sent as the custom slot, as Pinna does today. Buds4 Pro may also reset it when noise control changes, so Auralis sends it again after its own changes.</span></span></div>
+<sc-if value="{{ ed.unlocked }}" hint-placeholder-val="{{ false }}"><div class="row {{ offCls }}"><button class="btn2" style="flex: 1" onClick="{{ ed.send }}">Send this curve</button></div></sc-if>
+</div>
+<span class="ft">A and B switch the curve you see; Send plays the one shown. Your curves are kept on this iPhone. Which slot Buds4 Pro uses is tested in the Hardware lab.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.presets }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<sc-if value="{{ hasPresets }}" hint-placeholder-val="{{ true }}">
+<div class="grp">
+<sc-for list="{{ presets }}" as="p" hint-placeholder-count="3">
+<div class="row" style="gap: 10px; padding-right: 8px">
+<button style="flex: 1; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; text-align: left; min-height: 44px; min-width: 0" onClick="{{ p.load }}" aria-label="Open {{ p.name }} in Custom EQ">
+<svg width="64" height="30" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="flex: none; background: var(--cell2); border-radius: 8px"><path d="{{ p.thumb }}" fill="none" stroke="var(--ac)" stroke-width="2.4" vector-effect="non-scaling-stroke"></path></svg>
+<span class="rl"><span style="font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ p.name }}</span><sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}"><span class="rs">Open in Custom EQ</span></sc-if></span>
+</button>
+<button class="rnd" style="width: 40px; height: 40px; border-radius: 20px" onClick="{{ p.ren }}" aria-label="Rename {{ p.name }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+<button class="rnd" style="width: 40px; height: 40px; border-radius: 20px" onClick="{{ p.dup }}" aria-label="Duplicate {{ p.name }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8Z M5 15V5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+<button class="rnd" style="width: 40px; height: 40px; border-radius: 20px; color: var(--rd)" onClick="{{ p.del }}" aria-label="Delete {{ p.name }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<div class="grp">
+<button class="row" onClick="{{ openIO }}"><span class="rl">Export all presets</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goEq }}"><span class="rl">New preset in Custom EQ</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<span class="ft">Presets live on this iPhone and use the pinna-eq-presets/1 format, so they move between Auralis and Pinna.</span>
+</sc-if>
+<sc-if value="{{ noPresets }}" hint-placeholder-val="{{ false }}">
+<div class="grp" style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.eq }}" fill="none" stroke="var(--f3)" stroke-width="1.5" stroke-linecap="round"></path></svg>
+<span style="font-size: 20px; font-weight: 700">No saved presets</span>
+<span style="font-size: 15px; line-height: 21px; color: var(--f2)">Shape a curve in Custom EQ and save it, or import presets from Pinna.</span>
+<button class="btn" style="align-self: stretch; margin-top: 6px" onClick="{{ goEq }}">Open Custom EQ</button>
+<button class="btn2" style="align-self: stretch" onClick="{{ openImport }}">Import presets</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.profiles }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<span class="ft" style="padding: 0 4px">A profile sends noise control, ambient level, voice detect, EQ and balance in one tap. Profiles are stored on this iPhone.</span>
+<sc-if value="{{ hasProfiles }}" hint-placeholder-val="{{ true }}">
+<div class="grp">
+<sc-for list="{{ profiles }}" as="p" hint-placeholder-count="4">
+<div class="row" style="gap: 10px; padding-right: 10px">
+<span style="width: 22px; flex: none; color: var(--ac)"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-label="Active"><path d="{{ ic.check }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
+<span class="rl"><span style="font-size: 17px">{{ p.name }}</span><span class="rs">{{ p.summary }}</span><sc-if value="{{ p.edited }}" hint-placeholder-val="{{ false }}"><span class="rs" style="color: var(--am)">Changed since you applied it</span></sc-if></span>
+<sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}"><button class="chip {{ offCls }}" style="color: var(--ac)" onClick="{{ p.apply }}" aria-label="Apply {{ p.name }}">Apply</button></sc-if>
+<button class="rnd" style="width: 40px; height: 40px; border-radius: 20px" onClick="{{ p.edit }}" aria-label="Edit {{ p.name }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noProfiles }}" hint-placeholder-val="{{ false }}">
+<div class="grp" style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.buds }}" fill="none" stroke="var(--f3)" stroke-width="1.5" stroke-linecap="round"></path></svg>
+<span style="font-size: 20px; font-weight: 700">No profiles yet</span>
+<span style="font-size: 15px; line-height: 21px; color: var(--f2)">Set up your earbuds the way you like them, then save it as a profile for your commute, office or workout.</span>
+</div>
+</sc-if>
+<button class="btn2" onClick="{{ newProfile }}">New profile from current settings</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.profileEdit }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push" style="padding-bottom: 48px">
+<div class="sec"><div class="sh"><span>Name</span></div><input class="inp" value="{{ pd.name }}" onInput="{{ pd.onName }}" maxlength="40" aria-label="Profile name" style="background: var(--cell)"></div>
+<div class="sec"><div class="sh"><span>Noise control</span></div><div class="seg" role="radiogroup" aria-label="Noise control"><sc-for list="{{ pd.noise }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}">{{ o.name }}</button></sc-for></div></div>
+<div class="sec"><div class="sh"><span>Ambient level</span><span style="font-size: 15px; font-weight: 400; color: var(--f2)">{{ pd.ambTxt }}</span></div><div class="grp row"><div class="steps"><sc-for list="{{ pd.steps }}" as="st" hint-placeholder-count="5"><button class="{{ st.cls }}" onClick="{{ st.pick }}" aria-label="{{ st.a11y }}"></button></sc-for></div></div></div>
+<div class="grp">
+<div class="row"><span class="rl">Voice detect</span><button class="{{ pd.vd.cls }}" onClick="{{ pd.vd.flip }}" role="switch" aria-checked="{{ pd.vd.aria }}" aria-label="Voice detect"><span></span></button></div>
+<div class="row"><span class="rl"><span>Siren detect</span><span class="rs">Experimental on Buds4 Pro</span></span><button class="{{ pd.siren.cls }}" onClick="{{ pd.siren.flip }}" role="switch" aria-checked="{{ pd.siren.aria }}" aria-label="Siren detect"><span></span></button></div>
+</div>
+<div class="sec"><div class="sh"><span>Equalizer</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pd.eq }}" as="c" hint-placeholder-count="6"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div></div>
+<div class="sec"><div class="sh"><span>Balance</span><span style="font-size: 15px; font-weight: 400; color: var(--f2)">{{ pd.balTxt }}</span></div><div class="grp row" style="gap: 14px"><span style="font-size: 15px; font-weight: 600; color: var(--f2)">L</span><input class="rng" type="range" min="0" max="32" step="1" value="{{ pd.bal }}" onInput="{{ pd.onBal }}" aria-label="Balance" aria-valuetext="{{ pd.balTxt }}"><span style="font-size: 15px; font-weight: 600; color: var(--f2)">R</span></div></div>
+<button class="btn2" onClick="{{ pd.fromCurrent }}">Use current earbud settings</button>
+<sc-if value="{{ pd.notNew }}" hint-placeholder-val="{{ true }}"><div class="grp"><button class="row red" style="justify-content: center" onClick="{{ pd.del }}">Delete profile</button></div></sc-if>
+<span class="ft">Custom EQ isn’t part of profiles until sending it is verified. Settings these earbuds don’t support are skipped when a profile is applied.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.ambient }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Ambient level</span><span style="font-size: 15px; font-weight: 400; color: var(--f2)">{{ tray.ambTxt }}</span></div>
+<div class="grp row"><div class="steps"><sc-for list="{{ steps }}" as="st" hint-placeholder-count="5"><button class="{{ st.cls }}" onClick="{{ st.pick }}" aria-label="{{ st.a11y }}"></button></sc-for></div></div>
+<span class="ft">Used in Ambient and Adaptive modes.</span>
+</div>
+<div class="sec {{ offCls }}">
+<div class="grp">
+<div class="row"><span class="rl"><span>Customise ambient sound</span><span class="rs">Separate left and right levels, and tone</span><span class="rs" style="color: var(--am)">Experimental</span></span><button class="{{ sw.ambCustom.cls }}" onClick="{{ sw.ambCustom.flip }}" role="switch" aria-checked="{{ sw.ambCustom.aria }}" aria-label="Customise ambient sound"><span></span></button></div>
+</div>
+<div class="{{ am.offCls }}" style="display: flex; flex-direction: column; gap: 8px">
+<div class="grp">
+<div class="row" style="gap: 14px"><span style="width: 52px; font-size: 15px">Left</span><div class="steps"><sc-for list="{{ am.l }}" as="st" hint-placeholder-count="3"><button class="{{ st.cls }}" onClick="{{ st.pick }}" aria-label="{{ st.a11y }}"></button></sc-for></div><span class="rs" style="width: 56px; text-align: right">{{ am.lTxt }}</span></div>
+<div class="row" style="gap: 14px"><span style="width: 52px; font-size: 15px">Right</span><div class="steps"><sc-for list="{{ am.r }}" as="st" hint-placeholder-count="3"><button class="{{ st.cls }}" onClick="{{ st.pick }}" aria-label="{{ st.a11y }}"></button></sc-for></div><span class="rs" style="width: 56px; text-align: right">{{ am.rTxt }}</span></div>
+</div>
+<div class="sh"><span>Tone</span></div>
+<div class="seg" role="radiogroup" aria-label="Tone"><sc-for list="{{ am.tone }}" as="t" hint-placeholder-count="5"><button class="{{ t.cls }}" onClick="{{ t.pick }}" style="font-size: 13px; padding: 0 4px">{{ t.name }}</button></sc-for></div>
+</div>
+<span class="ft">Customisation has worked in testing but isn’t confirmed on every firmware. If you hear no change, turn it off.</span>
+</div>
+<div class="sec {{ offCls }}">
+<div class="grp"><div class="row"><span class="rl"><span>Ambient sound during calls</span><span class="rs">Hear your own voice on calls</span></span><button class="{{ sw.sidetone.cls }}" onClick="{{ sw.sidetone.flip }}" role="switch" aria-checked="{{ sw.sidetone.aria }}" aria-label="Ambient sound during calls"><span></span></button></div></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  renderVals() { return this.props.a || {}; }
+}
+</script>
+</body>
+</html>

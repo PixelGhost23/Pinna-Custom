@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earbud illustration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes zp{0%,100%{opacity:.35}50%{opacity:.9}}.zp{animation:zp 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.zp{animation:none}}
+</style>
+</helmet>
+<svg width="{{ w }}" height="{{ h }}" viewBox="0 0 120 210" role="img" aria-label="{{ aria }}" style="display: block; overflow: visible">
+<defs>
+<linearGradient id="{{ gBody }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ c.b0 }}"></stop><stop offset="0.55" stop-color="{{ c.b1 }}"></stop><stop offset="1" stop-color="{{ c.b2 }}"></stop></linearGradient>
+<linearGradient id="{{ gStem }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{ c.s0 }}"></stop><stop offset="0.45" stop-color="{{ c.s1 }}"></stop><stop offset="1" stop-color="{{ c.s2 }}"></stop></linearGradient>
+<linearGradient id="{{ gMetal }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{ c.m0 }}"></stop><stop offset="0.35" stop-color="{{ c.m1 }}"></stop><stop offset="0.6" stop-color="{{ c.m2 }}"></stop><stop offset="1" stop-color="{{ c.m3 }}"></stop></linearGradient>
+<radialGradient id="{{ gTip }}" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="{{ c.t0 }}"></stop><stop offset="1" stop-color="{{ c.t1 }}"></stop></radialGradient>
+</defs>
+<ellipse cx="54" cy="204" rx="30" ry="4" fill="#000000" opacity="0.18"></ellipse>
+<g transform="{{ mirror }}">
+<g transform="rotate(4 49 130)">
+<rect x="36" y="66" width="26" height="126" rx="11" fill="url(#{{ gStem }})" stroke="{{ c.edge }}" stroke-width="0.8"></rect>
+<rect x="40" y="102" width="18" height="46" rx="8" fill="{{ c.recess }}"></rect>
+<line x1="42" y1="103.2" x2="56" y2="103.2" stroke="{{ c.rim }}" stroke-width="0.7"></line>
+<path d="M36 160 h26 v21 a11 11 0 0 1 -11 11 h-4 a11 11 0 0 1 -11 -11 z" fill="url(#{{ gMetal }})"></path>
+<line x1="37" y1="166" x2="61" y2="166" stroke="#FFFFFF" stroke-width="0.4" opacity="0.35"></line>
+<line x1="37" y1="172" x2="61" y2="172" stroke="#FFFFFF" stroke-width="0.4" opacity="0.25"></line>
+<line x1="37" y1="178" x2="61" y2="178" stroke="#FFFFFF" stroke-width="0.4" opacity="0.2"></line>
+<rect x="42" y="76" width="14" height="6" rx="3" fill="{{ c.mesh }}"></rect>
+<circle cx="45.5" cy="79" r="0.8" fill="{{ c.meshDot }}"></circle><circle cx="49" cy="79" r="0.8" fill="{{ c.meshDot }}"></circle><circle cx="52.5" cy="79" r="0.8" fill="{{ c.meshDot }}"></circle>
+<sc-if value="{{ zPinch }}" hint-placeholder-val="{{ false }}"><rect class="zp" x="39" y="101" width="20" height="48" rx="9" fill="#5BD3E3" fill-opacity="0.22" stroke="#5BD3E3" stroke-width="1.4"></rect></sc-if>
+<sc-if value="{{ zSwipe }}" hint-placeholder-val="{{ false }}"><g class="zp" stroke="#5BD3E3" stroke-width="1.6" stroke-linecap="round" fill="none"><line x1="49" y1="106" x2="49" y2="144"></line><path d="M45 111 l4 -5 l4 5 M45 139 l4 5 l4 -5"></path></g></sc-if>
+</g>
+<ellipse cx="57" cy="50" rx="39" ry="34" transform="rotate(-12 57 50)" fill="url(#{{ gBody }})" stroke="{{ c.edge }}" stroke-width="0.8"></ellipse>
+<path d="M30 36 a34 30 -12 0 1 40 -16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="{{ c.hl }}"></path>
+<rect x="82" y="30" width="18" height="18" rx="6" transform="rotate(-28 91 39)" fill="{{ c.nozzle }}"></rect>
+<ellipse cx="101" cy="31" rx="13" ry="17.5" transform="rotate(-28 101 31)" fill="url(#{{ gTip }})" stroke="{{ c.edge }}" stroke-width="0.6"></ellipse>
+<ellipse cx="105" cy="28.5" rx="4.5" ry="7.5" transform="rotate(-28 105 28.5)" fill="{{ c.tipHole }}"></ellipse>
+</g>
+<text x="{{ markX }}" y="96" font-size="7" font-family="-apple-system, Inter, sans-serif" font-weight="600" text-anchor="middle" fill="{{ c.mark }}">{{ side }}</text>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"side":{"editor":"enum","options":["L","R"],"default":"L"},"finish":{"editor":"enum","options":["graphite","silver"],"default":"graphite"},"zone":{"editor":"enum","options":["none","pinch","swipe"],"default":"none"},"w":{"editor":"int","min":24,"max":400,"default":120},"$preview":{"width":120,"height":210}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const side = this.props.side === 'R' ? 'R' : 'L';
+    const finish = this.props.finish === 'silver' ? 'silver' : 'graphite';
+    const zone = this.props.zone || 'none';
+    const w = +(this.props.w || 120);
+    const C = {
+      graphite: { b0: '#454A50', b1: '#1C1E21', b2: '#0E0F11', s0: '#2C3034', s1: '#202326', s2: '#131517', m0: '#4D5359', m1: '#B6BCC2', m2: '#7A8086', m3: '#3A3F44', t0: '#3A3D41', t1: '#141516', nozzle: '#17191B', tipHole: '#08090A', edge: 'rgba(255,255,255,0.10)', recess: 'rgba(0,0,0,0.28)', rim: 'rgba(255,255,255,0.10)', mesh: '#050506', meshDot: 'rgba(255,255,255,0.28)', hl: '0.22', mark: 'rgba(255,255,255,0.45)' },
+      silver: { b0: '#FFFFFF', b1: '#E9ECEE', b2: '#C3C9CE', s0: '#F7F8F9', s1: '#E6E9EC', s2: '#CDD2D7', m0: '#A1A8AF', m1: '#F2F4F5', m2: '#BEC4CA', m3: '#8C949B', t0: '#F4F5F6', t1: '#C9CED2', nozzle: '#D5D9DD', tipHole: '#9CA3A9', edge: 'rgba(0,0,0,0.14)', recess: 'rgba(0,0,0,0.07)', rim: 'rgba(255,255,255,0.9)', mesh: '#5B6167', meshDot: 'rgba(255,255,255,0.5)', hl: '0.7', mark: 'rgba(0,0,0,0.38)' }
+    }[finish];
+    const k = finish + side;
+    return {
+      w, h: Math.round(w * 1.75), side, c: C,
+      gBody: 'bb' + k, gStem: 'bs' + k, gMetal: 'bm' + k, gTip: 'bt' + k,
+      mirror: side === 'R' ? 'translate(120 0) scale(-1 1)' : 'translate(0 0)',
+      markX: side === 'R' ? 71 : 49,
+      zPinch: zone === 'pinch', zSwipe: zone === 'swipe',
+      aria: (side === 'L' ? 'Left' : 'Right') + ' earbud illustration, ' + finish
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 2 — Hardware representation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5BD3E3;text-decoration:none}a:hover{text-decoration:underline}
+.seg{border:0;cursor:pointer;font:500 14px Inter,sans-serif;padding:0 18px;border-radius:999px;min-height:44px}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.mk{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#5BD3E3;color:#0C0D0F;font:600 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(91,211,227,0.18)}
+</style>
+</helmet>
+<div class="sf" style="width: 1440px; box-sizing: border-box; padding: 88px 112px 96px; background: #0E1012; color: #ECEEF0; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">GATE 2 · PRODUCT REPRESENTATION</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 56px; letter-spacing: -0.02em; line-height: 1.05">Galaxy Buds4 Pro, drawn honestly</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #B4BCC3">These are original vector illustrations, built from the published design (lollipop housing, a flat blade stem with a metal cap, a square case with a clear lid). They aren’t traced from Samsung renders and contain no Samsung marks. They’re illustrative: the app never moves them to suggest whether a bud is in an ear or in the case.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+<div role="group" aria-label="Finish" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ finishes }}" as="m" hint-placeholder-count="2"><button class="seg" onClick="{{ m.pick }}" style="min-width: 60px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+<div role="group" aria-label="View" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ views }}" as="m" hint-placeholder-count="5"><button class="seg" onClick="{{ m.pick }}" style="min-width: 60px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 820px minmax(0, 1fr); gap: 32px">
+<div style="height: 720px; border-radius: 32px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 90% at 50% 30%, #23272C 0%, #121417 60%, #0A0B0D 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px #24292E">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.05)); border-top: 1px solid rgba(255,255,255,0.05)"></div>
+
+<sc-if value="{{ vSet }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; align-items: flex-end; gap: 36px; padding-bottom: 40px">
+<dc-import name="Bud" side="L" finish="{{ finish }}" w="150" hint-size="150,262"></dc-import>
+<dc-import name="Case" view="open" finish="{{ finish }}" buds="{{ false }}" w="280" hint-size="280,350"></dc-import>
+<dc-import name="Bud" side="R" finish="{{ finish }}" w="150" hint-size="150,262"></dc-import>
+</div>
+</sc-if>
+
+<sc-if value="{{ vInCase }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: flex-end; gap: 56px; padding-bottom: 40px">
+<dc-import name="Case" view="open" finish="{{ finish }}" buds="{{ true }}" w="300" hint-size="300,375"></dc-import>
+<dc-import name="Case" view="front" finish="{{ finish }}" buds="{{ true }}" w="260" hint-size="260,146"></dc-import>
+</div>
+</sc-if>
+
+<sc-if value="{{ vOne }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; width: 300px; height: 525px">
+<dc-import name="Bud" side="{{ side }}" finish="{{ finish }}" w="300" hint-size="300,525"></dc-import>
+<sc-for list="{{ marks }}" as="k" hint-placeholder-count="6"><span class="mk" style="left: {{ k.x }}px; top: {{ k.y }}px">{{ k.n }}</span></sc-for>
+</div>
+</sc-if>
+
+<span style="position: absolute; left: 28px; bottom: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #7D858C">ILLUSTRATIVE · ORIGINAL VECTOR · NOT TO SCALE ACROSS VIEWS</span>
+<span style="position: absolute; right: 28px; bottom: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #7D858C">{{ caption }}</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="background: #16191C; border-radius: 24px; padding: 24px 24px 18px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #9AA3AB">ANATOMY</span>
+<sc-for list="{{ anatomy }}" as="a" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid #23272C">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #5BD3E3; color: #0C0D0F; font: 600 11px Inter, sans-serif; display: flex; align-items: center; justify-content: center">{{ a.n }}</span>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">{{ a.t }}</span><span style="font-size: 13px; line-height: 1.45; color: #9AA3AB">{{ a.d }}</span></div>
+</div>
+</sc-for>
+</div>
+<div style="background: #16191C; border-radius: 24px; padding: 22px 24px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #9AA3AB">FINISHES</span>
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#454A50,#0E0F11); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15)"></span><span style="font-size: 14px; line-height: 1.45; color: #C9D0D6"><b style="font-weight: 600; color: #ECEEF0">Graphite</b> stands in for retail Black</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FFFFFF,#C3C9CE)"></span><span style="font-size: 14px; line-height: 1.45; color: #C9D0D6"><b style="font-weight: 600; color: #ECEEF0">Silver</b> stands in for retail White</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #9AA3AB">Pink Gold is reported as a third colour. It’s deferred until there’s a reliable way to tell the colour from the device. Until then the user picks a finish in Settings; the app doesn’t claim to detect it.</span>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="background: #16191C; border-radius: 24px; padding: 26px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #9AA3AB">WHAT THE RESEARCH SAYS</span>
+<sc-for list="{{ facts }}" as="f" hint-placeholder-count="6"><span style="font-size: 14px; line-height: 1.5; color: #C9D0D6">— {{ f }}</span></sc-for>
+</div>
+<div style="background: #16191C; border-radius: 24px; padding: 26px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #9AA3AB">SOURCES · REFERENCE ONLY</span>
+<sc-for list="{{ sources }}" as="s" hint-placeholder-count="8"><a href="{{ s.u }}" target="_blank" rel="noopener" style="font-size: 14px; line-height: 1.45">{{ s.t }}</a></sc-for>
+</div>
+<div style="background: #16191C; border-radius: 24px; padding: 26px; box-shadow: inset 0 0 0 1px #E8B66A; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #E8B66A">RIGHTS &amp; USAGE</span>
+<sc-for list="{{ rights }}" as="r" hint-placeholder-count="5"><span style="font-size: 14px; line-height: 1.5; color: #C9D0D6">{{ r }}</span></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1680}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { finish: 'graphite', view: 'set' }; }
+  renderVals() {
+    const { finish, view } = this.state;
+    const seg = (on) => on ? 'background: #ECEEF0; color: #0E1012' : 'background: transparent; color: #B4BCC3';
+    const side = view === 'R' ? 'R' : 'L';
+    const pts = [[252, 76], [118, 118], [122, 198], [128, 312], [158, 240], [124, 440]];
+    const marks = pts.map(([x, y], i) => ({ n: i + 1, x: side === 'R' ? 300 - x : x, y }));
+    return {
+      finish, side, marks,
+      vSet: view === 'set', vInCase: view === 'case', vOne: view === 'L' || view === 'R',
+      caption: { set: 'BOTH BUDS · OPEN CASE', case: 'IN CASE · OPEN AND FRONT', L: 'LEFT · OUTER FACE', R: 'RIGHT · OUTER FACE' }[view],
+      finishes: [['graphite', 'Graphite'], ['silver', 'Silver']].map(([id, label]) => ({ label, pick: () => this.setState({ finish: id }), st: seg(finish === id) })),
+      views: [['set', 'Buds + case'], ['case', 'In case'], ['L', 'Left'], ['R', 'Right']].map(([id, label]) => ({ label, pick: () => this.setState({ view: id }), st: seg(view === id) })),
+      anatomy: [
+        { n: 1, t: 'Ear tip', d: 'Oval silicone tip on an angled nozzle. It points forward and in, which is why L and R are mirror images.' },
+        { n: 2, t: 'Housing', d: 'A rounded “lollipop” body that sits in the concha. It’s glossy and the darkest part on Black.' },
+        { n: 3, t: 'Mesh mic port', d: 'Near the top of the stem. It’s drawn as a slot, not a branded grille.' },
+        { n: 4, t: 'Pinch area', d: 'A recessed section on the flat stem. Pinch and swipe gestures land here; Controls highlights it.' },
+        { n: 5, t: 'Flat blade stem', d: 'Flat faces rather than the round stems of earlier generations. It reads as a blade side-on.' },
+        { n: 6, t: 'Metal cap', d: 'Brushed metal at the stem end, where the charging contacts are. This is the Pro’s main material cue.' }
+      ],
+      facts: [
+        'Buds4 Pro moves to a flat, blade-like stem with a metal cap at the end, replacing the triangular stems of Buds3.',
+        'The housing is a rounded “lollipop” form with an oval silicone tip.',
+        'The case is roughly square with rounded corners and a transparent lid. The buds lie flat inside it rather than standing upright.',
+        'Retail colours are reported as Black and White, with Pink Gold in some markets.',
+        'Head gestures (nod or shake to answer) are reported for the Pro. In Auralis they’re experimental and need a capability check.',
+        'Measurements are approximate (about 51 × 51 × 28 mm for the case); the drawings follow proportions, not CAD.'
+      ],
+      sources: [
+        { t: 'Samsung Newsroom SG · Buds4 series first look', u: 'https://news.samsung.com/sg/galaxy-unpacked-2026-a-first-look-at-the-galaxy-buds4-series-precision-sound-meets-intelligent-design' },
+        { t: 'Samsung US · Galaxy Buds4 Pro product page', u: 'https://www.samsung.com/us/audio-sound/galaxy-buds4-pro/' },
+        { t: 'Wikipedia · Samsung Galaxy Buds 4', u: 'https://en.wikipedia.org/wiki/Samsung_Galaxy_Buds_4' },
+        { t: 'Gizmodo · Buds 4 and 4 Pro change up the look', u: 'https://gizmodo.com/samsungs-galaxy-buds-4-and-4-pro-change-up-the-look-big-time-2000725986' },
+        { t: 'Android Headlines · Buds 4 Pro review', u: 'https://www.androidheadlines.com/samsung-galaxy-buds-4-pro-review' },
+        { t: 'GSMArena · Buds4 Pro review', u: 'https://www.gsmarena.com/samsung_galaxy_buds4_pro_review-news-72379.php' },
+        { t: 'GSMArena · Detailed Buds 4 leak, head gestures', u: 'https://www.gsmarena.com/detailed_samsung_galaxy_buds_4_leak_shows_off_refined_design_head_gestures-news-70321.php' },
+        { t: 'SamMobile · Flat-stem Buds 4 Pro leak', u: 'https://www.sammobile.com/news/leak-shows-beautiful-flat-stem-galaxy-buds-4-pro/' },
+        { t: 'Sammy Fans · Renders show new case design', u: 'https://www.sammyfans.com/2026/02/03/samsung-galaxy-buds-4-and-4-pro-renders-show-new-case-design/' }
+      ],
+      rights: [
+        'All artwork on this board is original SVG drawn for Auralis. No photos, renders, logos or trade dress files from Samsung were copied or traced. It’s free to use in the app.',
+        'The sources above were used only to read the shape. Press imagery from newsrooms is generally licensed for editorial use, not for product UI, so none of it ships.',
+        '“Galaxy” and “Buds” are Samsung trademarks. They appear only in the descriptive line “Companion for Galaxy Buds4 Pro”, never in the icon or mark. Get a legal review before release.',
+        'For production, I recommend an original 3D model photographed or modelled from a physical unit the team owns, rendered in-house to the same tokens.',
+        'No Apple AirPods artwork is used anywhere, as a stand-in or otherwise.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

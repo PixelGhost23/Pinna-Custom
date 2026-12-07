@@ -1,0 +1,22 @@
+{
+  "name": "auralis-gate3-design",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Auralis Gate 3 design package: interactive prototype, assets, tokens and specification. Not part of the iOS build.",
+  "license": "SEE LICENSE IN README.md",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node tools/build-standalone.js",
+    "serve": "python3 -m http.server 8000 --directory prototype",
+    "spec": "python3 docs/source/gen_spec.py",
+    "tokens": "node tools/extract-tokens.js",
+    "assets": "node tools/export-assets.js",
+    "screenshots": "node tools/render-screenshots.js",
+    "test:render": "node tools/test-render.js",
+    "test:interaction": "node tools/test-interaction.js",
+    "test": "node tools/test-render.js && node tools/test-interaction.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.47.0"
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-07T22:12:40.912Z",
+ "steps": [
+  {
+   "step": "Noise control → ANC marks the active profile as changed",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Apply profile “Run outside” sets ambient, level 4 and Bass boost",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Sound tab → Custom EQ",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Drag the 63 Hz point up",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Save the curve as a new preset “Bass test”",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Saved presets lists “Bass test”",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Import the sample presets file",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Close the sheet",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Developer → allow unverified commands needs confirmation",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Confirm the alert",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Simulator: out of range",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Home shows the Not connected banner and last-known battery",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Controls that need the earbuds are disabled while disconnected",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Reconnect",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Drain to low battery fires the banner",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Appearance → hide Profiles from Home",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "step": "Simulator: light appearance",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

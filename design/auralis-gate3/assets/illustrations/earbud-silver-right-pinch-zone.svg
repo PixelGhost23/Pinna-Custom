@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="120" height="200" viewBox="0 0 120 200" role="img" aria-label="Right earbud" style="display: block; overflow: visible; opacity: 1;" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="g3blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"></feGaussianBlur></filter>
+<filter id="g3blur1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"></feGaussianBlur></filter>
+<radialGradient id="g3hsR" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#EEF0F2"></stop><stop offset="1" stop-color="#C9CED3"></stop></radialGradient>
+<linearGradient id="g3ssR" x1="0.2" y1="0.1" x2="0.85" y2="0.95"><stop offset="0.45" stop-color="#000000" stop-opacity="0"></stop><stop offset="1" stop-color="#000000" stop-opacity="0.22"></stop></linearGradient>
+<linearGradient id="g3stsR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.18" stop-color="#F2F4F5"></stop><stop offset="0.62" stop-color="#DDE1E4"></stop><stop offset="1" stop-color="#BCC2C8"></stop></linearGradient>
+<linearGradient id="g3msR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E959C"></stop><stop offset="0.22" stop-color="#F4F6F7"></stop><stop offset="0.5" stop-color="#B5BBC1"></stop><stop offset="0.78" stop-color="#DCE0E3"></stop><stop offset="1" stop-color="#7E858C"></stop></linearGradient>
+<linearGradient id="g3resR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.5"></stop></linearGradient>
+<radialGradient id="g3tsR" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#F4F5F6"></stop><stop offset="1" stop-color="#C2C8CD"></stop></radialGradient>
+<clipPath id="g3csR"><path d="M37.5 70 C37.5 66 40 64 44 64 L58 64 C62 64 64.5 66 64.5 70 L61.5 178 C61.3 186 57 190 51 190 C45 190 40.7 186 40.5 178 Z"></path></clipPath>
+</defs>
+<ellipse cx="54" cy="194" rx="24" ry="3.6" fill="#000000" opacity="0.22" filter="url(#g3blur4)"></ellipse>
+<g transform="translate(120 0) scale(-1 1)">
+<g transform="rotate(3.5 51 126)">
+<path d="M37.5 70 C37.5 66 40 64 44 64 L58 64 C62 64 64.5 66 64.5 70 L61.5 178 C61.3 186 57 190 51 190 C45 190 40.7 186 40.5 178 Z" fill="url(#g3stsR)"></path>
+<g clip-path="url(#g3csR)">
+<rect x="30" y="154" width="42" height="40" fill="url(#g3msR)"></rect>
+<line x1="30" y1="154" x2="72" y2="154" stroke="#8F969D" stroke-width="1.1"></line>
+<line x1="30" y1="155.4" x2="72" y2="155.4" stroke="#FFFFFF" stroke-width="0.5" opacity="0.8"></line>
+<line x1="30" y1="163" x2="72" y2="163" stroke="#FFFFFF" stroke-width="0.25" opacity="0.18"></line>
+<line x1="30" y1="171" x2="72" y2="171" stroke="#FFFFFF" stroke-width="0.25" opacity="0.14"></line>
+<line x1="30" y1="179" x2="72" y2="179" stroke="#FFFFFF" stroke-width="0.25" opacity="0.12"></line>
+<rect x="38" y="64" width="3.2" height="128" fill="#FFFFFF" opacity="0.6"></rect>
+<rect x="60.5" y="64" width="5" height="128" fill="#000000" opacity="0.10"></rect>
+</g>
+<rect x="45.5" y="80" width="11" height="4.2" rx="2.1" fill="#5E656C"></rect>
+<rect x="44.2" y="100" width="13.6" height="40" rx="6.8" fill="url(#g3resR)"></rect>
+<rect x="44.2" y="100" width="13.6" height="40" rx="6.8" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="0.6"></rect>
+<rect class="g3p" x="42.6" y="98.4" width="16.8" height="43.2" rx="8.4" fill="#5BD3E3" fill-opacity="0.22" stroke="#5BD3E3" stroke-width="1.6"></rect>
+</g>
+
+<circle cx="52" cy="47" r="33" fill="url(#g3hsR)"></circle>
+<circle cx="52" cy="47" r="33" fill="url(#g3ssR)"></circle>
+<circle cx="52" cy="47" r="24.5" fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="0.7"></circle>
+<path d="M25 37 A30 30 0 0 1 49 15.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"></path>
+<ellipse cx="38" cy="30" rx="9" ry="5" transform="rotate(-38 38 30)" fill="#FFFFFF" opacity="0.6" filter="url(#g3blur1)"></ellipse>
+<circle cx="52" cy="47" r="32.6" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"></circle>
+<ellipse cx="80" cy="32" rx="11" ry="9" transform="rotate(-40 80 32)" fill="#000000" opacity="0.35" filter="url(#g3blur1)"></ellipse>
+<ellipse cx="84" cy="27" rx="12" ry="15" transform="rotate(42 84 27)" fill="url(#g3tsR)"></ellipse>
+<ellipse cx="87.5" cy="24" rx="4" ry="6.2" transform="rotate(42 87.5 24)" fill="#8A9197"></ellipse>
+<path d="M75.5 18 A11 14 42 0 1 86 12.5" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.7"></path>
+
+</g>
+</svg>

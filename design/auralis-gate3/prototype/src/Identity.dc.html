@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis — Logo, icon, color and type</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5BD3E3}a:hover{color:#9BE6F0}
+.seg{border:0;cursor:pointer;font:500 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;min-height:44px}
+.pick{cursor:pointer;text-align:left;font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 96px 112px 112px; background: #0E1012; color: #ECEEF0; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 96px">
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px">
+<div style="display: flex; align-items: baseline; gap: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">04</span><h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">App icon directions</h1></div>
+<div role="group" aria-label="Icon appearance" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button class="seg" style="min-width: 64px; {{ m.style }}" onClick="{{ m.pick }}">{{ m.label }}</button></sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #B4BCC3; max-width: 860px">Three directions, each drawn on a 100-unit grid with 5–7 unit strokes so they hold up at 29 pt. Switch the appearance to check each one under iOS light, dark and tinted icons. Click a card to place that icon on the home screen below.</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<button class="pick" onClick="{{ pick1 }}" style="text-align: left; {{ card1 }}">
+<div style="width: 168px; height: 168px; border-radius: 38px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 40px rgba(0,0,0,0.35); {{ tileStyle }}">
+<svg width="132" height="132" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-16 38 52)"><rect x="27" y="27" width="22" height="48" rx="11" fill="none" stroke="{{ fg }}" stroke-width="5"></rect></g><g transform="rotate(16 62 52)"><rect x="51" y="27" width="22" height="48" rx="11" fill="{{ ac }}"></rect></g></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">DIRECTION 1</span><span style="font-size: 26px; font-weight: 500">Pair</span></div>
+<span style="font-size: 15px; line-height: 1.55; color: #B4BCC3">Two abstract earbud forms, one drawn as an outline and one solid: left and right, listening and speaking. It’s the most literal of the three and reads instantly as earbuds, which also makes it the closest to a generic product glyph.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">RECOGNITION ●●●○ · OWNABILITY ●●○○ · SCALE ●●●○</span>
+</button>
+
+<button class="pick" onClick="{{ pick2 }}" style="text-align: left; {{ card2 }}">
+<div style="width: 168px; height: 168px; border-radius: 38px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 40px rgba(0,0,0,0.35); {{ tileStyle }}">
+<svg width="132" height="132" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="50" r="7" fill="none" stroke="{{ fg }}" stroke-width="3"></circle><circle cx="40" cy="50" r="17" fill="none" stroke="{{ fg }}" stroke-width="3" opacity="0.7"></circle><circle cx="40" cy="50" r="27" fill="none" stroke="{{ fg }}" stroke-width="3" opacity="0.4"></circle><circle cx="60" cy="50" r="7" fill="none" stroke="{{ ac }}" stroke-width="3"></circle><circle cx="60" cy="50" r="17" fill="none" stroke="{{ ac }}" stroke-width="3" opacity="0.7"></circle><circle cx="60" cy="50" r="27" fill="none" stroke="{{ ac }}" stroke-width="3" opacity="0.4"></circle></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">DIRECTION 2</span><span style="font-size: 26px; font-weight: 500">Interference</span></div>
+<span style="font-size: 15px; line-height: 1.55; color: #B4BCC3">Acoustic geometry without the waveform cliché: two point sources whose rings cross, the way sound from two drivers meets. It’s the most technical and beautiful at large sizes, but its 3-unit lines thin out below 40 pt.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">RECOGNITION ●●○○ · OWNABILITY ●●●○ · SCALE ●●○○</span>
+</button>
+
+<button class="pick" onClick="{{ pick3 }}" style="text-align: left; {{ card3 }}">
+<div style="width: 168px; height: 168px; border-radius: 38px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 40px rgba(0,0,0,0.35); {{ tileStyle }}">
+<svg width="132" height="132" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 16 A34 34 0 0 0 44 84" fill="none" stroke="{{ fg }}" stroke-width="7" stroke-linecap="round"></path><path d="M58 30 A20 20 0 0 1 58 70" fill="none" stroke="{{ fg }}" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="50" r="6.5" fill="{{ ac }}"></circle></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BD3E3">DIRECTION 3 · RECOMMENDED</span><span style="font-size: 26px; font-weight: 500">Aperture</span></div>
+<span style="font-size: 15px; line-height: 1.55; color: #B4BCC3">A symbol: two unequal arcs around a single point. Read it as a stylised ear, as two earbuds framing the listener, or as a lowercase “a” turned open. Its weight holds at every size, and it becomes the logo mark too.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">RECOGNITION ●●●○ · OWNABILITY ●●●● · SCALE ●●●●</span>
+</button>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 48px; align-items: start">
+<div style="border-radius: 40px; padding: 40px 36px; display: flex; flex-direction: column; gap: 28px; {{ wallStyle }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; justify-items: center">
+<sc-for list="{{ ghosts }}" as="g" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 17px; {{ ghostStyle }}"></div><div style="width: 44px; height: 8px; border-radius: 4px; {{ ghostStyle }}"></div></div></sc-for>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 72px; height: 72px; border-radius: 17px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,0.3); {{ tileStyle }}">
+<sc-if value="{{ show1 }}" hint-placeholder-val="{{ false }}"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-16 38 52)"><rect x="27" y="27" width="22" height="48" rx="11" fill="none" stroke="{{ fg }}" stroke-width="6"></rect></g><g transform="rotate(16 62 52)"><rect x="51" y="27" width="22" height="48" rx="11" fill="{{ ac }}"></rect></g></svg></sc-if>
+<sc-if value="{{ show2 }}" hint-placeholder-val="{{ false }}"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="50" r="7" fill="none" stroke="{{ fg }}" stroke-width="3.5"></circle><circle cx="40" cy="50" r="17" fill="none" stroke="{{ fg }}" stroke-width="3.5" opacity="0.7"></circle><circle cx="40" cy="50" r="27" fill="none" stroke="{{ fg }}" stroke-width="3.5" opacity="0.4"></circle><circle cx="60" cy="50" r="7" fill="none" stroke="{{ ac }}" stroke-width="3.5"></circle><circle cx="60" cy="50" r="17" fill="none" stroke="{{ ac }}" stroke-width="3.5" opacity="0.7"></circle><circle cx="60" cy="50" r="27" fill="none" stroke="{{ ac }}" stroke-width="3.5" opacity="0.4"></circle></svg></sc-if>
+<sc-if value="{{ show3 }}" hint-placeholder-val="{{ true }}"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 16 A34 34 0 0 0 44 84" fill="none" stroke="{{ fg }}" stroke-width="8" stroke-linecap="round"></path><path d="M58 30 A20 20 0 0 1 58 70" fill="none" stroke="{{ fg }}" stroke-width="8" stroke-linecap="round"></path><circle cx="50" cy="50" r="7" fill="{{ ac }}"></circle></svg></sc-if>
+</div>
+<span style="font-size: 12px; font-weight: 500; {{ labelStyle }}">Auralis</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #9AA3AB">HOME SCREEN CHECK · {{ modeName }}</span>
+<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.25">Among other icons, the mark has to win by restraint: one light form, one point of signal colour, and no text.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">Light:</b> brushed-aluminium tile, graphite mark, deep-cyan point.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Dark:</b> machined-graphite tile, aluminium mark, signal-cyan point.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Tinted:</b> a single-ink mark built for iOS tinting; the dot is a filled shape, so it survives without colour.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Production:</b> 1024 px master per appearance, optically corrected arcs, and a 2-unit overshoot on the large arc.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">05</span><h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">Logo</h2></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="background: #16191C; border-radius: 24px; height: 220px; display: flex; align-items: center; justify-content: center; gap: 18px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 16 A34 34 0 0 0 44 84" fill="none" stroke="#ECEEF0" stroke-width="7" stroke-linecap="round"></path><path d="M58 30 A20 20 0 0 1 58 70" fill="none" stroke="#ECEEF0" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="50" r="6.5" fill="#5BD3E3"></circle></svg><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 48px; letter-spacing: 0.02em">auralis</span></div>
+<div style="background: #ECEEF0; color: #16191C; border-radius: 24px; height: 220px; display: flex; align-items: center; justify-content: center; gap: 18px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 16 A34 34 0 0 0 44 84" fill="none" stroke="#16191C" stroke-width="7" stroke-linecap="round"></path><path d="M58 30 A20 20 0 0 1 58 70" fill="none" stroke="#16191C" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="50" r="6.5" fill="#0A7F8F"></circle></svg><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 48px; letter-spacing: 0.02em">auralis</span></div>
+<div style="border: 1px solid #2B3036; border-radius: 24px; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 16 A34 34 0 0 0 44 84" fill="none" stroke="#ECEEF0" stroke-width="7" stroke-linecap="round"></path><path d="M58 30 A20 20 0 0 1 58 70" fill="none" stroke="#ECEEF0" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="50" r="6.5" fill="#5BD3E3"></circle></svg><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 26px; letter-spacing: 0.12em">AURALIS</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; font-size: 15px; line-height: 1.55; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">Wordmark.</b> Lowercase and light, with wide spacing so it reads calm rather than loud. Drawn over Inter Tight Light for now; redraw the “a” and the “l” stems before launch so the mark is ownable.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Lockup.</b> The symbol sits at 1.15× the wordmark’s cap height. Clear space is the diameter of the dot × 4 on all sides.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Stacked caps.</b> Use only for packaging-style moments such as onboarding and the About screen. Never inside the app chrome.</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">06</span><h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">Colour</h2></div>
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ neutrals }}" as="c" hint-placeholder-count="9"><div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 96px; border-radius: 14px; border: 1px solid #2B3036; background: {{ c.hex }}"></div><span style="font-size: 13px; font-weight: 500">{{ c.name }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA3AB">{{ c.hex }}</span></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ semantics }}" as="c" hint-placeholder-count="8"><div style="border: 1px solid #2B3036; border-radius: 18px; padding: 18px; display: flex; gap: 14px; align-items: center"><div style="display: flex; flex-direction: column; gap: 4px"><div style="width: 44px; height: 22px; border-radius: 6px 6px 0 0; background: {{ c.dark }}"></div><div style="width: 44px; height: 22px; border-radius: 0 0 6px 6px; background: {{ c.light }}"></div></div><div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 500">{{ c.name }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA3AB">{{ c.dark }} / {{ c.light }}</span><span style="font-size: 13px; color: #B4BCC3">{{ c.use }}</span></div></div></sc-for>
+</div>
+<span style="font-size: 15px; line-height: 1.55; color: #B4BCC3; max-width: 980px">Graphite and aluminium carry 95% of every screen. Signal cyan is the only brand accent and appears once or twice per screen. Each semantic colour has a dark-ground value (top) and a light-ground value (bottom) that pass 4.5:1 for text. Provenance states never rely on hue alone: each also has its own shape (●, ○, ◌, ◆, ⊘).</span>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">07</span><h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">Typography</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #16191C; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2B3036; padding-bottom: 14px"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 56px; letter-spacing: -0.02em">84%</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">DISPLAY · 56/60 LIGHT</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2B3036; padding-bottom: 14px"><span style="font-size: 28px; font-weight: 500">Noise control</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">TITLE · 28/34 MEDIUM</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2B3036; padding-bottom: 14px"><span style="font-size: 17px; font-weight: 600">Adaptive</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">HEADLINE · 17/22 SEMIBOLD</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2B3036; padding-bottom: 14px"><span style="font-size: 17px">Blends noise cancelling with your surroundings.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">BODY · 17/22</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #5BD3E3">L 84 · R 81 · CASE 62 · 12:04</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">READOUT · 13 MONO</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.55; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">In the app: SF Pro, always.</b> Native text styles keep Dynamic Type, accessibility sizes and the iOS look for free. Inter stands in on this canvas only.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Display numerals: SF Pro Display Light</b> with tabular figures, so battery and volume values don’t jitter as they change.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Readouts: SF Mono</b> for timestamps, firmware, codec, RSSI and diagnostics: anything a technician would read.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Brand: a custom wordmark</b> based on a light grotesk. It appears only in the logo, onboarding and the About screen.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Rules:</b> sentence case everywhere; no all-caps headings in the app, except mono micro-labels at 11–12 pt with +6% tracking.</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'dark', dir: 3 }; }
+  renderVals() {
+    const mode = this.state.mode, dir = this.state.dir;
+    const T = {
+      light: { tile: 'background: linear-gradient(160deg,#F7F8F9,#D5DADF)', fg: '#16191C', ac: '#0A7F8F', wall: 'background: linear-gradient(170deg,#E6E9EC,#C9CED3)', ghost: 'background: rgba(22,25,28,0.10)', label: 'color: #16191C', name: 'LIGHT' },
+      dark: { tile: 'background: linear-gradient(160deg,#2A2F34,#0E1012)', fg: '#ECEEF0', ac: '#5BD3E3', wall: 'background: linear-gradient(170deg,#1A1E22,#07080A)', ghost: 'background: rgba(236,238,240,0.08)', label: 'color: #ECEEF0', name: 'DARK' },
+      tinted: { tile: 'background: linear-gradient(160deg,#2A251E,#141210)', fg: '#E6D3B3', ac: '#E6D3B3', wall: 'background: linear-gradient(170deg,#2A2219,#0F0C09)', ghost: 'background: rgba(230,211,179,0.12)', label: 'color: #E6D3B3', name: 'TINTED' }
+    }[mode];
+    const card = (n) => 'display: flex; flex-direction: column; gap: 20px; padding: 36px; border-radius: 28px; background: #16191C; border: 1px solid ' + (dir === n ? '#5BD3E3' : '#2B3036');
+    const modes = [['light', 'Light'], ['dark', 'Dark'], ['tinted', 'Tinted']].map(([id, label]) => ({
+      label, pick: () => this.setState({ mode: id }),
+      style: mode === id ? 'background: #ECEEF0; color: #0E1012' : 'background: transparent; color: #B4BCC3'
+    }));
+    return {
+      modes, tileStyle: T.tile, fg: T.fg, ac: T.ac, wallStyle: T.wall, ghostStyle: T.ghost, labelStyle: T.label, modeName: T.name,
+      card1: card(1), card2: card(2), card3: card(3),
+      pick1: () => this.setState({ dir: 1 }), pick2: () => this.setState({ dir: 2 }), pick3: () => this.setState({ dir: 3 }),
+      show1: dir === 1, show2: dir === 2, show3: dir === 3,
+      ghosts: [1, 2, 3, 4, 5, 6, 7],
+      neutrals: [
+        { name: 'Graphite 950', hex: '#0E1012' }, { name: 'Graphite 900', hex: '#16191C' }, { name: 'Graphite 800', hex: '#1F2327' },
+        { name: 'Graphite 700', hex: '#2B3036' }, { name: 'Steel 500', hex: '#6B747C' }, { name: 'Steel 400', hex: '#9AA3AB' },
+        { name: 'Aluminium 200', hex: '#D9DDE1' }, { name: 'Aluminium 100', hex: '#ECEEF0' }, { name: 'Aluminium 50', hex: '#F6F7F8' }
+      ],
+      semantics: [
+        { name: 'Signal', dark: '#5BD3E3', light: '#0A7F8F', use: 'Brand accent, confirmed state' },
+        { name: 'Requested', dark: '#5BD3E3', light: '#0A7F8F', use: 'Same hue, outline + pulse only' },
+        { name: 'Last known', dark: '#9AA3AB', light: '#5C656D', use: 'Stale or cached values' },
+        { name: 'Iris', dark: '#B3A8FF', light: '#5B4BD1', use: 'Experimental features' },
+        { name: 'Amber', dark: '#E8B66A', light: '#8F5400', use: 'Low battery, caution' },
+        { name: 'Ember', dark: '#FF8A7A', light: '#B3261E', use: 'Critical, failed command' },
+        { name: 'Night (ANC)', dark: '#1C2442', light: '#DDE2F2', use: 'Mode atmosphere, Concept C' },
+        { name: 'Mist (Ambient)', dark: '#173238', light: '#DCEDEE', use: 'Mode atmosphere, Concept C' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

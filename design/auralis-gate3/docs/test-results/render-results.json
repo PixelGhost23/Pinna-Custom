@@ -1,0 +1,4027 @@
+{
+ "date": "2026-12-07T22:12:26.861Z",
+ "gate3": {
+  "total": 382,
+  "failed": 0
+ },
+ "historyBoards": {
+  "total": 16,
+  "withNotes": 9
+ },
+ "results": [
+  {
+   "label": "screen home · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen sound · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen controls · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen battery · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen settings · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen eqEditor · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen presets · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen profiles · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen profileEdit · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen ambient · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen noiseSettings · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen gestures · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen find · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen batteryHistory · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen notifications · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen devices · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen appearance · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen widgets · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen developer · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen lab · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen diagnostics · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen about · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen licenses · dark · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen home · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen sound · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen controls · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen battery · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen settings · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen eqEditor · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen presets · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen profiles · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen profileEdit · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen ambient · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen noiseSettings · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen gestures · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen find · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen batteryHistory · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen notifications · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen devices · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen appearance · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen widgets · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen developer · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen lab · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen diagnostics · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen about · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen licenses · dark · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen home · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen sound · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen controls · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen battery · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen settings · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen eqEditor · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen presets · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen profiles · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen profileEdit · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen ambient · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen noiseSettings · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen gestures · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen find · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen batteryHistory · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen notifications · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen devices · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen appearance · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen widgets · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen developer · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen lab · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen diagnostics · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen about · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen licenses · dark · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen home · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen sound · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen controls · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen battery · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen settings · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen eqEditor · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen presets · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen profiles · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen profileEdit · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen ambient · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen noiseSettings · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen gestures · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen find · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen batteryHistory · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen notifications · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen devices · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen appearance · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen widgets · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen developer · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen lab · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen diagnostics · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen about · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen licenses · light · 375",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    399,
+    836
+   ]
+  },
+  {
+   "label": "screen home · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen sound · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen controls · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen battery · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen settings · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen eqEditor · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen presets · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen profiles · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen profileEdit · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen ambient · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen noiseSettings · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen gestures · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen find · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen batteryHistory · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen notifications · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen devices · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen appearance · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen widgets · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen developer · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen lab · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen diagnostics · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen about · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen licenses · light · 393",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "screen home · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen sound · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen controls · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen battery · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen settings · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen eqEditor · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen presets · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen profiles · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen profileEdit · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen ambient · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen noiseSettings · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen gestures · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen find · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen batteryHistory · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen notifications · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen devices · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen appearance · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen widgets · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen developer · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen lab · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen diagnostics · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen about · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "screen licenses · light · 440",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    464,
+    980
+   ]
+  },
+  {
+   "label": "scenario disconnected · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario disconnected · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario reconnecting · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario stale · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario nocase · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario low · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario btoff · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario denied · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario none · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario empty · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · home",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · sound",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · controls",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · battery",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · settings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · eqEditor",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · presets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · profiles",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · profileEdit",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · ambient",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · noiseSettings",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · gestures",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · find",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · batteryHistory",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · notifications",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · devices",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · appearance",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · widgets",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · developer",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · lab",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · diagnostics",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · about",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "scenario dev · licenses",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "sheet save",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "sheet io",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "sheet add",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "sheet text",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "alert unverified",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    417,
+    876
+   ]
+  },
+  {
+   "label": "board Main.dc.html",
+   "ok": false,
+   "errors": [
+    "renders 1440×3079 but its canvas frame is 1440×3000"
+   ],
+   "warnings": [],
+   "size": [
+    1440,
+    3079
+   ],
+   "history": true
+  },
+  {
+   "label": "board Identity.dc.html",
+   "ok": false,
+   "errors": [
+    "renders 1440×3204 but its canvas frame is 1440×3200"
+   ],
+   "warnings": [],
+   "size": [
+    1440,
+    3204
+   ],
+   "history": true
+  },
+  {
+   "label": "board ConceptA.dc.html",
+   "ok": false,
+   "errors": [],
+   "warnings": [
+    "undefined tabs"
+   ],
+   "size": [
+    1240,
+    1040
+   ],
+   "history": true
+  },
+  {
+   "label": "board ConceptB.dc.html",
+   "ok": false,
+   "errors": [],
+   "warnings": [
+    "undefined tabs"
+   ],
+   "size": [
+    1240,
+    1040
+   ],
+   "history": true
+  },
+  {
+   "label": "board ConceptC.dc.html",
+   "ok": false,
+   "errors": [],
+   "warnings": [
+    "undefined tabs"
+   ],
+   "size": [
+    1240,
+    1040
+   ],
+   "history": true
+  },
+  {
+   "label": "board System.dc.html",
+   "ok": false,
+   "errors": [
+    "renders 1440×3379 but its canvas frame is 1440×3200"
+   ],
+   "warnings": [],
+   "size": [
+    1440,
+    3379
+   ],
+   "history": true
+  },
+  {
+   "label": "board G2Icons.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1440,
+    1313
+   ],
+   "history": true
+  },
+  {
+   "label": "board G2Hardware.dc.html",
+   "ok": false,
+   "errors": [
+    "renders 1440×1938 but its canvas frame is 1440×1680"
+   ],
+   "warnings": [],
+   "size": [
+    1440,
+    1938
+   ],
+   "history": true
+  },
+  {
+   "label": "board Bud.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    120,
+    210
+   ],
+   "history": true
+  },
+  {
+   "label": "board Case.dc.html",
+   "ok": false,
+   "errors": [
+    "renders 200×204 but its canvas frame is 200×200"
+   ],
+   "warnings": [],
+   "size": [
+    200,
+    204
+   ],
+   "history": true
+  },
+  {
+   "label": "board G2Noise.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1440,
+    1051
+   ],
+   "history": true
+  },
+  {
+   "label": "board G2Home.dc.html",
+   "ok": false,
+   "errors": [
+    "renders 1440×1403 but its canvas frame is 1440×1400"
+   ],
+   "warnings": [],
+   "size": [
+    1440,
+    1403
+   ],
+   "history": true
+  },
+  {
+   "label": "board G2Sound.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1440,
+    1175
+   ],
+   "history": true
+  },
+  {
+   "label": "board G2Controls.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1240,
+    1175
+   ],
+   "history": true
+  },
+  {
+   "label": "board BrandFinal.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1600,
+    2835
+   ],
+   "history": true
+  },
+  {
+   "label": "board BrandGuide.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1600,
+    2636
+   ],
+   "history": true
+  },
+  {
+   "label": "board App.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1300,
+    956
+   ]
+  },
+  {
+   "label": "board G3Bud.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    120,
+    200
+   ]
+  },
+  {
+   "label": "board G3Case.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    200,
+    164
+   ]
+  },
+  {
+   "label": "board G3Screens.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    2870,
+    4219
+   ]
+  },
+  {
+   "label": "board G3ScreensLight.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    2870,
+    4219
+   ]
+  },
+  {
+   "label": "board G3States.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    2405,
+    5970
+   ]
+  },
+  {
+   "label": "board G3Sizes.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1504,
+    4018
+   ]
+  },
+  {
+   "label": "board G3Integrations.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    2400,
+    3804
+   ]
+  },
+  {
+   "label": "board G3Spec.dc.html",
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "size": [
+    1376,
+    14937
+   ]
+  }
+ ]
+}

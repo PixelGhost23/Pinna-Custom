@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis — State model, system and recommendation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5BD3E3}a:hover{color:#9BE6F0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}.pulse{animation:pulse 1.1s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 96px 112px 112px; background: #0E1012; color: #ECEEF0; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 96px">
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">08</span><h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">The provenance model</h1></div>
+<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 30px; line-height: 1.3; max-width: 1050px">Over Bluetooth, the app often knows less than a typical UI implies. In Auralis every value carries its source, and the design makes that source visible without making it noisy.</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<div style="background: #16191C; border: 1px solid #2B3036; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #5BD3E3"></span><span style="font-size: 20px; font-weight: 500">Confirmed</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">The earbuds reported this value, or acknowledged the command, recently.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA3AB">FULL CONTRAST · SOLID DOT · NO AGE SHOWN UNDER 60 S</span></div>
+<div style="background: #16191C; border: 1px solid #2B3036; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #9AA3AB; box-sizing: border-box"></span><span style="font-size: 20px; font-weight: 500">Last known</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">A cached value with no fresh report. It may no longer be true.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA3AB">DIMMED VALUE · HOLLOW DOT · AGE ALWAYS SHOWN</span></div>
+<div style="background: #16191C; border: 1px solid #2B3036; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span class="pulse" style="width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #5BD3E3; box-sizing: border-box"></span><span style="font-size: 20px; font-weight: 500">Requested</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">You asked for it and it was sent, but no acknowledgement has arrived yet. Offline, it’s queued.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA3AB">ACCENT RING · PULSES ≤ 3 S · THEN “NO REPLY”</span></div>
+<div style="background: #16191C; border: 1px solid #2B3036; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="width: 12px; height: 12px; background: #B3A8FF; transform: rotate(45deg); margin: 1px"></span><span style="font-size: 20px; font-weight: 500">Experimental</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">Reverse-engineered or unverified on this firmware. It may not apply.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA3AB">IRIS DIAMOND · OPT-IN IN SETTINGS · NEVER ON HOME</span></div>
+<div style="background: #16191C; border: 1px solid #2B3036; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #9AA3AB; box-sizing: border-box; background: linear-gradient(135deg, transparent 42%, #9AA3AB 42%, #9AA3AB 58%, transparent 58%)"></span><span style="font-size: 20px; font-weight: 500">Unavailable</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">The feature exists on the earbuds but can’t work from an iPhone, such as 360 Audio or auto-switch.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA3AB">55% OPACITY · SLASHED DOT · ALWAYS SAYS WHY</span></div>
+</div>
+
+<div style="background: #16191C; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #9AA3AB">COMMAND LIFECYCLE · E.G. CHANGING NOISE MODE</span>
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<div style="border: 1px solid #2B3036; border-radius: 14px; padding: 14px 18px; font-size: 15px">You tap “ANC”</div>
+<span style="color: #6B747C; font-size: 20px">→</span>
+<div style="border: 1.5px solid #5BD3E3; border-radius: 14px; padding: 14px 18px; font-size: 15px; color: #5BD3E3">Requested · Sending…</div>
+<span style="color: #6B747C; font-size: 20px">→</span>
+<div style="background: #5BD3E3; color: #0E1012; border-radius: 14px; padding: 14px 18px; font-size: 15px; font-weight: 600">Ack ≤ 3 s → Confirmed</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B747C; padding: 0 8px">OR</span>
+<div style="border: 1px dashed #6B747C; border-radius: 14px; padding: 14px 18px; font-size: 15px; color: #B4BCC3">No ack → “Requested · no reply” + Retry</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B747C; padding: 0 8px">OR</span>
+<div style="border: 1px dashed #6B747C; border-radius: 14px; padding: 14px 18px; font-size: 15px; color: #B4BCC3">Offline → Queued, sent on reconnect</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; font-size: 15px; line-height: 1.55; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">Rule 1.</b> A cached value is never shown at full contrast. Anything older than 60 s carries its age.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Rule 2.</b> Requested must never look identical to Confirmed. The selection moves at once, but the badge tells the truth.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Rule 3.</b> Experimental controls stay hidden until opted in, and never sit on Home. Unavailable controls stay visible, with the reason.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Rule 4.</b> Sources are distinct: earbud state, iPhone settings (media volume, mono audio) and app-only settings (profiles, alerts) each have their own label.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Rule 5.</b> VoiceOver reads the provenance aloud: “Left earbud, 84 percent, last known 12 minutes ago.”</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Rule 6.</b> Estimates are labelled as estimates: time left, ANC cost and case reserve are never stated as facts.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">09</span><h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">Design system, SwiftUI-ready</h2></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #2B3036; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">TOKENS</span>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); row-gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #9AA3AB">Colour</span><span>Semantic asset colours with light and dark variants: <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">surface.base, surface.raised, ink.primary, ink.secondary, signal, state.lastKnown, state.experimental, caution, critical</span></span><span style="color: #9AA3AB">Spacing</span><span>4-pt grid: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48</span><span style="color: #9AA3AB">Radius</span><span>Continuous corners: segment 10 · row group 22 · card 24 · hero 28</span><span style="color: #9AA3AB">Hairline</span><span>1 px stroke.separator, never a shadow, in A</span><span style="color: #9AA3AB">Type</span><span>System text styles only; .monospacedDigit() on every value</span></div>
+</div>
+<div style="border: 1px solid #2B3036; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">COMPONENTS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">ProvenanceBadge</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">DeviceHero</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">BatteryCell</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">NoiseModeControl</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">ProfileCard</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">SettingRow</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">EQCurve</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">EQStudio</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">GestureMatrix</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">HistoryChart</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">StatusBanner</span><span style="background: #1F2327; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">ModeAtmosphere</span>
+</div>
+<span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">Every control that shows device state takes an <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">Observed&lt;T&gt;</span>, never a bare value, so provenance can’t be forgotten.</span>
+</div>
+<div style="border: 1px solid #2B3036; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">MOTION &amp; ACCESS</span>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">Motion:</b> one spring (response 0.35, damping 0.85), used only when a value changes. Pulses only while a command is in flight.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Haptics:</b> .selection on mode change and .success on ack. Nothing on a timeout.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Access:</b> Dynamic Type up to AX5 (battery cells reflow to a list), Reduce Motion, Increase Contrast, 44 pt targets, and no meaning carried by colour alone.</span>
+</div>
+</div>
+</div>
+<div style="background: #0A0B0C; border: 1px solid #2B3036; border-radius: 22px; padding: 28px 32px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7; color: #B4BCC3; white-space: pre">
+<span style="color: #9AA3AB">// The heart of the system: every device value knows where it came from.</span>
+<span style="color: #B3A8FF">enum</span> Provenance { <span style="color: #B3A8FF">case</span> confirmed(at: Date), lastKnown(at: Date), requested(at: Date), queued, experimental, unavailable(reason: String) }
+<span style="color: #B3A8FF">struct</span> Observed&lt;Value&gt; { <span style="color: #B3A8FF">var</span> value: Value; <span style="color: #B3A8FF">var</span> provenance: Provenance }
+
+BatteryCell(label: <span style="color: #5BD3E3">"Left"</span>, level: buds.left)          <span style="color: #9AA3AB">// Observed&lt;Int&gt;: dims and shows its age automatically</span>
+NoiseModeControl(selection: buds.noiseMode)   <span style="color: #9AA3AB">// Observed&lt;NoiseMode&gt;: badge driven by the lifecycle above</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">10</span><h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">Comparison</h2></div>
+<div style="border: 1px solid #2B3036; border-radius: 22px; overflow: hidden; font-size: 15px">
+<div style="display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); background: #16191C; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #9AA3AB"><span style="padding: 16px 24px">CRITERION</span><span style="padding: 16px 24px">A · INDUSTRIAL</span><span style="padding: 16px 24px">B · STUDIO</span><span style="padding: 16px 24px">C · ATMOSPHERE</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7"><div style="display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); border-top: 1px solid #2B3036"><span style="padding: 14px 24px">{{ r.k }}</span><span style="padding: 14px 24px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.15em; {{ r.sa }}">{{ r.a }}</span><span style="padding: 14px 24px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.15em; {{ r.sb }}">{{ r.b }}</span><span style="padding: 14px 24px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.15em; {{ r.sc }}">{{ r.c }}</span></div></sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 24px; border-top: 1px solid #2B3036; padding-top: 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BD3E3">11</span><h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.01em">Recommendation</h2></div>
+<div style="display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 32px">
+<div style="background: #16191C; border: 1px solid #5BD3E3; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 18px">
+<div style="width: 88px; height: 88px; border-radius: 20px; background: linear-gradient(160deg,#2A2F34,#0E1012); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.4)"><svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 16 A34 34 0 0 0 44 84" fill="none" stroke="#ECEEF0" stroke-width="7" stroke-linecap="round"></path><path d="M58 30 A20 20 0 0 1 58 70" fill="none" stroke="#ECEEF0" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="50" r="6.5" fill="#5BD3E3"></circle></svg></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: 0.02em">auralis</span><span style="font-size: 14px; color: #B4BCC3">Companion for Galaxy Buds4 Pro</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); row-gap: 14px; font-size: 15px; line-height: 1.45">
+<span style="color: #9AA3AB">Name</span><span>Auralis</span>
+<span style="color: #9AA3AB">Subtitle</span><span>Companion for Galaxy Buds4 Pro</span>
+<span style="color: #9AA3AB">Icon</span><span>Aperture: machined graphite in dark, aluminium in light, single-ink when tinted</span>
+<span style="color: #9AA3AB">UI</span><span>Concept A as the foundation, with two grafts (right)</span>
+<span style="color: #9AA3AB">Accent</span><span>Signal cyan only. B’s amber is retired.</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 30px; line-height: 1.3">Build A, the calm and native shell, and borrow the best of B and C where each one earns its place.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="border: 1px solid #2B3036; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F2A541">FROM B</span><span style="font-size: 17px; font-weight: 500">EQ Studio and the gesture matrix</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">Sound › Equaliser opens B’s fader studio with A/B compare, restyled in A’s tokens. Controls uses the L/R matrix, because asymmetric assignments need to be seen side by side.</span></div>
+<div style="border: 1px solid #2B3036; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8FE3EE">FROM C</span><span style="font-size: 17px; font-weight: 500">Mode atmosphere, used gently</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">A 10–15% mode tint behind Home’s product card only: night, mist or haze. It gives A warmth without becoming a wellness app. It can be switched off in Appearance.</span></div>
+<div style="border: 1px solid #2B3036; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA3AB">WHY A</span><span style="font-size: 17px; font-weight: 500">Native, honest, buildable</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">It has the clearest provenance markers, maps 1:1 to SwiftUI lists, materials and text styles, survives Dynamic Type, and is the furthest from both Samsung Wearable and the Pinna fork.</span></div>
+<div style="border: 1px solid #2B3036; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA3AB">NEXT</span><span style="font-size: 17px; font-weight: 500">Before implementation</span><span style="font-size: 14px; line-height: 1.5; color: #B4BCC3">1. Trademark and App Store name search. 2. Redraw the wordmark and produce 1024 px icon masters. 3. Ship the Observed&lt;T&gt; model first. 4. Test it with 5 Buds owners.</span></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const best = 'color: #5BD3E3', norm = 'color: #9AA3AB';
+    const d = (n) => '●'.repeat(n) + '○'.repeat(4 - n);
+    const R = [['Feels native to iPhone', 4, 2, 3], ['Glanceable everyday control', 4, 2, 4], ['Depth for sound tuning', 2, 4, 2], ['Clarity of provenance states', 4, 4, 3], ['Distinct from Samsung and Pinna', 3, 4, 4], ['Accessibility with little extra work', 4, 2, 2], ['SwiftUI build cost (more dots = cheaper)', 4, 2, 3]];
+    return { rows: R.map(([k, a, b, c]) => { const m = Math.max(a, b, c); return { k, a: d(a), b: d(b), c: d(c), sa: a === m ? best : norm, sb: b === m ? best : norm, sc: c === m ? best : norm }; }) };
+  }
+}
+</script>
+</body>
+</html>

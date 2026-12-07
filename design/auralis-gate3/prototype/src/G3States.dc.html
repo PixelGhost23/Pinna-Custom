@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 3 — States, sheets and gating</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.g3w{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box;padding:72px 64px 96px;display:flex;flex-direction:column;gap:56px;background:#0E1012;color:#ECEEF0}
+.g3sec{display:flex;flex-direction:column;gap:28px}
+.g3sh{display:flex;flex-direction:column;gap:8px;padding:0 8px;max-width:1100px}
+.g3sh h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-0.02em}
+.g3sh p{margin:0;font-size:17px;line-height:1.5;color:#9AA3AB}
+.g3row{display:grid;grid-template-columns:repeat(5,417px);column-gap:48px;row-gap:48px}
+.g3cell{display:flex;flex-direction:column;gap:12px}
+.g3cap{display:flex;flex-direction:column;gap:4px;padding:0 8px;min-height:64px}
+.g3cap b{font-size:17px;font-weight:600}
+.g3cap span{font-size:15px;line-height:1.4;color:#9AA3AB}
+</style>
+</helmet>
+<div class="g3w" style="width: 2405px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px 28px; border-bottom: 1px solid rgba(255,255,255,0.08); max-width: 1200px">
+<span style="font-size: 15px; font-weight: 600; color: #5BD3E3">Gate 3 · Auralis · States</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em">Connection, battery, empty, gating and sheets</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #9AA3AB">Every state the simulated model can reach, rendered from the prototype with a fixed starting scenario. In the full prototype these are reached live from the simulator panel. Nothing here talks to real Bluetooth.</p>
+</div>
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="5">
+<div class="g3sec">
+<div class="g3sh"><h2>{{ sec.title }}</h2><p>{{ sec.note }}</p></div>
+<div class="g3row">
+<sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="5">
+<div class="g3cell">
+<div class="g3cap"><b>{{ it.title }}</b><span>{{ it.note }}</span></div>
+<dc-import name="App" screen="{{ it.screen }}" scenario="{{ it.scenario }}" sheet="{{ it.sheet }}" alert="{{ it.alert }}" theme="{{ it.theme }}" chrome="{{ false }}" still="{{ true }}" hint-size="417,876"></dc-import>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2405,"height":5960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const it = (title, note, screen, scenario, extra) => Object.assign({ title, note, screen, scenario: scenario || 'normal', sheet: '', alert: '', theme: 'dark' }, extra || {});
+    const sections = [
+      { title: 'Connection', note: 'One banner pattern for every connection problem. Battery stays visible as the last known reading, greyed, with its age. Controls that need the earbuds refuse with a short toast instead of pretending to work.', items: [
+        it('Out of range', 'Last known battery, 7 min old. Reconnect is one tap.', 'home', 'disconnected'),
+        it('Reconnecting', 'Spinner in the banner. No button while it tries.', 'home', 'reconnecting'),
+        it('Bluetooth off', 'Points to Control Centre. The app can’t turn Bluetooth on.', 'home', 'btoff'),
+        it('Permission denied', 'Explains where to allow Bluetooth in iOS Settings.', 'home', 'denied'),
+        it('No earbuds yet', 'First-run state: one clear action to add earbuds.', 'home', 'none')
+      ] },
+      { title: 'Battery', note: 'Hardware-reported values only. A missing reading shows a dash and “Not reported”, never a guessed number. Readings older than two minutes are labelled “Last known”.', items: [
+        it('Stale reading', 'No update for 5 minutes, so the caption says “Last known”.', 'home', 'stale'),
+        it('Case not reported', 'Buds4 Pro reports the case only while it is open nearby.', 'battery', 'nocase'),
+        it('Low battery', 'Amber below 15 %, with the local notification banner.', 'battery', 'low'),
+        it('Empty history', 'No readings stored yet.', 'batteryHistory', 'empty')
+      ] },
+      { title: 'Empty data', note: 'Each list explains what belongs there and offers the one action that fills it.', items: [
+        it('Home without profiles', 'The Profiles row becomes a single prompt.', 'home', 'empty'),
+        it('No saved presets', 'Import or create a curve in Custom EQ.', 'presets', 'empty'),
+        it('No listening profiles', 'Create one from the current settings.', 'profiles', 'empty'),
+        it('Empty log', 'Diagnostics with nothing recorded yet.', 'diagnostics', 'empty')
+      ] },
+      { title: 'Capability gating', note: 'Features Phase 4 already offers stay available, labelled Experimental where the matrix says so. Lab-only commands (ANC strength, swipe, adaptive EQ and volume) stay locked until Developer Mode and “Allow unverified commands” are both on, and the second needs confirmation.', items: [
+        it('Custom EQ, experimental', 'Works as in Phase 4, labelled Experimental because the slot index is unconfirmed.', 'eqEditor', 'normal'),
+        it('Developer Mode', 'Reported and requested values side by side.', 'developer', 'dev'),
+        it('Confirm before unlocking', 'A system alert has to be confirmed before anything unverified is sent.', 'developer', 'dev', { alert: 'unverified' }),
+        it('Hardware lab, locked', 'Tests need unverified commands on.', 'lab', 'dev')
+      ] },
+      { title: 'Sheets', note: 'Native sheets with medium and large detents for short tasks. Each one has Cancel on the left and the action on the right.', items: [
+        it('Save preset', 'Name defaults to the curve being edited.', 'eqEditor', 'normal', { sheet: 'save' }),
+        it('Import and export', 'pinna-eq-presets/1 JSON, validated before import.', 'presets', 'normal', { sheet: 'io' }),
+        it('Add earbuds', 'Lists paired earbuds the system already knows.', 'devices', 'normal', { sheet: 'add' }),
+        it('Share diagnostics', 'Anonymised text you can read before sharing.', 'diagnostics', 'normal', { sheet: 'text' }),
+        it('Same sheet, light', 'Every sheet follows the system appearance.', 'presets', 'normal', { sheet: 'io', theme: 'light' })
+      ] }
+    ];
+    return { sections };
+  }
+}
+</script>
+</body>
+</html>

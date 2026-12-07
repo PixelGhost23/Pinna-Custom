@@ -1,0 +1,170 @@
+[
+ {
+  "mode": "dark",
+  "text": "label",
+  "on": "background",
+  "ratio": 17.74,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "label",
+  "on": "cell",
+  "ratio": 15.93,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "secondaryLabel",
+  "on": "background",
+  "ratio": 8.31,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "secondaryLabel",
+  "on": "cell",
+  "ratio": 7.47,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "secondaryLabel",
+  "on": "cell2",
+  "ratio": 6.6,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "tertiaryLabel",
+  "on": "background",
+  "ratio": 5.73,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "tertiaryLabel",
+  "on": "cell",
+  "ratio": 5.15,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "accent",
+  "on": "background",
+  "ratio": 11.06,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "accent",
+  "on": "cell",
+  "ratio": 9.94,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "onAccent",
+  "on": "accent",
+  "ratio": 8.6,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "experimental",
+  "on": "cell",
+  "ratio": 9.53,
+  "aa": "pass"
+ },
+ {
+  "mode": "dark",
+  "text": "destructive",
+  "on": "cell",
+  "ratio": 6.29,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "label",
+  "on": "background",
+  "ratio": 16.62,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "label",
+  "on": "cell",
+  "ratio": 18.45,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "secondaryLabel",
+  "on": "background",
+  "ratio": 5.26,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "secondaryLabel",
+  "on": "cell",
+  "ratio": 5.84,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "secondaryLabel",
+  "on": "cell2",
+  "ratio": 5.11,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "tertiaryLabel",
+  "on": "background",
+  "ratio": 4.53,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "tertiaryLabel",
+  "on": "cell",
+  "ratio": 5.03,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "accent",
+  "on": "background",
+  "ratio": 4.94,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "accent",
+  "on": "cell",
+  "ratio": 5.48,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "onAccent",
+  "on": "accent",
+  "ratio": 5.48,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "experimental",
+  "on": "cell",
+  "ratio": 5.43,
+  "aa": "pass"
+ },
+ {
+  "mode": "light",
+  "text": "destructive",
+  "on": "cell",
+  "ratio": 5.16,
+  "aa": "pass"
+ }
+]

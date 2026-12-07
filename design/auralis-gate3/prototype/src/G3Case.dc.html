@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Charging case illustration, Gate 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<svg width="{{ w }}" height="{{ h }}" viewBox="0 0 200 164" role="img" aria-label="Charging case" style="display: block; overflow: visible; opacity: {{ op }}">
+<defs>
+<filter id="g3cblur" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+<linearGradient id="{{ id.wall }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ c.w0 }}"></stop><stop offset="1" stop-color="{{ c.w1 }}"></stop></linearGradient>
+<linearGradient id="{{ id.top }}" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="{{ c.t0 }}"></stop><stop offset="1" stop-color="{{ c.t1 }}"></stop></linearGradient>
+<linearGradient id="{{ id.tray }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ c.r0 }}"></stop><stop offset="1" stop-color="{{ c.r1 }}"></stop></linearGradient>
+<linearGradient id="{{ id.glass }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="{{ c.g0 }}"></stop><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.02"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="{{ c.g1 }}"></stop></linearGradient>
+<linearGradient id="{{ id.bud }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ c.b0 }}"></stop><stop offset="1" stop-color="{{ c.b1 }}"></stop></linearGradient>
+<clipPath id="{{ id.clip }}"><rect x="30" y="30" width="140" height="98" rx="34"></rect></clipPath>
+</defs>
+<ellipse cx="100" cy="154" rx="78" ry="6" fill="#000000" opacity="{{ c.ground }}" filter="url(#g3cblur)"></ellipse>
+<rect x="18" y="28" width="164" height="124" rx="46" fill="url(#{{ id.wall }})"></rect>
+<rect x="18" y="18" width="164" height="122" rx="46" fill="url(#{{ id.top }})"></rect>
+<path d="M40 22 Q100 15 160 22" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="{{ c.rim }}"></path>
+<rect x="30" y="30" width="140" height="98" rx="34" fill="url(#{{ id.tray }})"></rect>
+<g clip-path="url(#{{ id.clip }})">
+<g opacity="{{ c.budOp }}">
+<g transform="rotate(14 74 62)"><rect x="66" y="62" width="15" height="58" rx="6.5" fill="url(#{{ id.bud }})"></rect><rect x="66" y="104" width="15" height="16" rx="6" fill="{{ c.cap }}"></rect></g>
+<circle cx="72" cy="58" r="17" fill="url(#{{ id.bud }})"></circle>
+<circle cx="72" cy="58" r="12" fill="none" stroke="{{ c.face }}" stroke-width="0.6"></circle>
+<g transform="rotate(-14 126 62)"><rect x="119" y="62" width="15" height="58" rx="6.5" fill="url(#{{ id.bud }})"></rect><rect x="119" y="104" width="15" height="16" rx="6" fill="{{ c.cap }}"></rect></g>
+<circle cx="128" cy="58" r="17" fill="url(#{{ id.bud }})"></circle>
+<circle cx="128" cy="58" r="12" fill="none" stroke="{{ c.face }}" stroke-width="0.6"></circle>
+</g>
+<rect x="30" y="30" width="140" height="98" fill="url(#{{ id.glass }})"></rect>
+<path d="M44 128 L98 30 L124 30 L70 128 Z" fill="#FFFFFF" opacity="{{ c.streak }}"></path>
+</g>
+<rect x="30.5" y="30.5" width="139" height="97" rx="33.5" fill="none" stroke="{{ c.lidEdge }}" stroke-width="1"></rect>
+<line x1="24" y1="139.5" x2="176" y2="139.5" stroke="{{ c.seam }}" stroke-width="0.8"></line>
+<circle cx="100" cy="146" r="1.6" fill="{{ c.led }}"></circle>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"finish":{"editor":"enum","options":["graphite","silver"],"default":"graphite"},"dim":{"editor":"boolean","default":false},"w":{"editor":"int","min":30,"max":600,"default":200},"$preview":{"width":200,"height":164}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const finish = this.props.finish === 'silver' ? 'silver' : 'graphite';
+    const w = +(this.props.w || 200);
+    const C = {
+      graphite: { w0: '#1B1E21', w1: '#08090A', t0: '#3A3F45', t1: '#1A1D20', rim: '0.22', r0: '#0B0C0E', r1: '#16181B', g0: '0.16', g1: '0.05', streak: '0.05', b0: '#3A3F44', b1: '#15171A', cap: '#5E656B', face: 'rgba(255,255,255,0.08)', budOp: '0.9', lidEdge: 'rgba(255,255,255,0.14)', seam: 'rgba(0,0,0,0.6)', led: '#3B4046', ground: '0.6' },
+      silver: { w0: '#C3C9CE', w1: '#9AA1A8', t0: '#FFFFFF', t1: '#DADEE2', rim: '0.9', r0: '#C7CCD1', r1: '#E2E5E8', g0: '0.55', g1: '0.2', streak: '0.22', b0: '#FFFFFF', b1: '#CDD2D6', cap: '#A3AAB1', face: 'rgba(0,0,0,0.08)', budOp: '0.85', lidEdge: 'rgba(255,255,255,0.9)', seam: 'rgba(0,0,0,0.18)', led: '#8E959C', ground: '0.25' }
+    }[finish];
+    const k = finish[0];
+    return {
+      w, h: Math.round(w * 164 / 200), c: C, op: this.props.dim ? 0.38 : 1,
+      id: { wall: 'g3cw' + k, top: 'g3ct' + k, tray: 'g3cr' + k, glass: 'g3cg' + k, bud: 'g3cb' + k, clip: 'g3cc' + k }
+    };
+  }
+}
+</script>
+</body>
+</html>

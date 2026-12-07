@@ -1,0 +1,406 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T12:00:00Z"
+ },
+ "title": "Auralis — Brand, UI and app prototype",
+ "launch": {
+  "view": "canvas",
+  "page": "g3"
+ },
+ "pages": [
+  {
+   "id": "g3",
+   "name": "Gate 3 · Auralis app prototype"
+  },
+  {
+   "id": "brand",
+   "name": "Brand · Final mark"
+  },
+  {
+   "id": "v1",
+   "name": "v1 · Brand & concepts"
+  },
+  {
+   "id": "g2",
+   "name": "Gate 2 · Sculptural Precision"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3000,
+   "title": "01 · Naming & brand",
+   "page": "v1"
+  },
+  "Identity.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3200,
+   "title": "02 · Logo, icon, color & type",
+   "is_interactive": true,
+   "page": "v1"
+  },
+  "ConceptA.dc.html": {
+   "x": 0,
+   "y": 3640,
+   "w": 1240,
+   "h": 1040,
+   "title": "Concept A · Industrial Precision",
+   "is_interactive": true,
+   "page": "v1"
+  },
+  "ConceptB.dc.html": {
+   "x": 1320,
+   "y": 3640,
+   "w": 1240,
+   "h": 1040,
+   "title": "Concept B · Acoustic Studio",
+   "is_interactive": true,
+   "page": "v1"
+  },
+  "ConceptC.dc.html": {
+   "x": 2640,
+   "y": 3640,
+   "w": 1240,
+   "h": 1040,
+   "title": "Concept C · Adaptive Atmosphere",
+   "is_interactive": true,
+   "page": "v1"
+  },
+  "System.dc.html": {
+   "x": 0,
+   "y": 5120,
+   "w": 1440,
+   "h": 3200,
+   "title": "03 · State model, system & recommendation",
+   "page": "v1"
+  },
+  "G2Icons.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1340,
+   "title": "G2 · Aperture refinements",
+   "is_interactive": true,
+   "page": "g2"
+  },
+  "G2Hardware.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1680,
+   "title": "G2 · Hardware representation",
+   "is_interactive": true,
+   "page": "g2"
+  },
+  "Bud.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 120,
+   "h": 210,
+   "title": "Component · Bud",
+   "page": "g2"
+  },
+  "Case.dc.html": {
+   "x": 3240,
+   "y": 0,
+   "w": 200,
+   "h": 200,
+   "title": "Component · Case",
+   "page": "g2"
+  },
+  "G2Noise.dc.html": {
+   "x": 0,
+   "y": 2280,
+   "w": 1440,
+   "h": 1100,
+   "title": "G2 · Noise control studies",
+   "is_interactive": true,
+   "page": "g2"
+  },
+  "G2Home.dc.html": {
+   "x": 1520,
+   "y": 2280,
+   "w": 1440,
+   "h": 1400,
+   "title": "G2 · Home compositions",
+   "is_interactive": true,
+   "page": "g2"
+  },
+  "G2Sound.dc.html": {
+   "x": 0,
+   "y": 4280,
+   "w": 1440,
+   "h": 1220,
+   "title": "G2 · Sound",
+   "is_interactive": true,
+   "page": "g2"
+  },
+  "G2Controls.dc.html": {
+   "x": 1520,
+   "y": 4280,
+   "w": 1240,
+   "h": 1220,
+   "title": "G2 · Controls",
+   "is_interactive": true,
+   "page": "g2"
+  },
+  "BrandFinal.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1600,
+   "h": 2860,
+   "title": "Brand · Final mark comparison",
+   "page": "brand"
+  },
+  "BrandGuide.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 1600,
+   "h": 2660,
+   "title": "Brand · Usage guidelines",
+   "page": "brand"
+  },
+  "App.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1300,
+   "h": 1040,
+   "title": "Auralis · Interactive prototype (press Play)",
+   "is_interactive": true,
+   "page": "g3"
+  },
+  "G3Bud.dc.html": {
+   "x": 1400,
+   "y": 0,
+   "w": 120,
+   "h": 200,
+   "title": "Component · Earbud",
+   "page": "g3"
+  },
+  "G3Case.dc.html": {
+   "x": 1600,
+   "y": 0,
+   "w": 200,
+   "h": 164,
+   "title": "Component · Case",
+   "page": "g3"
+  },
+  "G3Screens.dc.html": {
+   "x": 0,
+   "y": 1400,
+   "w": 2870,
+   "h": 4240,
+   "title": "Every screen · Dark",
+   "is_interactive": true,
+   "page": "g3"
+  },
+  "G3ScreensLight.dc.html": {
+   "x": 2970,
+   "y": 1400,
+   "w": 2870,
+   "h": 4240,
+   "title": "Every screen · Light",
+   "is_interactive": true,
+   "page": "g3"
+  },
+  "G3States.dc.html": {
+   "x": 0,
+   "y": 5940,
+   "w": 2405,
+   "h": 5980,
+   "title": "States, gating and sheets",
+   "is_interactive": true,
+   "page": "g3"
+  },
+  "G3Sizes.dc.html": {
+   "x": 2505,
+   "y": 5940,
+   "w": 1504,
+   "h": 4040,
+   "title": "iPhone sizes · 375 / 393 / 440",
+   "is_interactive": true,
+   "page": "g3"
+  },
+  "G3Integrations.dc.html": {
+   "x": 4109,
+   "y": 5940,
+   "w": 2400,
+   "h": 3820,
+   "title": "Widgets, Live Activity, Control Center, launch",
+   "page": "g3"
+  },
+  "G3Spec.dc.html": {
+   "x": 6640,
+   "y": 0,
+   "w": 1440,
+   "h": 14960,
+   "title": "Specification · design system to SwiftUI",
+   "expand": "fill",
+   "page": "g3"
+  }
+ },
+ "order": [
+  "App.dc.html",
+  "G3Bud.dc.html",
+  "G3Case.dc.html",
+  "G3Screens.dc.html",
+  "G3ScreensLight.dc.html",
+  "G3States.dc.html",
+  "G3Sizes.dc.html",
+  "G3Integrations.dc.html",
+  "G3Spec.dc.html",
+  "Main.dc.html",
+  "Identity.dc.html",
+  "ConceptA.dc.html",
+  "ConceptB.dc.html",
+  "ConceptC.dc.html",
+  "System.dc.html",
+  "G2Icons.dc.html",
+  "G2Hardware.dc.html",
+  "Bud.dc.html",
+  "Case.dc.html",
+  "G2Noise.dc.html",
+  "G2Home.dc.html",
+  "G2Sound.dc.html",
+  "G2Controls.dc.html",
+  "BrandFinal.dc.html",
+  "BrandGuide.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Auralis — brand direction",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "v1"
+  },
+  "t2": {
+   "x": 0,
+   "y": 3340,
+   "text": "Three app concepts — press Play on each",
+   "kind": "title1",
+   "maxW": 3880,
+   "page": "v1"
+  },
+  "t3": {
+   "x": 0,
+   "y": 4820,
+   "text": "Design system & final recommendation",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "v1"
+  },
+  "g2t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Gate 2 — identity & hardware",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "g2"
+  },
+  "g2t2": {
+   "x": 0,
+   "y": 1980,
+   "text": "Sculptural Precision — listening & Home",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "g2"
+  },
+  "g2t3": {
+   "x": 0,
+   "y": 3980,
+   "text": "Sound & Controls",
+   "kind": "title1",
+   "maxW": 2760,
+   "page": "g2"
+  },
+  "g2s1": {
+   "x": 3040,
+   "y": 320,
+   "w": 380,
+   "text": "Gate 2 correction from the repo’s PROTOCOL.md: over Bluetooth LE only battery (Battery Service) and earbud volume (Volume Control Service) are readable live. Noise mode, EQ, gestures and other settings are write-only, so Gate 2 never shows them as “confirmed”: they read “Set by Auralis”. v1 wrongly said Bluetooth Classic SPP and treated volume as an iPhone setting.",
+   "fill": "teal",
+   "page": "g2"
+  },
+  "g2s2": {
+   "x": 3040,
+   "y": 980,
+   "w": 380,
+   "text": "Attribution: Auralis is an independent app built on Pinna (MIT License, © 2026 ZASAonSK, github.com/ZASAonSK/Pinna). Settings › About will carry “Built on Pinna by ZASAonSK · MIT License” with the full licence text. The name Auralis stays provisional until trademark searches are done.",
+   "fill": "yellow",
+   "page": "g2"
+  },
+  "brt1": {
+   "x": 0,
+   "y": -300,
+   "text": "Auralis brand mark — approved: A geometry, D finish",
+   "kind": "title1",
+   "maxW": 3280,
+   "page": "brand"
+  },
+  "brs1": {
+   "x": 3360,
+   "y": 0,
+   "w": 380,
+   "text": "Source of truth: brand/auralis/ in the repository (branch claude/vibrant-galileo-6opsh5). Every image on these boards is the shipped SVG itself. The approval covers the icon and brand mark only; the UI exploration continues on the Gate 2 page.",
+   "fill": "teal",
+   "page": "brand"
+  },
+  "g2s3": {
+   "x": -440,
+   "y": 0,
+   "w": 380,
+   "text": "Approved 7 Dec: A (Aperture Precision) finished as D (machined). Final assets are on the “Brand · Final mark” page. The UI concepts on this page are still open for review.",
+   "fill": "green",
+   "page": "g2"
+  },
+  "g3t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Gate 3 — Auralis, complete interactive prototype",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "g3"
+  },
+  "g3s1": {
+   "x": 1900,
+   "y": 0,
+   "w": 420,
+   "text": "Press Play on the prototype. Five tabs, 18 secondary screens, one shared simulated state. The right-hand panel simulates Bluetooth: connection, battery age, a case that isn’t reported, low battery, empty data. Nothing talks to real earbuds. Settings › Developer shows reported values next to requested ones.",
+   "fill": "teal",
+   "page": "g3"
+  },
+  "g3s2": {
+   "x": 1900,
+   "y": 560,
+   "w": 420,
+   "text": "Two Gate 3 corrections against Phase 4: Custom EQ is available again (Phase 4 already sends it; now labelled Experimental because the slot index is unconfirmed), and Home layout (reorder and hide) is kept in Appearance. The iOS app and both branches are unchanged.",
+   "fill": "yellow",
+   "page": "g3"
+  },
+  "g3t2": {
+   "x": 0,
+   "y": 1100,
+   "text": "Every screen, both appearances",
+   "kind": "title1",
+   "maxW": 5840,
+   "page": "g3"
+  },
+  "g3t3": {
+   "x": 0,
+   "y": 5640,
+   "text": "States, sizes and native integrations",
+   "kind": "title1",
+   "maxW": 6500,
+   "page": "g3"
+  }
+ },
+ "designSystems": []
+}

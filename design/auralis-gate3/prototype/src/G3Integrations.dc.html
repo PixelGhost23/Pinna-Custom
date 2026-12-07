@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 3 — Native integrations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.gi{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box;padding:72px 64px 96px;display:flex;flex-direction:column;gap:64px;background:#0E1012;color:#ECEEF0;width:2400px}
+.gsec{display:flex;flex-direction:column;gap:24px}
+.gsh{display:flex;flex-direction:column;gap:8px;padding:0 8px;max-width:1240px}
+.gsh h2{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.02em}
+.gsh p{margin:0;font-size:17px;line-height:1.5;color:#9AA3AB}
+.api{display:flex;flex-wrap:wrap;gap:8px}
+.api span{font-size:14px;color:#BFC6CC;background:#1A1D20;border-radius:999px;padding:6px 12px}
+.wall{border-radius:36px;padding:40px;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.wd{background:radial-gradient(120% 90% at 20% 0%,#2A3440 0%,#10151B 55%,#07090B 100%)}
+.wl{background:radial-gradient(120% 90% at 20% 0%,#DCE6EE 0%,#C3CFD8 55%,#AEB9C2 100%)}
+.wcap{font-size:14px;font-weight:500;margin-top:10px;text-align:center}
+.wd .wcap{color:rgba(255,255,255,0.7)}.wl .wcap{color:rgba(18,20,23,0.6)}
+.w{border-radius:22px;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.wd .w{background:#1B1D20;color:#F2F4F5;--f2:#9AA3AB;--tr:#33363B;--ac:#5BD3E3;--kon:#ECEEF0;--konf:#121417;--koff:#2A2D31}
+.wl .w{background:#FFFFFF;color:#121417;--f2:#6B737A;--tr:#E4E7EA;--ac:#087482;--kon:#121417;--konf:#F4F6F7;--koff:#EEF0F2}
+.w1{width:170px;height:170px}.w2{width:364px;height:170px}.w4{width:364px;height:382px}
+.wt{font-size:13px;font-weight:600;color:var(--f2)}
+.bn{font-size:26px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.bn small{font-size:15px;font-weight:500;color:var(--f2)}
+.trk{height:4px;border-radius:2px;background:var(--tr);overflow:hidden}.trk i{display:block;height:100%;border-radius:2px;background:currentColor}
+.wk{flex:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600}
+.lk{display:flex;flex-direction:column;gap:22px;align-items:center;padding:36px 40px;border-radius:36px;color:#fff;min-width:420px}
+.vib{color:rgba(255,255,255,0.92)}
+.di{background:#000;color:#fff;display:flex;align-items:center;box-sizing:border-box}
+.cc{width:76px;height:76px;border-radius:38px;display:flex;align-items:center;justify-content:center}
+.ccl{font-size:13px;font-weight:500;color:rgba(255,255,255,0.8);text-align:center;margin-top:8px;max-width:96px}
+.ob{width:300px;height:620px;border-radius:44px;background:#0B0C0E;border:10px solid #2A2E33;box-sizing:content-box;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.obb{margin:auto 20px 28px;height:50px;border-radius:25px;background:#5BD3E3;color:#062A2F;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.tbl{display:grid;grid-template-columns:260px 380px 1fr 220px;border-radius:24px;overflow:hidden;background:#16181B}
+.tbl div{padding:14px 20px;font-size:15px;line-height:1.45;border-top:1px solid rgba(255,255,255,0.06);color:#C9D0D5}
+.tbl .h{font-weight:600;color:#ECEEF0;border-top:0;background:#1C1F22}
+.tbl .ok{color:#7FDCA4}.tbl .am{color:#F0B45A}
+</style>
+</helmet>
+<div class="gi">
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px 28px; border-bottom: 1px solid rgba(255,255,255,0.08); max-width: 1400px">
+<span style="font-size: 15px; font-weight: 600; color: #5BD3E3">Gate 3 · Auralis · Integrations</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em">Widgets, Lock Screen, Dynamic Island, Control Center, launch</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #9AA3AB">Every surface here already exists in Phase 4 as a WidgetKit, ActivityKit or ControlWidget target. This is their redesign in the Auralis language, not new capabilities. They share data through the existing App Group (group.io.github.pixelghost23.pinnacustom, from PINNA_BUNDLE_ID). The bundle identifier, entitlements and signing stay as they are.</p>
+</div>
+
+<div class="gsec">
+<div class="gsh"><h2>Home Screen widgets</h2><p>Battery numbers come only from the last hardware report, with its age. Noise buttons run the existing App Intents. When the earbuds aren’t connected they show the last known mode, dimmed, and tapping opens the app instead of pretending to switch.</p>
+<div class="api"><span>WidgetKit · StaticConfiguration</span><span>systemSmall, systemMedium, systemLarge</span><span>Button(intent:) · iOS 17</span><span>containerBackground · tinted and clear modes</span></div></div>
+<sc-for list="{{ walls }}" as="wl" hint-placeholder-count="2">
+<div class="{{ wl.cls }}">
+
+<div><div class="w w1">
+<div class="wt">Battery</div>
+<div style="display: flex; flex-direction: column; gap: 9px; margin-top: auto">
+<sc-for list="{{ batRows }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 500"><span style="color: var(--f2)">{{ b.l }}</span><span style="font-variant-numeric: tabular-nums">{{ b.v }}%</span></div><div class="trk"><i style="width: {{ b.v }}%"></i></div></div>
+</sc-for>
+</div>
+</div><div class="wcap">Battery · small</div></div>
+
+<div><div class="w w1" style="gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="wt">Noise control</span></div>
+<div style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Adaptive</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="4"><div class="wk" style="background: {{ k.bg }}; color: {{ k.fg }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{ k.d }}"></path><path d="{{ k.f }}" fill="currentColor" stroke="none"></path></svg>{{ k.n }}</div></sc-for>
+</div>
+</div><div class="wcap">Noise control · small</div></div>
+
+<div><div class="w w2" style="flex-direction: row; gap: 14px; align-items: center">
+<div style="display: flex; align-items: flex-end; gap: 2px; width: 118px; flex: none; justify-content: center; margin-left: -4px">
+<dc-import name="G3Bud" side="L" finish="graphite" w="28" hint-size="28,47"></dc-import>
+<dc-import name="G3Case" finish="graphite" w="58" hint-size="58,48"></dc-import>
+<dc-import name="G3Bud" side="R" finish="graphite" w="28" hint-size="28,47"></dc-import>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between"><span class="wt" style="white-space: nowrap">Buds4 Pro</span><span style="font-size: 12px; color: var(--f2); white-space: nowrap">2 min ago</span></div>
+<div style="display: flex; gap: 14px"><sc-for list="{{ batRows }}" as="b" hint-placeholder-count="3"><div style="display: flex; flex-direction: column"><span class="bn" style="font-size: 22px">{{ b.v }}<small>%</small></span><span style="font-size: 12px; color: var(--f2)">{{ b.l }}</span></div></sc-for></div>
+<div style="display: flex; gap: 6px; height: 34px"><sc-for list="{{ keys }}" as="k" hint-placeholder-count="4"><div class="wk" style="background: {{ k.bg }}; color: {{ k.fg }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="{{ k.n }}"><path d="{{ k.d }}"></path><path d="{{ k.f }}" fill="currentColor" stroke="none"></path></svg></div></sc-for></div>
+</div>
+</div><div class="wcap">Buds · medium</div></div>
+
+<div><div class="w w4" style="gap: 14px">
+<div style="display: flex; justify-content: space-between"><span class="wt">Galaxy Buds4 Pro</span><span style="font-size: 12px; color: var(--f2)">Updated 2 min ago</span></div>
+<div style="display: flex; justify-content: space-around; align-items: flex-end; padding: 4px 8px 0">
+<sc-for list="{{ largeCols }}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<sc-if value="{{ c.bud }}" hint-placeholder-val="{{ true }}"><dc-import name="G3Bud" side="{{ c.side }}" finish="graphite" w="32" hint-size="32,53"></dc-import></sc-if>
+<sc-if value="{{ c.isCase }}" hint-placeholder-val="{{ false }}"><dc-import name="G3Case" finish="graphite" w="80" hint-size="80,66"></dc-import></sc-if>
+<span class="bn">{{ c.v }}<small>%</small></span><span style="font-size: 12px; color: var(--f2); margin-top: -4px">{{ c.l }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+<span class="wt">Noise control</span>
+<div style="display: flex; gap: 6px; height: 54px"><sc-for list="{{ keys }}" as="k" hint-placeholder-count="4"><div class="wk" style="background: {{ k.bg }}; color: {{ k.fg }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{ k.d }}"></path><path d="{{ k.f }}" fill="currentColor" stroke="none"></path></svg>{{ k.n }}</div></sc-for></div>
+<span class="wt" style="margin-top: 4px">Profiles</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><sc-for list="{{ profs }}" as="p" hint-placeholder-count="4"><div class="wk" style="height: 34px; font-size: 12px; background: {{ p.bg }}; color: {{ p.fg }}">{{ p.n }}</div></sc-for></div>
+</div>
+</div><div class="wcap">Buds · large</div></div>
+
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<div class="gsec" style="flex: none">
+<div class="gsh"><h2>Lock Screen</h2><p>Accessory widgets render in the system’s vibrant style; they use only shape and text, no colour.</p>
+<div class="api"><span>accessoryCircular</span><span>accessoryRectangular</span><span>accessoryInline</span></div></div>
+<div class="lk" style="background: radial-gradient(120% 100% at 30% 0%,#3C4A57,#121820 60%,#06080A)">
+<div class="vib" style="font-size: 18px; font-weight: 600">Monday 7 December · Buds 78 · 74</div>
+<div class="vib" style="font-size: 92px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">9:41</div>
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="width: 72px; height: 72px; border-radius: 36px; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; position: relative">
+<svg width="72" height="72" viewBox="0 0 72 72" style="position: absolute; inset: 0"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="5"></circle><circle cx="36" cy="36" r="30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="139 189" transform="rotate(-90 36 36)"></circle></svg>
+<div class="vib" style="display: flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-size: 20px; font-weight: 600">74</span><span style="font-size: 10px; font-weight: 600; margin-top: 2px">BUDS</span></div>
+</div>
+<div style="width: 172px; height: 72px; white-space: nowrap; border-radius: 16px; background: rgba(255,255,255,0.16); padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between" class="vib">
+<span style="font-size: 13px; font-weight: 600">Buds4 Pro · Adaptive</span>
+<div style="display: flex; gap: 10px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums"><span>L 78%</span><span>R 74%</span><span style="opacity: 0.7">C 52%</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 32px; font-size: 13px; color: rgba(255,255,255,0.6)"><span>Inline (above the time)</span><span>Circular</span><span>Rectangular</span></div>
+</div>
+</div>
+
+<div class="gsec" style="flex: 1">
+<div class="gsh"><h2>Dynamic Island and Live Activity</h2><p>An optional Live Activity while the earbuds are connected (Settings › Notifications). It starts only while Auralis is open and connected, and updates locally through the Bluetooth background mode; there is no push server. After a disconnect it keeps the last values and marks them stale (dimmed), as Phase 4 does today.</p>
+<div class="api"><span>ActivityKit · iOS 16.2</span><span>NSSupportsLiveActivities (already set)</span><span>bluetooth-central background mode (already set)</span><span>LiveActivityIntent buttons · iOS 17</span></div></div>
+<div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; background: radial-gradient(120% 100% at 30% 0%,#3C4A57,#121820 60%,#06080A); border-radius: 36px; padding: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div class="di" style="width: 250px; height: 37px; border-radius: 19px; padding: 0 14px; justify-content: space-between">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5BD3E3" stroke-width="2" stroke-linecap="round"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"></path><path d="M12 4a8 8 0 0 0 0 16Z" fill="#5BD3E3" stroke="none"></path></svg>
+<span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">74%</span>
+</div><span class="wcap" style="color: #8A939A">Compact</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div style="display: flex; gap: 8px"><div class="di" style="width: 126px; height: 37px; border-radius: 19px"></div><div class="di" style="width: 37px; height: 37px; border-radius: 19px; justify-content: center"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#33373C" stroke-width="3"></circle><circle cx="13" cy="13" r="10" fill="none" stroke="#5BD3E3" stroke-width="3" stroke-linecap="round" stroke-dasharray="46.5 63" transform="rotate(-90 13 13)"></circle></svg></div></div>
+<span class="wcap" style="color: #8A939A">Minimal (shared with another activity)</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div class="di" style="width: 372px; border-radius: 44px; padding: 18px 22px 18px; flex-direction: column; align-items: stretch; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #9AA3AB; font-weight: 500">Galaxy Buds4 Pro</span><span style="font-size: 13px; color: #9AA3AB">Updated just now</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; gap: 22px"><sc-for list="{{ batRows }}" as="b" hint-placeholder-count="3"><div style="display: flex; flex-direction: column"><span style="font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums">{{ b.v }}<span style="font-size: 15px; color: #9AA3AB">%</span></span><span style="font-size: 12px; color: #9AA3AB">{{ b.l }}</span></div></sc-for></div>
+</div>
+<div style="display: flex; gap: 6px; height: 36px"><sc-for list="{{ diKeys }}" as="k" hint-placeholder-count="4"><div class="wk" style="background: {{ k.bg }}; color: {{ k.fg }}; font-size: 12px">{{ k.n }}</div></sc-for></div>
+</div><span class="wcap" style="color: #8A939A">Expanded (long press)</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div style="width: 364px; border-radius: 24px; background: rgba(30,32,36,0.82); padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #F2F4F5">
+<div style="display: flex; align-items: center; gap: 10px"><svg width="26" height="26" viewBox="0 0 100 100" style="border-radius: 7px"><rect width="100" height="100" fill="#1A1D21"></rect><g transform="translate(19.6 20.5) scale(0.59)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></g></svg><span style="font-size: 15px; font-weight: 600">Buds4 Pro · Adaptive</span><span style="margin-left: auto; font-size: 13px; color: #9AA3AB">now</span></div>
+<div style="display: flex; gap: 12px"><sc-for list="{{ batRows }}" as="b" hint-placeholder-count="3"><div style="flex: 1; display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #9AA3AB">{{ b.l }}</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{ b.v }}%</span></div><div class="trk" style="--tr: #3A3E44; color: #F2F4F5"><i style="width: {{ b.v }}%"></i></div></div></sc-for></div>
+</div><span class="wcap" style="color: #8A939A">Live Activity · Lock Screen</span></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<div class="gsec" style="flex: none; width: 620px">
+<div class="gsh"><h2>Control Center</h2><p>Four controls, as in Phase 4: a toggle for Noise cancelling and buttons for Ambient, Adaptive and Off. iOS 18 and later. The toggle shows the last known state; if the earbuds aren’t connected the intent opens Auralis.</p>
+<div class="api"><span>ControlWidgetToggle</span><span>ControlWidgetButton</span><span>SetValueIntent · AppIntent</span></div></div>
+<div style="background: radial-gradient(120% 100% at 30% 0%,rgba(70,80,90,0.9),rgba(20,24,28,0.95)); border-radius: 36px; padding: 40px; display: flex; gap: 28px; flex-wrap: wrap">
+<sc-for list="{{ ccs }}" as="c" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center">
+<div class="cc" style="background: {{ c.bg }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{ c.fg }}" stroke-width="1.8" stroke-linecap="round"><path d="{{ c.d }}"></path><path d="{{ c.f }}" fill="{{ c.fg }}" stroke="none"></path></svg></div>
+<div class="ccl">{{ c.n }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="gsec" style="flex: 1">
+<div class="gsh"><h2>Launch and first run</h2><p>The launch screen is static, as iOS requires: the background colour and the mark, so the first frame matches the app. Then the onboarding is three short screens. The Bluetooth prompt is the system’s; Auralis only explains it beforehand.</p>
+<div class="api"><span>UILaunchScreen (Info.plist) · no animation possible</span><span>NSBluetoothAlwaysUsageDescription</span><span>@AppStorage("pinna.onboarded") kept</span></div></div>
+<div style="display: flex; gap: 32px">
+<sc-for list="{{ obs }}" as="o" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div class="ob">
+<sc-if value="{{ o.launch }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; display: flex; align-items: center; justify-content: center"><svg width="96" height="96" viewBox="0 0 100 100"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#E2E6E9" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></svg></div></sc-if>
+<sc-if value="{{ o.step }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; padding: 56px 24px 0; gap: 14px">
+<div style="height: 200px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ o.art1 }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: flex-end; gap: 6px"><dc-import name="G3Bud" side="L" finish="graphite" w="54" hint-size="54,90"></dc-import><dc-import name="G3Case" finish="graphite" w="120" hint-size="120,98"></dc-import><dc-import name="G3Bud" side="R" finish="graphite" w="54" hint-size="54,90"></dc-import></div></sc-if>
+<sc-if value="{{ o.art2 }}" hint-placeholder-val="{{ false }}"><div style="width: 96px; height: 96px; border-radius: 48px; background: rgba(91,211,227,0.14); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5BD3E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 4V3l5 4L7 17"></path></svg></div></sc-if>
+<sc-if value="{{ o.art3 }}" hint-placeholder-val="{{ false }}"><div style="width: 100%; display: flex; flex-direction: column; gap: 8px"><div style="background: #18191C; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; font-size: 15px; color: #F2F4F5"><span>Galaxy Buds4 Pro</span><span style="color: #5BD3E3">✓</span></div><div style="background: #18191C; border-radius: 14px; padding: 14px; font-size: 15px; color: #A2AAB1">Galaxy Buds3 Pro</div></div></sc-if>
+</div>
+<div style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #F2F4F5">{{ o.t }}</div>
+<div style="font-size: 15px; line-height: 1.45; color: #A2AAB1">{{ o.d }}</div>
+</div>
+<div class="obb">{{ o.btn }}</div>
+</sc-if>
+</div>
+<span class="wcap" style="color: #8A939A">{{ o.cap }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="gsec">
+<div class="gsh"><h2>Platform limits</h2><p>What the public APIs allow, and what stays out of reach without Samsung’s private integration or entitlements Auralis doesn’t have.</p></div>
+<div class="tbl">
+<div class="h">Surface</div><div class="h">API</div><div class="h">Limit and how the design handles it</div><div class="h">Phase 4 status</div>
+<sc-for list="{{ limits }}" as="l" hint-placeholder-count="10"><div>{{ l.s }}</div><div>{{ l.a }}</div><div>{{ l.d }}</div><div class="{{ l.cls }}">{{ l.st }}</div></sc-for>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":3820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = [
+      { n: 'Off', d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M6.6 17.4 L17.4 6.6', f: 'M0 0' },
+      { n: 'Ambient', d: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4Z M8.4 8.4a5 5 0 0 0 0 7.2 M15.6 8.4a5 5 0 0 1 0 7.2 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8', f: 'M0 0' },
+      { n: 'Adaptive', d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z', f: 'M12 4a8 8 0 0 0 0 16Z' },
+      { n: 'ANC', d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z', f: 'M0 0' }
+    ];
+    const keys = N.map((k) => Object.assign({}, k, { bg: k.n === 'Adaptive' ? 'var(--kon)' : 'var(--koff)', fg: k.n === 'Adaptive' ? 'var(--konf)' : 'inherit' }));
+    const diKeys = N.map((k) => Object.assign({}, k, { bg: k.n === 'Adaptive' ? '#ECEEF0' : '#1E2124', fg: k.n === 'Adaptive' ? '#121417' : '#F2F4F5' }));
+    const batRows = [{ l: 'Left', v: 78 }, { l: 'Right', v: 74 }, { l: 'Case', v: 52 }];
+    const largeCols = [{ bud: true, isCase: false, side: 'L', v: 78, l: 'Left' }, { bud: false, isCase: true, side: 'L', v: 52, l: 'Case' }, { bud: true, isCase: false, side: 'R', v: 74, l: 'Right' }];
+    const profs = ['Commute', 'Office', 'Run outside', 'Focus'].map((n) => ({ n, bg: n === 'Office' ? 'var(--ac)' : 'var(--koff)', fg: n === 'Office' ? '#fff' : 'inherit' }));
+    const walls = [{ cls: 'wall wd' }, { cls: 'wall wl' }];
+    const ccs = [
+      { n: 'Noise cancelling', d: N[3].d, f: 'M0 0', bg: 'rgba(255,255,255,0.14)', fg: '#FFFFFF' },
+      { n: 'Ambient', d: N[1].d, f: 'M0 0', bg: 'rgba(255,255,255,0.14)', fg: '#FFFFFF' },
+      { n: 'Adaptive', d: N[2].d, f: N[2].f, bg: '#5BD3E3', fg: '#062A2F' },
+      { n: 'Noise off', d: N[0].d, f: 'M0 0', bg: 'rgba(255,255,255,0.14)', fg: '#FFFFFF' }
+    ];
+    const obs = [
+      { launch: true, step: false, cap: 'Launch screen' },
+      { launch: false, step: true, art1: true, art2: false, art3: false, t: 'Auralis', d: 'Battery, noise control, sound and gestures for Galaxy Buds4 Pro, on iPhone.', btn: 'Continue', cap: '1 · Welcome' },
+      { launch: false, step: true, art1: false, art2: true, art3: false, t: 'Find your earbuds', d: 'Auralis uses Bluetooth to read battery and change settings. iOS will ask next. Nothing leaves this iPhone.', btn: 'Allow Bluetooth', cap: '2 · Before the system prompt' },
+      { launch: false, step: true, art1: false, art2: false, art3: true, t: 'Choose earbuds', d: 'Pair them in iOS Settings › Bluetooth first. Auralis lists the ones it can see.', btn: 'Done', cap: '3 · Choose earbuds' }
+    ];
+    const limits = [
+      { s: 'Home Screen widgets', a: 'WidgetKit + App Group UserDefaults', d: 'Widgets can’t use Bluetooth. They show the snapshot the app last wrote, with its time. Refresh is up to the system’s budget.', st: 'Exists · restyle', cls: 'ok' },
+      { s: 'Interactive widget buttons', a: 'Button(intent:) · iOS 17', d: 'The intent runs in the app process. If the earbuds aren’t connected it fails gracefully and the widget shows the last known mode.', st: 'Exists · restyle', cls: 'ok' },
+      { s: 'Lock Screen widgets', a: 'accessory families', d: 'Monochrome, vibrant rendering. No accent colour.', st: 'Exists · restyle', cls: 'ok' },
+      { s: 'Live Activity and Dynamic Island', a: 'ActivityKit · iOS 16.2', d: 'Updates are local, and only while the app is running. When the earbuds disconnect, the last values stay up, marked stale. iOS ends it after 8 hours.', st: 'Exists · restyle', cls: 'ok' },
+      { s: 'Control Center', a: 'ControlWidget · iOS 18', d: 'Earlier iOS versions don’t show them. Four controls, as today.', st: 'Exists · restyle', cls: 'ok' },
+      { s: 'Shortcuts and Siri', a: 'AppShortcutsProvider', d: 'Set noise control and toggle noise cancelling. Phrases stay as they are, localised in 12 languages.', st: 'Exists · keep', cls: 'ok' },
+      { s: 'Alternate app icons', a: 'iOS 18 dark and tinted icon variants', d: 'Provided by the asset catalogue; the user picks the style in Home Screen settings, not in the app.', st: 'New asset only', cls: 'am' },
+      { s: 'System battery widget, AirPods-style pop-up', a: 'Private', d: 'Not possible for third-party earbuds. Not shown anywhere in the design.', st: 'Not possible', cls: 'am' },
+      { s: 'Head gestures, 360 Audio, Auto Switch', a: 'Samsung phone software', d: 'Listed in Sound and Controls as “Needs a Samsung phone”, never as a switch.', st: 'Not possible', cls: 'am' },
+      { s: 'Signing and identifiers', a: 'Config/Pinna.xcconfig', d: 'PINNA_BUNDLE_ID, PINNA_APP_GROUP and Pinna.entitlements are unchanged. No new entitlements.', st: 'Unchanged', cls: 'ok' }
+    ];
+    return { keys, diKeys, batRows, largeCols, profs, walls, ccs, obs, limits };
+  }
+}
+</script>
+</body>
+</html>

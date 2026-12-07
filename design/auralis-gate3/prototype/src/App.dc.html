@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis interactive prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.au{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+.au button{font-family:inherit;letter-spacing:inherit}
+.th-d{--bg:#0B0C0E;--cell:#18191C;--cell2:#222428;--sep:rgba(255,255,255,0.08);--fg:#F2F4F5;--f2:#A2AAB1;--f3:#848C93;--ac:#5BD3E3;--acs:rgba(91,211,227,0.16);--onac:#062A2F;--am:#F0B45A;--rd:#FF6B5E;--swoff:#3A3D42;--seg:#26282C;--segon:#4A4E54;--key:#141518;--keyon:linear-gradient(180deg,#F4F6F7,#C9CED3);--keyonfg:#121417;--glass:rgba(30,32,36,0.72);--glassb:rgba(255,255,255,0.10);--sh:rgba(0,0,0,0.5);--plate:linear-gradient(180deg,#1C1E21,#141518);--hl:rgba(255,255,255,0.06);--rail:#08090A;--dim:rgba(0,0,0,0.5);color-scheme:dark}
+.th-l{--bg:#F2F3F5;--cell:#FFFFFF;--cell2:#EEF0F2;--sep:rgba(18,20,23,0.08);--fg:#121417;--f2:#5E666D;--f3:#687077;--ac:#087482;--acs:rgba(8,116,130,0.10);--onac:#FFFFFF;--am:#9A5B00;--rd:#C9372C;--swoff:#E2E4E7;--seg:#E6E8EB;--segon:#FFFFFF;--key:#FFFFFF;--keyon:linear-gradient(180deg,#2C3136,#121417);--keyonfg:#F4F6F7;--glass:rgba(255,255,255,0.74);--glassb:rgba(18,20,23,0.08);--sh:rgba(18,20,23,0.10);--plate:linear-gradient(180deg,#FFFFFF,#F7F8F9);--hl:rgba(255,255,255,0.9);--rail:#E9EBEE;--dim:rgba(0,0,0,0.25);color-scheme:light}
+.ph{padding:12px;border-radius:68px;background:linear-gradient(150deg,#4A5057,#1A1D20 45%,#30353A);box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset,0 40px 80px rgba(0,0,0,0.5);flex:none}
+.scr{position:relative;overflow:hidden;border-radius:56px;background:var(--bg);color:var(--fg)}
+.sb{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 44px;box-sizing:border-box;z-index:30;pointer-events:none;font-size:17px;font-weight:600}
+.isl{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:31}
+.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:58px 16px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.sc>*{flex-shrink:0}
+.sc.sub{padding-top:108px}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:0.01em;margin:6px 4px 0}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sh{font-size:15px;font-weight:600;color:var(--fg);padding:0 4px;display:flex;justify-content:space-between;align-items:baseline}
+.sh .lk{font-size:15px;font-weight:400;color:var(--ac);background:none;border:0;padding:0;cursor:pointer}
+.ft{font-size:13px;line-height:18px;color:var(--f2);padding:0 16px}
+.grp{background:var(--cell);border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;box-sizing:border-box;width:100%;background:none;border:0;color:var(--fg);text-align:left;font-size:17px;position:relative}
+button.row,a.row{cursor:pointer}
+button.row:active{background:var(--cell2)}
+.grp>*+*{box-shadow:inset 0 1px 0 var(--sep)}
+.rl{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rs{font-size:13px;line-height:17px;color:var(--f2)}
+.rv{font-size:17px;color:var(--f2);white-space:nowrap}
+.chev{flex:none;color:var(--f3)}
+.ico{width:30px;height:30px;border-radius:8px;background:var(--cell2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--fg)}
+.sw{width:51px;height:31px;border-radius:16px;border:0;padding:0;cursor:pointer;position:relative;flex:none;background:var(--swoff);transition:background .25s}
+.sw span{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,0.18),0 1px 1px rgba(0,0,0,0.12);transition:transform .25s cubic-bezier(.3,.7,.2,1)}
+.sw.on{background:var(--ac)}.sw.on span{transform:translateX(20px)}
+.sw.dis,.dis .sw{opacity:0.4;cursor:not-allowed}
+.dis{opacity:0.45;pointer-events:none}
+.seg{display:flex;background:var(--seg);border-radius:10px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--fg);font-size:14px;font-weight:500;min-height:32px;border-radius:8px;cursor:pointer;padding:0 8px;white-space:nowrap}
+.seg button.on{background:var(--segon);box-shadow:0 2px 6px var(--sh)}
+.chip{border:0;cursor:pointer;border-radius:18px;min-height:36px;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;background:var(--cell2);color:var(--fg);display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ac);color:var(--onac)}
+.chip.lock{opacity:0.5}
+.btn{border:0;cursor:pointer;border-radius:16px;min-height:50px;padding:0 20px;font-size:17px;font-weight:600;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn2{border:0;cursor:pointer;border-radius:16px;min-height:50px;padding:0 20px;font-size:17px;font-weight:600;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled,.btn2:disabled{opacity:0.4;cursor:not-allowed}
+.txtb{border:0;background:none;color:var(--ac);font-size:17px;cursor:pointer;padding:0;min-height:44px}
+.txtb.red,.row.red{color:var(--rd)}
+.plate{background:var(--plate);border-radius:26px;box-shadow:inset 0 1px 0 var(--hl),0 1px 2px var(--sh)}
+.keys{display:flex;gap:6px;background:var(--rail);border-radius:22px;padding:5px}
+.key{flex:1;min-width:0;border:0;cursor:pointer;border-radius:17px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;color:var(--f2);font-size:13px;font-weight:600;transition:background .2s,color .2s,transform .15s}
+.key.on{background:var(--keyon);color:var(--keyonfg);box-shadow:0 1px 0 rgba(255,255,255,0.5) inset,0 4px 12px var(--sh)}
+.key:active{transform:scale(0.97)}
+.steps{display:flex;gap:6px;flex:1}
+.step{flex:1;height:30px;border:0;border-radius:9px;cursor:pointer;background:var(--rail);padding:0}
+.step.on{background:var(--ac)}
+.tile{background:var(--cell);border-radius:22px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;min-height:104px;box-sizing:border-box;border:0;color:var(--fg);text-align:left;cursor:pointer;min-width:0}
+.tl{font-size:13px;font-weight:600;color:var(--f2);display:flex;justify-content:space-between;align-items:center}
+.tv{font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.rnd{width:36px;height:36px;border-radius:18px;border:0;background:var(--cell2);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.bar{height:4px;border-radius:2px;background:var(--rail);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:2px;background:var(--fg)}
+.tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:var(--f3);letter-spacing:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:0}
+.pill{font-size:12px;font-weight:600;border-radius:8px;padding:3px 7px;background:var(--cell2);color:var(--f2);white-space:nowrap}
+.pill.am{color:var(--am)}
+.inp{width:100%;box-sizing:border-box;background:var(--cell2);border:0;border-radius:12px;padding:13px 14px;color:var(--fg);font-size:17px;font-family:inherit;outline:none}
+.inp:focus{box-shadow:0 0 0 2px var(--ac)}
+textarea.inp{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:17px;resize:none}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--rail);margin:14px 0;cursor:pointer}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.3),0 0 0 0.5px rgba(0,0,0,0.1)}
+.rng::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:0;box-shadow:0 2px 6px rgba(0,0,0,0.3)}
+.nb{position:absolute;left:0;right:0;top:0;height:100px;z-index:20;display:flex;align-items:flex-end;padding:0 12px 8px;box-sizing:border-box;background:linear-gradient(180deg,var(--bg) 55%,rgba(0,0,0,0))}
+.gl{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 0.5px var(--glassb),0 8px 24px var(--sh)}
+.nbk{width:44px;height:44px;border-radius:22px;border:0;display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg);cursor:pointer}
+.nbk span{overflow:hidden;text-overflow:ellipsis}
+.nbk svg{flex:none}
+.nbt{position:absolute;left:96px;right:96px;bottom:20px;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nba{margin-left:auto;height:44px;border-radius:22px;border:0;padding:0 16px;font-size:17px;font-weight:600;color:var(--ac);cursor:pointer}
+.nba:disabled{opacity:0.4}
+.tabs{position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;display:flex;padding:4px;box-sizing:border-box;z-index:25}
+.tab{flex:1;min-width:0;border:0;background:none;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--fg);cursor:pointer;font-size:11px;font-weight:600;letter-spacing:0}
+.tab.on{color:var(--ac);background:var(--acs)}
+.home{position:absolute;left:50%;bottom:8px;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:var(--fg);opacity:0.85;z-index:40}
+.dimbg{position:absolute;inset:0;background:var(--dim);z-index:50;animation:fadeIn .25s ease}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:38px;z-index:51;padding:10px 20px 28px;display:flex;flex-direction:column;gap:16px;max-height:82%;overflow-y:auto;box-sizing:border-box;animation:sheetUp .42s cubic-bezier(.32,.72,0,1);background:var(--cell)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--f3);opacity:0.5;align-self:center}
+.alert{position:absolute;left:50%;top:50%;width:290px;margin-left:-145px;transform:translateY(-50%);border-radius:26px;z-index:52;padding:20px 18px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;text-align:center;animation:pop .25s cubic-bezier(.3,.7,.2,1.2)}
+.toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:45;border-radius:22px;padding:10px 16px;font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px;animation:riseIn .3s cubic-bezier(.3,.7,.2,1)}
+.banner{position:absolute;left:10px;right:10px;top:10px;z-index:46;border-radius:26px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;border:0;color:var(--fg);text-align:left;animation:dropIn .45s cubic-bezier(.3,.7,.2,1)}
+.push{animation:pushIn .38s cubic-bezier(.32,.72,0,1)}
+.fade{animation:fadeIn .25s ease}
+@keyframes pushIn{from{transform:translateX(28%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:translateY(-50%) scale(1.08);opacity:0}to{transform:translateY(-50%) scale(1);opacity:1}}
+@keyframes dropIn{from{transform:translate(0,-24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translate(-50%,16px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.push,.fade,.sheet,.alert,.toast,.banner,.dimbg,.spin{animation:none}.sw span,.key{transition:none}}
+.au :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.band{flex:1;min-width:0;border:0;background:none;border-radius:10px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--f2);cursor:pointer;font-size:12px}
+.band.on{background:var(--acs)}
+.simb{border:0;cursor:pointer;border-radius:10px;min-height:34px;padding:0 11px;font-size:13px;font-weight:500;background:#1E2125;color:#DDE2E6;white-space:nowrap}
+.simb.on{background:#ECEEF0;color:#121417}
+.simh{font-size:12px;font-weight:600;color:#8E979F;margin-top:8px}
+.jl{border:0;background:none;color:#C4CBD1;font-size:13px;text-align:left;padding:3px 0;cursor:pointer}
+.jl.on{color:#5BD3E3}
+</style>
+</helmet>
+<div class="au" style="display: flex; gap: 40px; align-items: flex-start; box-sizing: border-box; padding: {{ pad }}; width: {{ boardW }}; background: {{ boardBg }}">
+
+<sc-if value="{{ chrome }}" hint-placeholder-val="{{ true }}">
+<div style="width: 280px; flex: none; display: flex; flex-direction: column; gap: 14px; color: #ECEEF0">
+<svg width="44" height="52" viewBox="12 12 64 76" aria-hidden="true"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#ECEEF0" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#ECEEF0" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></svg>
+<span style="font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Auralis, the whole app</span>
+<span style="font-size: 14px; line-height: 1.5; color: #AEB6BD">One prototype with one simulated pair of Buds4 Pro behind every screen. Change something anywhere and every other screen, the widgets state and the developer log follow.</span>
+<div style="border-radius: 14px; background: #1A1408; color: #F0C987; font-size: 13px; line-height: 1.45; padding: 10px 12px">Simulated device. Nothing here talks to real Bluetooth. Values marked as reported by the earbuds come from the simulator on the right.</div>
+<span class="simh">Every screen</span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ index }}" as="g" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #6F787F; font-weight: 600">{{ g.name }}</span><div style="display: flex; flex-wrap: wrap; column-gap: 12px"><sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4"><button class="{{ it.cls }}" onClick="{{ it.go }}">{{ it.title }}</button></sc-for></div></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div class="ph">
+<div class="scr {{ thc }}" style="width: {{ W }}px; height: {{ H }}px">
+<div class="sb"><span>9:41</span><svg width="76" height="14" viewBox="0 0 76 14" aria-hidden="true"><g fill="currentColor"><rect x="0" y="9" width="3.2" height="4.5" rx="1"></rect><rect x="5" y="6.5" width="3.2" height="7" rx="1"></rect><rect x="10" y="4" width="3.2" height="9.5" rx="1"></rect><rect x="15" y="1" width="3.2" height="12.5" rx="1"></rect><path d="M32 3.2c2.6 0 5 1 6.8 2.7l1.3-1.4C37.9 2.4 35.1 1.2 32 1.2s-5.9 1.2-8.1 3.3l1.3 1.4C27 4.2 29.4 3.2 32 3.2zm0 3.6c1.6 0 3.1.6 4.2 1.7l1.3-1.4C36 5.7 34.1 4.8 32 4.8s-4 .9-5.5 2.3l1.3 1.4c1.1-1.1 2.6-1.700 4.2-1.7zm0 3.6c.7 0 1.3.3 1.7.7L32 13l-1.7-1.9c.4-.4 1-.7 1.7-.7z"></path><rect x="47" y="1.5" width="24" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity="0.4"></rect><rect x="49" y="3.5" width="17" height="7" rx="2"></rect><rect x="72.5" y="5" width="1.6" height="4" rx="0.8" opacity="0.4"></rect></g></svg></div>
+<div class="isl"></div>
+
+<sc-if value="{{ grp.home }}" hint-placeholder-val="{{ true }}"><dc-import name="AppHome" a="{{ a }}" hint-size="100%,100%"></dc-import></sc-if>
+<sc-if value="{{ grp.sound }}" hint-placeholder-val="{{ false }}"><dc-import name="AppSound" a="{{ a }}" hint-size="100%,100%"></dc-import></sc-if>
+<sc-if value="{{ grp.controls }}" hint-placeholder-val="{{ false }}"><dc-import name="AppControls" a="{{ a }}" hint-size="100%,100%"></dc-import></sc-if>
+<sc-if value="{{ grp.battery }}" hint-placeholder-val="{{ false }}"><dc-import name="AppBattery" a="{{ a }}" hint-size="100%,100%"></dc-import></sc-if>
+<sc-if value="{{ grp.settings }}" hint-placeholder-val="{{ false }}"><dc-import name="AppSettings" a="{{ a }}" hint-size="100%,100%"></dc-import></sc-if>
+
+<sc-if value="{{ nav.show }}" hint-placeholder-val="{{ false }}">
+<div class="nb">
+<button class="nbk gl" onClick="{{ nav.back }}" aria-label="Back to {{ nav.backTitle }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<span class="nbt" role="heading" aria-level="1">{{ nav.title }}</span>
+<sc-if value="{{ nav.hasAction }}" hint-placeholder-val="{{ false }}"><button class="nba gl" onClick="{{ nav.action }}" disabled="{{ nav.actionOff }}">{{ nav.actionLabel }}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+<nav class="tabs gl" aria-label="Tabs">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button class="{{ t.cls }}" onClick="{{ t.go }}" aria-current="{{ t.cur }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ t.d }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ t.name }}</span></button></sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{ toast.show }}" hint-placeholder-val="{{ false }}"><div class="toast gl" role="status"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ toast.d }}" fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ toast.text }}</div></sc-if>
+
+<sc-if value="{{ banner.show }}" hint-placeholder-val="{{ false }}">
+<button class="banner gl" onClick="{{ banner.close }}" aria-label="Notification: {{ banner.text }}">
+<svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true" style="flex: none; border-radius: 10px"><rect width="100" height="100" fill="#1E2226"></rect><g transform="translate(18 18) scale(0.64)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#E9ECEE" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#E9ECEE" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></g></svg>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>{{ banner.title }}</span><span style="font-size: 13px; font-weight: 400; color: var(--f2)">now</span></span><span style="font-size: 15px; line-height: 20px">{{ banner.text }}</span></span>
+</button>
+</sc-if>
+
+<sc-if value="{{ sh.open }}" hint-placeholder-val="{{ false }}">
+<div class="dimbg" onClick="{{ sh.close }}"></div>
+<div class="sheet gl" role="dialog" aria-modal="true" aria-label="{{ sh.title }}">
+<div class="grab"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 20px; font-weight: 700">{{ sh.title }}</span><button class="rnd" onClick="{{ sh.close }}" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button></div>
+
+<sc-if value="{{ sh.save }}" hint-placeholder-val="{{ false }}">
+<span class="rs">Presets are stored on this iPhone. Names can be up to 40 characters.</span>
+<input class="inp" value="{{ sh.name }}" onInput="{{ sh.onName }}" maxlength="40" aria-label="Preset name">
+<button class="btn" onClick="{{ sh.saveNew }}" disabled="{{ sh.nameBad }}">Save as new preset</button>
+<sc-if value="{{ sh.canUpdate }}" hint-placeholder-val="{{ false }}"><button class="btn2" onClick="{{ sh.update }}" disabled="{{ sh.nameBad }}">Update “{{ sh.editName }}”</button></sc-if>
+</sc-if>
+
+<sc-if value="{{ sh.rename }}" hint-placeholder-val="{{ false }}">
+<input class="inp" value="{{ sh.name }}" onInput="{{ sh.onName }}" maxlength="40" aria-label="New name">
+<button class="btn" onClick="{{ sh.doRename }}" disabled="{{ sh.nameBad }}">Rename</button>
+</sc-if>
+
+<sc-if value="{{ sh.io }}" hint-placeholder-val="{{ false }}">
+<div class="seg" role="tablist"><sc-for list="{{ sh.ioTabs }}" as="t" hint-placeholder-count="2"><button class="{{ t.cls }}" onClick="{{ t.pick }}" role="tab">{{ t.name }}</button></sc-for></div>
+<sc-if value="{{ sh.ioExport }}" hint-placeholder-val="{{ true }}">
+<span class="rs">{{ sh.exportNote }}</span>
+<textarea class="inp" rows="8" readonly="{{ true }}" value="{{ sh.exportText }}" aria-label="Exported presets"></textarea>
+<button class="btn" onClick="{{ sh.copyExport }}">Copy</button>
+</sc-if>
+<sc-if value="{{ sh.ioImport }}" hint-placeholder-val="{{ false }}">
+<span class="rs">Paste presets exported from Auralis or Pinna (format pinna-eq-presets/1).</span>
+<textarea class="inp" rows="7" value="{{ sh.importText }}" onInput="{{ sh.onImport }}" placeholder="{&quot;format&quot;:&quot;pinna-eq-presets/1&quot;, …}" aria-label="Presets to import"></textarea>
+<div style="display: flex; gap: 8px"><button class="btn2" style="flex: 1" onClick="{{ sh.sample }}">Paste a sample</button><button class="btn" style="flex: 1" onClick="{{ sh.doImport }}" disabled="{{ sh.importEmpty }}">Import</button></div>
+<sc-if value="{{ sh.importMsgShow }}" hint-placeholder-val="{{ false }}"><span class="rs" style="color: {{ sh.importMsgColor }}">{{ sh.importMsg }}</span></sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ sh.add }}" hint-placeholder-val="{{ false }}">
+<span class="rs">Pair your earbuds in iOS Settings › Bluetooth first. Auralis then finds them nearby.</span>
+<div class="grp">
+<sc-if value="{{ sh.scanning }}" hint-placeholder-val="{{ true }}"><div class="row"><svg class="spin" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="var(--f2)" stroke-width="2.4" stroke-linecap="round"></path></svg><span class="rl">Looking for earbuds…</span></div></sc-if>
+<sc-for list="{{ sh.found }}" as="f" hint-placeholder-count="2"><button class="row" onClick="{{ f.pick }}"><span class="rl"><span>{{ f.name }}</span><span class="rs">{{ f.sub }}</span></span><svg width="22" height="16" viewBox="0 0 22 16" aria-label="{{ f.sig }}"><rect x="0" y="11" width="4" height="5" rx="1" fill="var(--fg)"></rect><rect x="6" y="7" width="4" height="9" rx="1" fill="var(--fg)"></rect><rect x="12" y="3.5" width="4" height="12.5" rx="1" fill="{{ f.b3 }}"></rect><rect x="18" y="0" width="4" height="16" rx="1" fill="{{ f.b4 }}"></rect></svg></button></sc-for>
+</div>
+<span class="rs">Only Galaxy Buds models are listed. Auralis reads battery from the earbuds’ broadcasts and sends settings over Bluetooth LE.</span>
+</sc-if>
+
+<sc-if value="{{ sh.text }}" hint-placeholder-val="{{ false }}">
+<span class="rs">{{ sh.textNote }}</span>
+<textarea class="inp" rows="10" readonly="{{ true }}" value="{{ sh.textBody }}" aria-label="{{ sh.title }}"></textarea>
+<button class="btn" onClick="{{ sh.copyText }}">Copy</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ al.open }}" hint-placeholder-val="{{ false }}">
+<div class="dimbg" onClick="{{ al.cancel }}"></div>
+<div class="alert gl" role="alertdialog" aria-label="{{ al.title }}">
+<span style="font-size: 17px; font-weight: 600">{{ al.title }}</span>
+<span style="font-size: 14px; line-height: 19px; color: var(--f2)">{{ al.msg }}</span>
+<div style="display: flex; gap: 8px; margin-top: 10px"><button class="btn2" style="flex: 1; min-height: 44px; border-radius: 22px; background: var(--cell2); color: var(--fg)" onClick="{{ al.cancel }}">Cancel</button><button class="btn" style="flex: 1; min-height: 44px; border-radius: 22px; background: {{ al.bg }}; color: #FFFFFF" onClick="{{ al.ok }}">{{ al.okLabel }}</button></div>
+</div>
+</sc-if>
+
+<div class="home"></div>
+</div>
+</div>
+
+<sc-if value="{{ chrome }}" hint-placeholder-val="{{ true }}">
+<div style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 6px; color: #ECEEF0; background: #15171A; border-radius: 24px; padding: 18px 18px 20px; box-sizing: border-box">
+<span style="font-size: 17px; font-weight: 600">Simulator</span>
+<span style="font-size: 12px; line-height: 1.45; color: #8E979F">Drives the pretend earbuds. In the real app these events come from Bluetooth.</span>
+<span class="simh">Connection</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sim.conn }}" as="b" hint-placeholder-count="6"><button class="{{ b.cls }}" onClick="{{ b.go }}">{{ b.name }}</button></sc-for></div>
+<span class="simh">Battery reports</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sim.bat }}" as="b" hint-placeholder-count="5"><button class="{{ b.cls }}" onClick="{{ b.go }}">{{ b.name }}</button></sc-for></div>
+<span class="simh">On the earbuds</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sim.hw }}" as="b" hint-placeholder-count="3"><button class="{{ b.cls }}" onClick="{{ b.go }}">{{ b.name }}</button></sc-for></div>
+<span class="simh">iPhone</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sim.phone }}" as="b" hint-placeholder-count="5"><button class="{{ b.cls }}" onClick="{{ b.go }}">{{ b.name }}</button></sc-for></div>
+<span class="simh">Data</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sim.data }}" as="b" hint-placeholder-count="3"><button class="{{ b.cls }}" onClick="{{ b.go }}">{{ b.name }}</button></sc-for></div>
+<span class="simh">Live state</span>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #B9C1C7" class="mono">
+<sc-for list="{{ sim.readout }}" as="r" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #7C858C">{{ r.k }}</span><span>{{ r.v }}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["home","sound","controls","battery","settings","eqEditor","presets","profiles","profileEdit","ambient","noiseSettings","gestures","find","batteryHistory","notifications","devices","appearance","widgets","developer","lab","diagnostics","about","licenses"],"default":"home"},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"size":{"editor":"enum","options":["375","393","440"],"default":"393"},"chrome":{"editor":"boolean","default":true},"scenario":{"editor":"enum","options":["normal","disconnected","reconnecting","stale","nocase","low","btoff","denied","none","empty","dev"],"default":"normal"},"sheet":{"editor":null},"alert":{"editor":null},"still":{"editor":"boolean","default":false},"$preview":{"width":1300,"height":1040}}'>
+class Component extends DCLogic {
+  K() {
+    const ROUTES = {
+      home: { tab: 'home', title: 'Home', up: null }, sound: { tab: 'sound', title: 'Sound', up: null }, controls: { tab: 'controls', title: 'Controls', up: null }, battery: { tab: 'battery', title: 'Battery', up: null }, settings: { tab: 'settings', title: 'Settings', up: null },
+      eqEditor: { tab: 'sound', title: 'Custom EQ', up: null, g: 'sound', hideTabs: true }, presets: { tab: 'sound', title: 'Saved presets', g: 'sound' }, profiles: { tab: 'sound', title: 'Listening profiles', g: 'sound' }, profileEdit: { tab: 'sound', title: 'Profile', up: 'profiles', g: 'sound', hideTabs: true }, ambient: { tab: 'sound', title: 'Ambient sound', g: 'sound' },
+      noiseSettings: { tab: 'controls', title: 'Noise control', g: 'controls' }, gestures: { tab: 'controls', title: 'Earbud gestures', g: 'controls' }, find: { tab: 'controls', title: 'Find earbuds', g: 'controls' },
+      batteryHistory: { tab: 'battery', title: 'Battery history', g: 'battery' }, notifications: { tab: 'settings', title: 'Notifications', g: 'battery' },
+      devices: { tab: 'settings', title: 'Devices', g: 'settings' }, appearance: { tab: 'settings', title: 'Appearance', g: 'settings' }, widgets: { tab: 'settings', title: 'Widgets', g: 'settings' }, developer: { tab: 'settings', title: 'Developer', g: 'settings' }, lab: { tab: 'settings', title: 'Hardware lab', up: 'developer', g: 'settings' }, diagnostics: { tab: 'settings', title: 'Diagnostics', g: 'settings' }, about: { tab: 'settings', title: 'About', g: 'settings' }, licenses: { tab: 'settings', title: 'Licences', up: 'about', g: 'settings' }
+    };
+    const SAM = [
+      { id: 'normal', name: 'Normal', idx: 0, g: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { id: 'bass', name: 'Bass boost', idx: 1, g: [5, 4, 3, 1, 0, 0, 0, 0, 0] },
+      { id: 'soft', name: 'Soft', idx: 2, g: [-1, -1, 0, 0, 0, -1, -2, -3, -3] },
+      { id: 'dynamic', name: 'Dynamic', idx: 3, g: [3, 2, 0, -1, -1, 0, 1, 2, 3] },
+      { id: 'clear', name: 'Clear', idx: 4, g: [-1, 0, 0, 1, 2, 3, 3, 2, 1] },
+      { id: 'treble', name: 'Treble boost', idx: 5, g: [0, 0, 0, 0, 0, 1, 2, 4, 5] }
+    ];
+    const NOISE = [
+      { id: 'off', name: 'Off', long: 'Off', d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M6.6 17.4 L17.4 6.6', f: '' },
+      { id: 'ambient', name: 'Ambient', long: 'Ambient sound', d: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4Z M8.4 8.4a5 5 0 0 0 0 7.2 M15.6 8.4a5 5 0 0 1 0 7.2 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8', f: '' },
+      { id: 'adaptive', name: 'Adaptive', long: 'Adaptive', d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z', f: 'M12 4a8 8 0 0 0 0 16Z' },
+      { id: 'anc', name: 'ANC', long: 'Noise cancelling', d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z', f: '' }
+    ];
+    const F = ['63', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
+    const IC = {
+      chev: 'M9 6l6 6-6 6', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', check: 'M5 12.5l4.5 4.5L19 7', close: 'M6 6l12 12M18 6L6 18',
+      prof: 'M4 7h16M4 12h16M4 17h10', eq: 'M6 4v16M12 4v16M18 4v16M3.5 14h5M9.5 8h5M15.5 12h5', amb: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4Z M8.4 8.4a5 5 0 0 0 0 7.2 M15.6 8.4a5 5 0 0 1 0 7.2',
+      noise: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z', hand: 'M9 11V5.5a1.5 1.5 0 0 1 3 0V11 M12 10V4.5a1.5 1.5 0 0 1 3 0V11 M15 10.5V6.5a1.5 1.5 0 0 1 3 0v7.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 14.5a1.5 1.5 0 0 1 2.3-1.9L9 15',
+      find: 'M12 3v3M12 18v3M3 12h3M18 12h3 M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z', bat: 'M3 8h15a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z M21 11v2', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z M10 20.5a2 2 0 0 0 4 0',
+      dev: 'M8 8l-5 4 5 4M16 8l5 4-5 4', lab: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3 M7.5 15h9', diag: 'M3 12h4l2.5-6 5 12 2.5-6h4',
+      info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z M12 11v6M12 7.5v.5', doc: 'M7 3h7l4 4v14H7Z M14 3v4h4 M10 12h5M10 16h5', ap: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z M12 3v18', wid: 'M4 4h7v7H4Z M13 4h7v7h-7Z M4 13h7v7H4Z M13 13h7v7h-7Z',
+      buds: 'M8 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z M8 11v9 M16 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z M16 11v9', call: 'M6 3h3l1.5 4.5-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2L21 15v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z', link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+      game: 'M7 9h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-1a4 4 0 0 1 4-4Z M8 11v3M6.5 12.5h3', ear: 'M7 10a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0 M10 10a2 2 0 0 1 4 0', lock: 'M6 11h12v9H6Z M9 11V8a3 3 0 0 1 6 0v3', warn: 'M12 4L2.5 20h19Z M12 10v4.5M12 17.2v.3', bt: 'M7 7l10 10-5 4V3l5 4L7 17'
+    };
+    return { ROUTES, SAM, NOISE, F, IC };
+  }
+
+  seed(p) {
+    const sc = p.scenario || 'normal';
+    const s = {
+      sysTheme: p.theme === 'light' ? 'light' : 'dark', appearance: 'system', size: +(p.size || 393),
+      tab: 'home', stacks: { home: [], sound: [], controls: [], battery: [], settings: [] },
+      sheet: null, sheetTab: 'export', alert: null, toast: null, banner: null,
+      conn: 'connected', bat: { L: 78, R: 74, C: 52 }, batAge: 4, caseMissing: false, vol: 66, volAge: 3, clock: 0,
+      noise: 'adaptive', amb: 3, vd: true, vdT: 10, siren: false, ambCustom: false, ambL: 1, ambR: 1, ambTone: 2,
+      eq: 'dynamic', bands: [-4, -3, -1, 1, 3, 3, 2, 0, -1], editId: 'c2', editName: 'Podcast', dirty: false, sel: 4, ab: 'A', abRef: 'normal', drag: false,
+      presets: [{ id: 'c1', name: 'Late night', g: [-3, -2, -1, 0, 1, 1, 0, -2, -3] }, { id: 'c2', name: 'Podcast', g: [-4, -3, -1, 1, 3, 3, 2, 0, -1] }, { id: 'c3', name: 'Warm vinyl', g: [3, 3, 2, 1, 0, -1, -2, -2, -3] }],
+      balance: 16,
+      profiles: [
+        { id: 'p1', name: 'Commute', noise: 'anc', amb: 3, vd: true, siren: false, eq: 'dynamic', balance: 16 },
+        { id: 'p2', name: 'Office', noise: 'adaptive', amb: 3, vd: true, siren: false, eq: 'dynamic', balance: 16 },
+        { id: 'p3', name: 'Run outside', noise: 'ambient', amb: 4, vd: false, siren: true, eq: 'bass', balance: 16 },
+        { id: 'p4', name: 'Focus', noise: 'anc', amb: 2, vd: false, siren: false, eq: 'normal', balance: 16 }
+      ],
+      activeProfile: 'p2', draft: null,
+      gs: { on: true, pinch: true, dbl: true, tri: true, hold: true, callDbl: true, callHold: true, holdL: 'noise', holdR: 'noise', cycle: { off: false, ambient: true, adaptive: false, anc: true } },
+      inEar: true, inEarCalls: true, ancOne: false, sidetone: false, seamless: true, game: false,
+      lowAlert: true, liveAct: true, notifPerm: 'allowed', finish: 'graphite', homeOrder: ['battery', 'noise', 'profiles', 'tiles'], homeHide: {},
+      dev: false, unv: false, histRange: '24h', histEmpty: false, ring: false,
+      devices: [{ id: 'b4', name: 'Galaxy Buds4 Pro', model: 'Buds4 Pro', cur: true }, { id: 'b3', name: 'Galaxy Buds3 Pro', model: 'Buds3 Pro', cur: false }],
+      scanning: false, nameText: '', importText: '', importMsg: '', importOk: null, textSheet: null,
+      lab: [
+        { id: 'customIdx', name: 'Custom EQ slot', detail: 'Selects the custom curve. Is it preset 6 or 7 on Buds4 Pro?', cmd: '0x86 06 · 0x86 07', st: 'untested' },
+        { id: 'ancLevel', name: 'Noise cancelling strength', detail: 'Buds4 Pro reports no strength levels. Test whether 0x83 has any effect.', cmd: '0x83 00…04', st: 'untested' },
+        { id: 'swipe', name: 'Swipe gestures', detail: 'The 12-byte touch layout with swipe up and down for volume.', cmd: '0x90 · 12 bytes', st: 'untested' },
+        { id: 'adEq', name: 'Adaptive EQ', detail: 'Accepted by Buds3 Pro. Unknown on Buds4 Pro.', cmd: '0xDA 01', st: 'untested' },
+        { id: 'adVol', name: 'Adaptive volume', detail: 'Unknown on Buds4 Pro.', cmd: '0xD9 01', st: 'untested' },
+        { id: 'siren', name: 'Siren detect', detail: 'Switches to Ambient when a siren is heard.', cmd: '0xDE 01', st: 'works' },
+        { id: 'vdT', name: 'Voice detect timeout', detail: '5, 10 or 15 seconds before returning.', cmd: '0x7B 00…02', st: 'partial' },
+        { id: 'ambC', name: 'Ambient customisation', detail: 'Left and right levels and tone.', cmd: '0x82 · 4 bytes', st: 'untested' }
+      ],
+      log: [
+        { t: '09:40:12', k: 'event', text: 'Connected to Galaxy Buds4 Pro', id: '' },
+        { t: '09:40:13', k: 'read', text: 'Battery 78 · 74 · 52 (advertisement)', id: 'ADV 06' },
+        { t: '09:40:13', k: 'read', text: 'Volume 168/255', id: 'VCS 1844' },
+        { t: '09:40:20', k: 'sent', text: 'Noise control: Adaptive', id: '0x78 03' }
+      ],
+      sending: null, sent: null, sheetFound: [], quiet: false
+    };
+    if (sc === 'disconnected') { s.conn = 'disconnected'; s.batAge = 420; }
+    if (sc === 'reconnecting') { s.conn = 'connecting'; s.batAge = 180; }
+    if (sc === 'stale') { s.batAge = 300; }
+    if (sc === 'nocase') { s.caseMissing = true; }
+    if (sc === 'low') { s.bat = { L: 12, R: 14, C: 9 }; s.banner = { title: 'Auralis', text: 'Left earbud is at 12%. Right earbud is at 14%.' }; }
+    if (sc === 'btoff') { s.conn = 'btoff'; s.batAge = 900; }
+    if (sc === 'denied') { s.conn = 'denied'; }
+    if (sc === 'none') { s.conn = 'none'; s.devices = []; }
+    if (sc === 'empty') { s.profiles = []; s.activeProfile = null; s.presets = []; s.log = []; s.histEmpty = true; s.editId = null; s.editName = 'Custom'; }
+    if (sc === 'dev') { s.dev = true; s.unv = false; }
+    const scr = p.screen || 'home';
+    const R = this.K().ROUTES[scr] ? scr : 'home';
+    const r = this.K().ROUTES[R];
+    s.tab = r.tab;
+    if (r.g || ['home', 'sound', 'controls', 'battery', 'settings'].indexOf(R) < 0) {
+      const chain = []; let x = R; while (x) { chain.unshift(x); x = this.K().ROUTES[x].up || null; }
+      s.stacks[r.tab] = chain;
+    }
+    if (R === 'profileEdit') s.draft = Object.assign({ isNew: false }, s.profiles[0] || { id: null, name: 'New profile', noise: 'anc', amb: 3, vd: true, siren: false, eq: 'normal', balance: 16 });
+    if (R === 'developer' || R === 'lab') s.dev = true;
+    if (p.sheet) this.openSheetInto(s, p.sheet);
+    if (p.alert === 'unverified') s.alert = { title: 'Allow unverified commands?', msg: 'Auralis will send commands that haven’t been confirmed on Buds4 Pro. They might do nothing or change a different setting. You can turn this off at any time.', okLabel: 'Allow', fn: () => this.setState({ unv: true }) };
+    return s;
+  }
+  openSheetInto(s, name) {
+    s.sheet = name;
+    if (name === 'save') s.nameText = s.editName || 'My preset';
+    if (name === 'add') { s.sheetFound = [{ id: 'b4', name: 'Galaxy Buds4 Pro', sub: 'Nearby · paired', sig: 4 }, { id: 'b3', name: 'Galaxy Buds3 Pro', sub: 'Nearby · paired', sig: 2 }]; s.scanning = true; }
+    if (name === 'io') s.sheetTab = 'export';
+    if (name === 'text' && !s.textSheet) s.textSheet = { title: 'Share diagnostics', note: 'Addresses and names are removed. Check the text before you share it.', body: null };
+  }
+  constructor(p) {
+    super(p);
+    this.state = this.seed(p);
+  }
+  componentDidMount() {
+    if (this.props.still) return;
+    this.iv = setInterval(() => {
+      const s = this.state;
+      const up = { clock: s.clock + 1 };
+      if (s.conn === 'connected') { up.batAge = s.batAge + 1; up.volAge = s.volAge + 1; }
+      else up.batAge = s.batAge + 1;
+      this.setState(up);
+    }, 1000);
+    if (this.state.conn === 'connecting') this.finishConnect();
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tc); clearTimeout(this.tt); clearTimeout(this.ts); clearTimeout(this.tb); }
+
+  theme() { const s = this.state; return s.appearance === 'system' ? s.sysTheme : s.appearance; }
+  stamp() { const n = 41 * 60 + this.state.clock + 30; const h = 9, m = Math.floor(n / 60) % 60, sec = n % 60; return '0' + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec; }
+  logIt(k, text, id) { return [{ t: this.stamp(), k, text, id: id || '' }].concat(this.state.log).slice(0, 80); }
+  toast(text, d) { clearTimeout(this.tt); this.setState({ toast: { text, d: d || this.K().IC.check } }); if (!this.props.still) this.tt = setTimeout(() => this.setState({ toast: null }), 1900); }
+  send(label, id, patch, opt) {
+    const s = this.state;
+    if (s.conn !== 'connected') { this.toast('Not connected', this.K().IC.warn); return false; }
+    const next = Object.assign({}, patch || {}, { log: this.logIt('sent', label, id), sending: label, sent: null });
+    this.setState(next);
+    clearTimeout(this.ts);
+    if (!this.props.still) this.ts = setTimeout(() => { this.setState({ sending: null, sent: label }); this.ts = setTimeout(() => this.setState({ sent: null }), 1800); }, 650);
+    return true;
+  }
+  finishConnect() {
+    clearTimeout(this.tc);
+    if (this.props.still) return;
+    this.tc = setTimeout(() => this.setState({ conn: 'connected', batAge: 0, volAge: 0, log: this.logIt('event', 'Connected to Galaxy Buds4 Pro', '') }), 1800);
+  }
+  reconnect() { this.setState({ conn: 'connecting', log: this.logIt('event', 'Reconnecting…', '') }); this.finishConnect(); }
+  route() { const s = this.state; const st = s.stacks[s.tab]; return st.length ? st[st.length - 1] : s.tab; }
+  go(r) { const s = this.state; const st = s.stacks[s.tab].concat([r]); this.setState({ stacks: Object.assign({}, s.stacks, { [s.tab]: st }) }); }
+  back() { const s = this.state; const st = s.stacks[s.tab].slice(0, -1); this.setState({ stacks: Object.assign({}, s.stacks, { [s.tab]: st }) }); }
+  tabTo(t) { const s = this.state; if (s.tab === t) this.setState({ stacks: Object.assign({}, s.stacks, { [t]: [] }) }); else this.setState({ tab: t }); }
+  jump(r) {
+    const K = this.K(); const ro = K.ROUTES[r]; const s = this.state;
+    const chain = []; let x = r; if (!['home', 'sound', 'controls', 'battery', 'settings'].includes(r)) { while (x) { chain.unshift(x); x = K.ROUTES[x].up || null; } }
+    const patch = { tab: ro.tab, stacks: Object.assign({}, s.stacks, { [ro.tab]: chain }), sheet: null, alert: null };
+    if (r === 'profileEdit') patch.draft = Object.assign({ isNew: false }, s.profiles[0] || this.blankProfile());
+    if (r === 'developer' || r === 'lab') patch.dev = true;
+    this.setState(patch);
+  }
+  blankProfile() { const s = this.state; return { id: null, isNew: true, name: 'New profile', noise: s.noise, amb: s.amb, vd: s.vd, siren: s.siren, eq: s.eq === 'custom' ? 'normal' : s.eq, balance: s.balance }; }
+  sheet(name) { const s = Object.assign({}, this.state); this.openSheetInto(s, name); this.setState({ sheet: s.sheet, nameText: s.nameText, sheetFound: s.sheetFound, scanning: s.scanning, sheetTab: s.sheetTab }); if (name === 'add' && !this.props.still) { clearTimeout(this.tb); this.tb = setTimeout(() => this.setState({ scanning: false }), 2200); } }
+  ask(title, msg, okLabel, fn) { this.setState({ alert: { title, msg, okLabel, fn } }); }
+  copy(text) { try { navigator.clipboard.writeText(text).then(() => this.toast('Copied'), () => this.toast('Select the text to copy it')); } catch (e) { this.toast('Select the text to copy it'); } }
+
+  setNoise(id) { const n = this.K().NOISE.find((x) => x.id === id); this.send('Noise control: ' + n.long, '0x78 0' + ['off', 'anc', 'ambient', 'adaptive'].indexOf(id), { noise: id }); }
+  applyProfile(p) {
+    const s = this.state; const K = this.K();
+    if (s.conn !== 'connected') { this.toast('Not connected', K.IC.warn); return; }
+    const eqName = (K.SAM.find((x) => x.id === p.eq) || { name: 'Custom' }).name;
+    this.send('Profile “' + p.name + '”: ' + K.NOISE.find((x) => x.id === p.noise).long + ', ambient ' + p.amb + ', ' + eqName, '0x78 · 0x84 · 0x7A · 0x86 · 0x8F', { noise: p.noise, amb: p.amb, vd: p.vd, siren: p.siren, eq: p.eq, balance: p.balance, activeProfile: p.id });
+    this.toast('Applied “' + p.name + '”');
+  }
+  matches(p) { const s = this.state; return !!p && p.noise === s.noise && p.amb === s.amb && p.vd === s.vd && p.eq === s.eq && p.balance === s.balance; }
+  sw(on, fn, off) { return { cls: 'sw' + (on ? ' on' : '') + (off ? ' dis' : ''), aria: on ? 'true' : 'false', flip: off ? () => {} : fn }; }
+  smooth(p) {
+    let d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += ' C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ' ' + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + ' ' + (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ' ' + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+    }
+    return d;
+  }
+  thumb(g, w, h) { const W = w || 120, H = h || 40; return this.smooth(g.map((v, i) => [4 + i * (W - 8) / 8, H / 2 - v * (H / 2 - 4) / 10])); }
+  gainsOf(id) { const s = this.state; const p = this.K().SAM.find((x) => x.id === id); return p ? p.g : s.bands; }
+  fromPointer(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * 354, y = (e.clientY - r.top) / r.height * 220;
+    return { i: Math.max(0, Math.min(8, Math.round((x - 24) / 38.25))), v: (110 - y) / 9 };
+  }
+  setBand(i, v) { const g = this.state.bands.slice(); g[i] = Math.max(-10, Math.min(10, Math.round(v))); this.setState({ bands: g, sel: i, dirty: true, ab: 'A' }); }
+  uniq(name, list, skip) { let n = name.trim().slice(0, 40), k = 2; const has = (x) => list.some((p) => p.name === x && p.id !== skip); const base = n; while (has(n)) { n = base.slice(0, 34) + ' (' + k + ')'; k++; } return n; }
+  importPresets(text) {
+    let obj; try { obj = JSON.parse(text); } catch (e) { return { err: 'That isn’t valid JSON.' }; }
+    if (!obj || obj.format !== 'pinna-eq-presets/1') return { err: 'Unsupported format' + (obj && obj.format ? ' “' + obj.format + '”' : '') + '. Expected pinna-eq-presets/1.' };
+    if (!Array.isArray(obj.presets) || !obj.presets.length) return { err: 'The file contains no presets.' };
+    for (let i = 0; i < obj.presets.length; i++) {
+      const p = obj.presets[i];
+      const ok = p && typeof p.name === 'string' && p.name.trim().length > 0 && Array.isArray(p.bands) && p.bands.length === 9 && p.bands.every((b) => Number.isInteger(b) && b >= -10 && b <= 10);
+      if (!ok) return { err: 'Preset ' + (i + 1) + ' is invalid. Nothing was imported.' };
+    }
+    let list = this.state.presets.slice();
+    obj.presets.forEach((p, i) => { list = list.concat([{ id: 'i' + Date.now() + i, name: this.uniq(p.name, list), g: p.bands.slice() }]); });
+    return { list, n: obj.presets.length };
+  }
+  hist() {
+    const s = this.state; const pts = []; const n = s.histRange === '24h' ? 48 : 84;
+    let L = 92, R = 90, C = 80;
+    for (let i = 0; i < n; i++) {
+      const h = s.histRange === '24h' ? i / 2 : i * 2;
+      const hod = h % 24; const using = (hod > 7.5 && hod < 9.5) || (hod > 12 && hod < 13) || (hod > 17.5 && hod < 20) || (s.histRange === '7d' && hod > 14 && hod < 15.5);
+      if (using) { L -= s.histRange === '24h' ? 6.2 : 12; R -= s.histRange === '24h' ? 6.6 : 12.5; }
+      else if (L < 95) { const d = Math.min(95 - L, s.histRange === '24h' ? 14 : 30); L += d; R += Math.min(95 - R, d); C -= d * 0.34; }
+      if (C < 25) C = 98;
+      L = Math.max(8, Math.min(100, L)); R = Math.max(8, Math.min(100, R));
+      pts.push([L, R, C]);
+    }
+    pts[n - 1] = [s.bat.L, s.bat.R, s.caseMissing ? pts[n - 2][2] : s.bat.C];
+    return pts;
+  }
+
+  renderVals() {
+    const s = this.state; const K = this.K(); const IC = K.IC;
+    const chrome = this.props.chrome !== false && this.props.chrome !== 'false';
+    const W = s.size === 375 ? 375 : s.size === 440 ? 440 : 393, H = W === 375 ? 812 : W === 440 ? 956 : 852;
+    const dark = this.theme() === 'dark';
+    const route = this.route(); const ro = K.ROUTES[route];
+    const live = s.conn === 'connected';
+    const stale = !live || s.batAge > 120;
+    const ago = (x) => x < 10 ? 'just now' : x < 60 ? x + ' s ago' : x < 3600 ? Math.round(x / 60) + ' min ago' : Math.round(x / 3600) + ' h ago';
+    const g = (id) => () => this.go(id);
+    const cur = s.devices.find((d) => d.cur);
+
+    const CB = {
+      connected: null,
+      connecting: { title: 'Reconnecting…', msg: 'Auralis reconnects automatically when the earbuds are nearby and out of the case.', btn: '', spin: true },
+      disconnected: { title: 'Not connected', msg: 'The earbuds are out of range or in the closed case. Battery shows the last reading.', btn: 'Reconnect', spin: false },
+      btoff: { title: 'Bluetooth is off', msg: 'Turn on Bluetooth in Control Centre to use your earbuds with Auralis.', btn: 'Turn on (simulated)', spin: false },
+      denied: { title: 'Bluetooth access needed', msg: 'Auralis can’t see your earbuds. Allow Bluetooth for Auralis in iOS Settings › Privacy.', btn: 'Allow (simulated)', spin: false },
+      none: null
+    }[s.conn];
+    const cb = CB ? { show: true, title: CB.title, msg: CB.msg, hasBtn: !!CB.btn, btn: CB.btn, spin: CB.spin, act: () => this.reconnect() } : { show: false, title: '', msg: '', hasBtn: false, btn: '', spin: false, act: () => {} };
+
+    const part = (k, label) => {
+      const missing = k === 'C' && s.caseMissing; const v = missing ? null : s.bat[k];
+      const low = v !== null && v <= 15;
+      return { k, label, v, num: missing ? '—' : String(v), pct: missing ? '' : '%', w: missing ? 0 : v, sub: missing ? 'Not reported' : label, low, barColor: stale ? 'var(--f3)' : low ? 'var(--am)' : 'var(--fg)', fg: missing ? 'var(--f3)' : stale ? 'var(--f2)' : low ? 'var(--am)' : 'var(--fg)', a11y: label + (missing ? ' battery not reported' : ' battery ' + v + ' percent' + (stale ? ', last known' : '')) };
+    };
+    const bat = [part('L', 'Left'), part('C', 'Case'), part('R', 'Right')];
+    const batCap = s.conn === 'none' ? '' : (!stale ? 'Updated ' + ago(s.batAge) : 'Last known · ' + ago(s.batAge));
+    const minBud = Math.min(s.bat.L, s.bat.R);
+    const est = Math.max(0, Math.round(minBud / 100 * 7.5 * 60));
+    const estTxt = Math.floor(est / 60) + ' h ' + (est % 60) + ' min';
+
+    const keys = K.NOISE.map((n) => ({ id: n.id, name: n.name, a11y: n.long, d: n.d, f: n.f || 'M0 0', on: s.noise === n.id ? 'true' : 'false', sel: s.noise === n.id, wbg: s.noise === n.id ? '#ECEEF0' : '#2E3237', wfg: s.noise === n.id ? '#121417' : '#F2F4F5', cls: 'key' + (s.noise === n.id ? ' on' : ''), pick: () => this.setNoise(n.id) }));
+    const steps = [1, 2, 3, 4, 5].map((i) => ({ cls: 'step' + (i <= s.amb ? ' on' : ''), a11y: 'Ambient level ' + i, pick: () => this.send('Ambient level ' + i, '0x84 0' + (i - 1), { amb: i }) }));
+    const nm = K.NOISE.find((x) => x.id === s.noise);
+    const tray = { amb: s.noise === 'ambient' || s.noise === 'adaptive', anc: s.noise === 'anc', off: s.noise === 'off', ambTxt: s.amb + ' of 5' };
+    const sentTxt = s.sending ? 'Sending…' : s.sent ? 'Sent to earbuds' : '';
+
+    const ap = s.profiles.find((p) => p.id === s.activeProfile);
+    const apOk = ap && this.matches(ap);
+    const profChips = s.profiles.map((p) => { const on = p.id === s.activeProfile && this.matches(p); return { name: p.name, cls: 'chip' + (on ? ' on' : ''), on, pick: () => this.applyProfile(p), a11y: 'Apply profile ' + p.name + (on ? ', active' : '') }; });
+    const profSummary = (p) => K.NOISE.find((x) => x.id === p.noise).long + ' · ' + ((K.SAM.find((x) => x.id === p.eq) || { name: 'Custom EQ' }).name) + (p.vd ? ' · Voice detect' : '');
+    const profiles = s.profiles.map((p) => { const on = p.id === s.activeProfile && this.matches(p); const edited = p.id === s.activeProfile && !this.matches(p); return { name: p.name, summary: profSummary(p), on, edited, off: !on, state: on ? 'Active' : edited ? 'Changed since applied' : '', apply: () => this.applyProfile(p), edit: () => { this.setState({ draft: Object.assign({ isNew: false }, p) }); this.go('profileEdit'); } }; });
+    const newProfile = () => { this.setState({ draft: this.blankProfile() }); this.go('profileEdit'); };
+
+    const eqName = s.eq === 'custom' ? 'Custom' : K.SAM.find((x) => x.id === s.eq).name;
+    const eqG = this.gainsOf(s.eq);
+    const customAllowed = true; // Phase 4 sends custom EQ (slot 6) on every model with .customEqualizer; only the slot index is experimental
+    const eqChips = K.SAM.map((p) => ({ name: p.name, cls: 'chip' + (s.eq === p.id ? ' on' : ''), pick: () => this.send('Equalizer: ' + p.name, '0x86 0' + p.idx, { eq: p.id }) })).concat([{ name: 'Custom', cls: 'chip' + (s.eq === 'custom' ? ' on' : '') + (customAllowed ? '' : ' lock'), pick: () => { if (!customAllowed) { this.toast('Custom EQ can’t be sent yet', IC.lock); return; } this.send('Custom EQ: ' + s.bands.join(' '), '0x89 · 0x86 06', { eq: 'custom' }); } }]);
+    const X = (i) => 24 + i * 38.25, Y = (v) => 110 - v * 9;
+    const refG = this.gainsOf(s.abRef);
+    const ed = {
+      pathA: this.smooth(s.bands.map((v, i) => [X(i), Y(v)])), pathB: this.smooth(refG.map((v, i) => [X(i), Y(v)])),
+      fillA: this.smooth(s.bands.map((v, i) => [X(i), Y(v)])) + ' L' + X(8) + ' 110 L' + X(0) + ' 110 Z',
+      aOp: s.ab === 'A' ? '1' : '0.35', bOp: s.ab === 'B' ? '1' : '0.55', bW: s.ab === 'B' ? '2.4' : '1.4',
+      pts: s.bands.map((v, i) => ({ cx: X(i), cy: Y(v), r: i === s.sel ? 7 : 5, fill: i === s.sel ? 'var(--ac)' : 'var(--cell)' })),
+      bands: s.bands.map((v, i) => ({ f: K.F[i], v: (v > 0 ? '+' : '') + v, cls: 'band' + (i === s.sel ? ' on' : ''), pick: () => this.setState({ sel: i }), a11y: K.F[i] + ' hertz, ' + v + ' decibels' })),
+      selV: (s.bands[s.sel] > 0 ? '+' : '') + s.bands[s.sel], selF: s.sel >= 4 ? K.F[s.sel].replace('k', '') + ' kHz' : K.F[s.sel] + ' Hz',
+      minus: () => this.setBand(s.sel, s.bands[s.sel] - 1), plus: () => this.setBand(s.sel, s.bands[s.sel] + 1),
+      ab: [{ name: 'A · Your curve', cls: s.ab === 'A' ? 'on' : '', pick: () => this.setState({ ab: 'A' }) }, { name: 'B · ' + (K.SAM.find((x) => x.id === s.abRef) || { name: 'Normal' }).name, cls: s.ab === 'B' ? 'on' : '', pick: () => this.setState({ ab: 'B' }) }],
+      refs: K.SAM.map((p) => ({ name: p.name, cls: 'chip' + (s.abRef === p.id ? ' on' : ''), pick: () => this.setState({ abRef: p.id, ab: 'B' }) })),
+      name: s.editName || 'Custom', dirtyTxt: s.dirty ? 'Edited · not saved' : (s.editId ? 'Saved preset' : 'Not saved'),
+      pDown: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} const p = this.fromPointer(e); this.setState({ drag: true }); this.setBand(p.i, p.v); },
+      pMove: (e) => { if (!this.state.drag) return; const p = this.fromPointer(e); this.setBand(this.state.sel, p.v); },
+      pUp: () => { if (this.state.drag) this.setState({ drag: false }); },
+      reset: () => this.setState({ bands: [0, 0, 0, 0, 0, 0, 0, 0, 0], dirty: true, sel: 4 }),
+      locked: !customAllowed, unlocked: customAllowed, sendTxt: 'Custom EQ is experimental on Buds4 Pro',
+      send: () => { if (!customAllowed) return; this.send('Custom EQ: ' + (s.ab === 'A' ? s.bands : refG).join(' '), '0x89 09 … · 0x86 06', { eq: 'custom' }); },
+      gridY: [-10, -5, 0, 5, 10].map((v) => ({ y: Y(v), ty: Y(v) + 4, t: (v > 0 ? '+' : '') + v }))
+    };
+    const presets = s.presets.map((p) => ({ name: p.name, thumb: this.thumb(p.g, 120, 40), active: p.id === s.editId,
+      load: () => { this.setState({ bands: p.g.slice(), editId: p.id, editName: p.name, dirty: false, sel: 4, ab: 'A' }); this.go('eqEditor'); },
+      dup: () => { const n = this.uniq(p.name + ' copy', s.presets); this.setState({ presets: s.presets.concat([{ id: 'd' + Date.now(), name: n, g: p.g.slice() }]) }); this.toast('Duplicated'); },
+      ren: () => this.setState({ sheet: 'rename', renId: p.id, nameText: p.name }),
+      del: () => this.ask('Delete “' + p.name + '”?', 'This removes the preset from this iPhone. Your earbuds aren’t affected.', 'Delete', () => this.setState({ presets: this.state.presets.filter((x) => x.id !== p.id), editId: this.state.editId === p.id ? null : this.state.editId })) }));
+
+    const d = s.draft || this.blankProfile();
+    const setD = (patch) => this.setState({ draft: Object.assign({}, d, patch) });
+    const pd = {
+      name: d.name, onName: (e) => setD({ name: e.target.value.slice(0, 40) }), isNew: !!d.isNew, notNew: !d.isNew,
+      noise: K.NOISE.map((n) => ({ name: n.name, cls: d.noise === n.id ? 'on' : '', pick: () => setD({ noise: n.id }) })),
+      steps: [1, 2, 3, 4, 5].map((i) => ({ cls: 'step' + (i <= d.amb ? ' on' : ''), pick: () => setD({ amb: i }), a11y: 'Ambient level ' + i })), ambTxt: d.amb + ' of 5',
+      vd: this.sw(d.vd, () => setD({ vd: !d.vd })), siren: this.sw(d.siren, () => setD({ siren: !d.siren })),
+      eq: K.SAM.map((p) => ({ name: p.name, cls: 'chip' + (d.eq === p.id ? ' on' : ''), pick: () => setD({ eq: p.id }) })),
+      bal: d.balance, balTxt: d.balance === 16 ? 'Centred' : d.balance < 16 ? 'Left +' + (16 - d.balance) : 'Right +' + (d.balance - 16), onBal: (e) => setD({ balance: +e.target.value }),
+      fromCurrent: () => setD({ noise: s.noise, amb: s.amb, vd: s.vd, siren: s.siren, eq: s.eq === 'custom' ? 'normal' : s.eq, balance: s.balance }),
+      del: () => this.ask('Delete “' + d.name + '”?', 'The profile is removed from this iPhone.', 'Delete', () => { const st = this.state.stacks[this.state.tab].slice(0, -1); this.setState({ profiles: this.state.profiles.filter((x) => x.id !== d.id), activeProfile: this.state.activeProfile === d.id ? null : this.state.activeProfile, draft: null, stacks: Object.assign({}, this.state.stacks, { [this.state.tab]: st }) }); })
+    };
+    const saveDraft = () => {
+      const nm2 = this.uniq(d.name || 'Profile', s.profiles, d.id);
+      const clean = { id: d.id, name: nm2, noise: d.noise, amb: d.amb, vd: d.vd, siren: d.siren, eq: d.eq, balance: d.balance };
+      const st = s.stacks[s.tab].slice(0, -1);
+      if (d.isNew || !d.id) { clean.id = 'p' + Date.now(); this.setState({ profiles: s.profiles.concat([clean]), stacks: Object.assign({}, s.stacks, { [s.tab]: st }) }); this.toast('Profile saved'); }
+      else { this.setState({ profiles: s.profiles.map((x) => x.id === d.id ? clean : x), stacks: Object.assign({}, s.stacks, { [s.tab]: st }) }); this.toast('Profile updated'); }
+    };
+
+    const G = s.gs; const setG = (patch, label, id) => this.send(label, id || '0x90', { gs: Object.assign({}, G, patch) });
+    const HOLD = [{ id: 'noise', name: 'Noise control' }, { id: 'assistant', name: 'Voice assistant' }, { id: 'volume', name: 'Volume' }];
+    const holdOpts = (side) => HOLD.map((h) => ({ name: h.name, cls: (side === 'L' ? G.holdL : G.holdR) === h.id ? 'on' : '', pick: () => setG(side === 'L' ? { holdL: h.id } : { holdR: h.id }, 'Pinch and hold, ' + (side === 'L' ? 'left' : 'right') + ': ' + h.name, '0x92') }));
+    const cycleChips = K.NOISE.map((n) => ({ name: n.long, cls: 'chip' + (G.cycle[n.id] ? ' on' : ''), pick: () => { const c = Object.assign({}, G.cycle, { [n.id]: !G.cycle[n.id] }); if (Object.values(c).filter(Boolean).length < 2) { this.toast('Choose at least two modes', IC.info); return; } setG({ cycle: c }, 'Pinch-and-hold cycle: ' + K.NOISE.filter((x) => c[x.id]).map((x) => x.name).join(', '), '0x79'); } }));
+    const holdUsesNoise = G.holdL === 'noise' || G.holdR === 'noise';
+    const holdName = (id) => HOLD.find((h) => h.id === id).name;
+    const gs = {
+      on: this.sw(G.on, () => setG({ on: !G.on }, 'Earbud gestures ' + (G.on ? 'off' : 'on'))), offCls: G.on ? '' : 'dis',
+      pinch: this.sw(G.pinch, () => setG({ pinch: !G.pinch }, 'Pinch ' + (G.pinch ? 'off' : 'on'))), dbl: this.sw(G.dbl, () => setG({ dbl: !G.dbl }, 'Double pinch ' + (G.dbl ? 'off' : 'on'))), tri: this.sw(G.tri, () => setG({ tri: !G.tri }, 'Triple pinch ' + (G.tri ? 'off' : 'on'))), hold: this.sw(G.hold, () => setG({ hold: !G.hold }, 'Pinch and hold ' + (G.hold ? 'off' : 'on'))),
+      callDbl: this.sw(G.callDbl, () => setG({ callDbl: !G.callDbl }, 'Double pinch for calls ' + (G.callDbl ? 'off' : 'on'))), callHold: this.sw(G.callHold, () => setG({ callHold: !G.callHold }, 'Pinch and hold to decline ' + (G.callHold ? 'off' : 'on'))),
+      holdL: holdOpts('L'), holdR: holdOpts('R'), holdCls: G.hold ? '' : 'dis', cycle: cycleChips, showCycle: holdUsesNoise,
+      holdTxt: !G.on || !G.hold ? 'Off' : (G.holdL === G.holdR ? holdName(G.holdL) : holdName(G.holdL) + ' · ' + holdName(G.holdR)), lockTxt: G.on ? 'On' : 'Off'
+    };
+
+    const cs = (key, label, id) => this.sw(s[key], () => this.send(label + (s[key] ? ' off' : ' on'), id, { [key]: !s[key] }));
+    const swv = {
+      vd: cs('vd', 'Voice detect', '0x7A'), siren: cs('siren', 'Siren detect (experimental)', '0xDE'), inEar: cs('inEar', 'Pause when removed', '0x6C'), inEarCalls: cs('inEarCalls', 'Calls to earbuds', '0x6E'), ancOne: cs('ancOne', 'Noise cancelling with one earbud', '0x6F'),
+      sidetone: cs('sidetone', 'Ambient sound during calls', '0x8B'), seamless: cs('seamless', 'Seamless connection', '0xAF'), game: cs('game', 'Game mode', '0x85'),
+      ambCustom: cs('ambCustom', 'Customise ambient (experimental)', '0x82'),
+      lowAlert: this.sw(s.lowAlert, () => this.setState({ lowAlert: !s.lowAlert })), liveAct: this.sw(s.liveAct, () => this.setState({ liveAct: !s.liveAct })),
+      dev: this.sw(s.dev, () => this.setState({ dev: !s.dev, unv: false })), unv: this.sw(s.unv, () => { if (!s.unv) this.ask('Allow unverified commands?', 'Auralis will send commands that haven’t been confirmed on Buds4 Pro. They might do nothing or change a different setting. You can turn this off at any time.', 'Allow', () => this.setState({ unv: true, log: this.logIt('event', 'Unverified commands allowed', '') })); else this.setState({ unv: false }); })
+    };
+    const vdT = [5, 10, 15].map((t) => ({ name: t + ' s', cls: s.vdT === t ? 'on' : '', pick: () => this.send('Voice detect timeout ' + t + ' s (experimental)', '0x7B 0' + [5, 10, 15].indexOf(t), { vdT: t }) }));
+    const lvl = (key, label) => [0, 1, 2].map((i) => ({ cls: 'step' + (i <= s[key] ? ' on' : ''), pick: () => this.send(label + ' ' + ['low', 'medium', 'high'][i], '0x82', { [key]: i }), a11y: label + ' ' + ['low', 'medium', 'high'][i] }));
+    const TONES = ['Softest', 'Soft', 'Neutral', 'Clear', 'Clearest'];
+    const am = { l: lvl('ambL', 'Left ambient level'), r: lvl('ambR', 'Right ambient level'), tone: TONES.map((t, i) => ({ name: t, cls: s.ambTone === i ? 'on' : '', pick: () => this.send('Ambient tone: ' + t, '0x82', { ambTone: i }) })), offCls: s.ambCustom ? '' : 'dis', lTxt: ['Low', 'Medium', 'High'][s.ambL], rTxt: ['Low', 'Medium', 'High'][s.ambR] };
+
+    const hp = this.hist(); const n = hp.length;
+    const hx = (i) => (i / (n - 1) * 320 + 10).toFixed(1), hy = (v) => (150 - v * 1.3).toFixed(1);
+    const line = (k) => hp.map((p, i) => (i ? 'L' : 'M') + hx(i) + ' ' + hy(p[k])).join(' ');
+    const bh = {
+      L: line(0), R: line(1), C: line(2), area: line(0) + ' L330 150 L10 150 Z',
+      ranges: [{ name: '24 hours', cls: s.histRange === '24h' ? 'on' : '', pick: () => this.setState({ histRange: '24h' }) }, { name: '7 days', cls: s.histRange === '7d' ? 'on' : '', pick: () => this.setState({ histRange: '7d' }) }],
+      ticks: s.histRange === '24h' ? [{ x: 10, t: '−24 h', a: 'start' }, { x: 90, t: '−18 h', a: 'middle' }, { x: 170, t: '−12 h', a: 'middle' }, { x: 250, t: '−6 h', a: 'middle' }, { x: 330, t: 'Now', a: 'end' }] : [{ x: 10, t: 'Mon', a: 'start' }, { x: 63, t: 'Tue', a: 'middle' }, { x: 116, t: 'Wed', a: 'middle' }, { x: 170, t: 'Thu', a: 'middle' }, { x: 223, t: 'Fri', a: 'middle' }, { x: 276, t: 'Sat', a: 'middle' }, { x: 330, t: 'Sun', a: 'end' }],
+      drain: s.histRange === '24h' ? '6.4% an hour' : '6.1% an hour', sessions: s.histRange === '24h' ? '3' : '19', longest: s.histRange === '24h' ? '2 h 10 min' : '3 h 05 min', charges: s.histRange === '24h' ? '2' : '9',
+      caseTxt: s.caseMissing ? 'Case not reported' : 'About ' + Math.max(0, Math.round(s.bat.C / 100 * 3.2 * 10) / 10) + ' full charges left in the case'
+    };
+
+    const ST = { untested: 'Not tested', works: 'Works', fails: 'No effect', partial: 'Partly works' };
+    const lab = s.lab.map((x) => ({ name: x.name, detail: x.detail, cmd: x.cmd, st: ST[x.st], stCls: 'pill' + (x.st === 'fails' || x.st === 'partial' ? ' am' : ''),
+      outcomes: ['works', 'partial', 'fails'].map((o) => ({ name: ST[o], cls: x.st === o ? 'on' : '', pick: () => this.setState({ lab: this.state.lab.map((y) => y.id === x.id ? Object.assign({}, y, { st: o }) : y), log: this.logIt('event', 'Lab: ' + x.name + ' → ' + ST[o], '') }) })),
+      test: () => { if (!s.unv) { this.toast('Allow unverified commands first', IC.lock); return; } this.send('Lab test: ' + x.name, x.cmd, {}); } }));
+    const labExport = JSON.stringify({ format: 'auralis-lab/1', model: 'Buds4 Pro', firmware: 'R640XXU0AYK2', results: s.lab.map((x) => ({ test: x.id, outcome: x.st })) }, null, 1);
+
+    const logRows = s.log.slice(0, 40).map((l) => ({ t: l.t, k: l.k, text: l.text, id: l.id, hasId: !!l.id && s.dev, kc: l.k === 'sent' ? 'var(--ac)' : l.k === 'read' ? 'var(--fg)' : 'var(--f2)' }));
+    const diagText = 'Auralis diagnostics (anonymised)\nModel: Buds4 Pro · firmware R640XXU0AYK2\nConnection: ' + s.conn + '\nAddress: XX:XX:XX:XX:XX:3F\n' + s.log.slice(0, 20).map((l) => l.t + '  ' + l.k.padEnd(5) + '  ' + l.text + (l.id ? '  [' + l.id + ']' : '')).join('\n');
+    const exportText = JSON.stringify({ format: 'pinna-eq-presets/1', presets: s.presets.map((p) => ({ name: p.name, bands: p.g })) }, null, 1);
+
+    const nameBad = !s.nameText.trim();
+    const sh = {
+      open: !!s.sheet, close: () => this.setState({ sheet: null, importMsg: '', importOk: null }),
+      title: { save: 'Save preset', rename: 'Rename preset', io: 'Import and export', add: 'Add earbuds', text: s.textSheet ? s.textSheet.title : '' }[s.sheet] || '',
+      save: s.sheet === 'save', rename: s.sheet === 'rename', io: s.sheet === 'io', add: s.sheet === 'add', text: s.sheet === 'text',
+      name: s.nameText, onName: (e) => this.setState({ nameText: e.target.value.slice(0, 40) }), nameBad, canUpdate: !!s.editId, editName: s.editName,
+      saveNew: () => { const id = 'c' + Date.now(); const nm3 = this.uniq(s.nameText, s.presets); this.setState({ presets: s.presets.concat([{ id, name: nm3, g: s.bands.slice() }]), editId: id, editName: nm3, dirty: false, sheet: null }); this.toast('Saved “' + nm3 + '”'); },
+      update: () => { const nm3 = this.uniq(s.nameText, s.presets, s.editId); this.setState({ presets: s.presets.map((p) => p.id === s.editId ? Object.assign({}, p, { name: nm3, g: s.bands.slice() }) : p), editName: nm3, dirty: false, sheet: null }); this.toast('Updated “' + nm3 + '”'); },
+      doRename: () => { const nm3 = this.uniq(s.nameText, s.presets, s.renId); this.setState({ presets: s.presets.map((p) => p.id === s.renId ? Object.assign({}, p, { name: nm3 }) : p), editName: s.editId === s.renId ? nm3 : s.editName, sheet: null }); this.toast('Renamed'); },
+      ioTabs: [{ name: 'Export', cls: s.sheetTab === 'export' ? 'on' : '', pick: () => this.setState({ sheetTab: 'export' }) }, { name: 'Import', cls: s.sheetTab === 'import' ? 'on' : '', pick: () => this.setState({ sheetTab: 'import' }) }],
+      ioExport: s.sheetTab === 'export', ioImport: s.sheetTab === 'import', exportText, exportNote: s.presets.length ? s.presets.length + ' presets in the pinna-eq-presets/1 format. Paste them into Auralis or Pinna on another iPhone.' : 'There are no saved presets to export yet.',
+      copyExport: () => this.copy(exportText),
+      importText: s.importText, onImport: (e) => this.setState({ importText: e.target.value, importMsg: '' }), importEmpty: !s.importText.trim(),
+      sample: () => this.setState({ importText: JSON.stringify({ format: 'pinna-eq-presets/1', presets: [{ name: 'Deep bass', bands: [6, 5, 3, 1, 0, 0, 0, 0, 0] }, { name: 'Vocal lift', bands: [-2, -1, 0, 2, 4, 4, 2, 0, -1] }] }), importMsg: '' }),
+      doImport: () => { const r = this.importPresets(s.importText); if (r.err) this.setState({ importMsg: r.err, importOk: false }); else { this.setState({ presets: r.list, importMsg: 'Imported ' + r.n + ' preset' + (r.n > 1 ? 's' : '') + '.', importOk: true, importText: '' }); } },
+      importMsgShow: !!s.importMsg, importMsg: s.importMsg, importMsgColor: s.importOk ? 'var(--ac)' : 'var(--rd)',
+      scanning: s.scanning, found: (s.scanning ? s.sheetFound.slice(0, 1) : s.sheetFound).map((f) => ({ name: f.name, sub: f.sub, sig: 'Signal ' + f.sig + ' of 4', b3: f.sig >= 3 ? 'var(--fg)' : 'var(--sep)', b4: f.sig >= 4 ? 'var(--fg)' : 'var(--sep)', pick: () => { const has = s.devices.some((x) => x.id === f.id); const list = (has ? s.devices : s.devices.concat([{ id: f.id, name: f.name, model: f.name.replace('Galaxy ', ''), cur: false }])).map((x) => Object.assign({}, x, { cur: x.id === f.id })); this.setState({ devices: list, sheet: null, conn: 'connecting' }); this.finishConnect(); } })),
+      textNote: s.textSheet ? s.textSheet.note : '', textBody: s.textSheet ? (s.textSheet.body || diagText) : '', copyText: () => this.copy(s.textSheet ? (s.textSheet.body || diagText) : '')
+    };
+    const al = s.alert ? { open: true, title: s.alert.title, msg: s.alert.msg, okLabel: s.alert.okLabel, bg: s.alert.okLabel === 'Allow' || s.alert.okLabel === 'Restore' ? 'var(--ac)' : 'var(--rd)', ok: () => { const fn = s.alert.fn; this.setState({ alert: null }); fn(); }, cancel: () => this.setState({ alert: null }) } : { open: false, title: '', msg: '', okLabel: '', bg: '', ok: () => {}, cancel: () => {} };
+
+    const parentTitle = (() => { const st = s.stacks[s.tab]; if (st.length < 2) return K.ROUTES[s.tab].title; return K.ROUTES[st[st.length - 2]].title; })();
+    const navAction = route === 'eqEditor' ? { l: 'Save', fn: () => this.sheet('save'), off: false } : route === 'profileEdit' ? { l: 'Save', fn: saveDraft, off: !d.name.trim() } : route === 'presets' ? { l: 'Import', fn: () => { this.sheet('io'); this.setState({ sheetTab: 'import' }); }, off: false } : route === 'profiles' ? { l: 'New', fn: newProfile, off: false } : null;
+    const nav = { show: !!ro.g, title: route === 'profileEdit' ? (d.isNew ? 'New profile' : 'Edit profile') : ro.title, backTitle: parentTitle, back: () => this.back(), hasAction: !!navAction, actionLabel: navAction ? navAction.l : '', action: navAction ? navAction.fn : () => {}, actionOff: navAction ? navAction.off : false };
+
+    const TABS = [{ id: 'home', name: 'Home', d: 'M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4Z' }, { id: 'sound', name: 'Sound', d: 'M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4' }, { id: 'controls', name: 'Controls', d: IC.hand }, { id: 'battery', name: 'Battery', d: IC.bat + ' M5 11v2M8 11v2M11 11v2' }, { id: 'settings', name: 'Settings', d: 'M12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4Z M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1' }];
+    const tabs = TABS.map((t) => ({ name: t.name, d: t.d, cls: 'tab' + (s.tab === t.id ? ' on' : ''), cur: s.tab === t.id ? 'page' : 'false', go: () => this.tabTo(t.id) }));
+
+    const grpOf = ro.g || route;
+    const grp = { home: grpOf === 'home', sound: grpOf === 'sound', controls: grpOf === 'controls', battery: grpOf === 'battery', settings: grpOf === 'settings' };
+    const r = {}; Object.keys(K.ROUTES).forEach((k) => { r[k] = route === k; });
+
+    const a = {
+      r, ic: IC, dev: s.dev, live, offCls: live ? '' : 'dis', cb, conn: s.conn, none: s.conn === 'none', hasDevice: s.conn !== 'none', fin: s.finish,
+      devName: cur ? cur.name : 'No earbuds', connTxt: { connected: 'Connected', connecting: 'Reconnecting…', disconnected: 'Not connected', btoff: 'Bluetooth off', denied: 'No Bluetooth access', none: '' }[s.conn], dot: live ? 'var(--ac)' : s.conn === 'connecting' ? 'var(--am)' : 'var(--f3)',
+      addDevice: () => this.sheet('add'), goDevices: g('devices'),
+      bat, batCap, staleBat: stale, caseDim: s.caseMissing, estTxt, bCase: bat[1], bL: bat[0], bR: bat[2],
+      keys, steps, tray, nmLong: nm.long, sentTxt, hasSent: !!sentTxt,
+      vdSw: swv.vd, vdTxt: s.vd ? 'On · ' + s.vdT + ' s' : 'Off',
+      profChips, hasProfiles: s.profiles.length > 0, noProfiles: s.profiles.length === 0, goProfiles: g('profiles'), newProfile, profiles, profileTxt: ap ? (apOk ? ap.name : ap.name + ' · changed') : 'None active',
+      eqName, eqThumb: this.thumb(eqG, 120, 40), eqCard: this.thumb(eqG, 330, 70), eqChips, goEq: g('eqEditor'), goPresets: g('presets'), presetCount: String(s.presets.length), customLocked: !customAllowed, customOk: customAllowed,
+      vol: s.vol, volCap: live ? 'Reported by earbuds · ' + ago(s.volAge) : 'Last known',
+      volDown: () => { if (!live) return this.toast('Not connected', IC.warn); const v = Math.max(0, s.vol - 6); this.setState({ vol: v, volAge: 0, log: this.logIt('sent', 'Volume ' + v + '%', 'VCS 1844') }); },
+      volUp: () => { if (!live) return this.toast('Not connected', IC.warn); const v = Math.min(100, s.vol + 6); this.setState({ vol: v, volAge: 0, log: this.logIt('sent', 'Volume ' + v + '%', 'VCS 1844') }); },
+      goFind: g('find'), goSound: () => this.tabTo('sound'), goAmbient: g('ambient'), goNoise: g('noiseSettings'), goGestures: g('gestures'), goHistory: g('batteryHistory'), goNotif: g('notifications'), goAppearance: g('appearance'), goWidgets: g('widgets'), goDev: g('developer'), goLab: g('lab'), goDiag: g('diagnostics'), goAbout: g('about'), goLicenses: g('licenses'),
+      bal: s.balance, balTxt: s.balance === 16 ? 'Centred' : s.balance < 16 ? 'Left +' + (16 - s.balance) : 'Right +' + (s.balance - 16), onBal: (e) => { const v = +e.target.value; this.setState({ balance: v }); clearTimeout(this.tbal); this.tbal = setTimeout(() => this.send('Balance ' + v + ' (16 is centre)', '0x8F', {}), 350); },
+      ed, presets, noPresets: s.presets.length === 0, hasPresets: s.presets.length > 0, openIO: () => this.sheet('io'), openImport: () => { this.sheet('io'); this.setState({ sheetTab: 'import' }); },
+      pd, gs, sw: swv, vdT, am, ambCustomTxt: s.ambCustom ? 'On' : 'Off', sirenTxt: s.siren ? 'On' : 'Off', ancOneTxt: s.ancOne ? 'On' : 'Off',
+      ring: s.ring, notRing: !s.ring, budZone: s.ring ? 'ring' : 'none', ringStart: () => this.send('Find earbuds: start ringing', '0xA0', { ring: true }), ringStop: () => this.send('Find earbuds: stop ringing', '0xA1', { ring: false }),
+      bh, histEmpty: s.histEmpty, hasHist: !s.histEmpty, lowAlertTxt: s.lowAlert ? 'On' : 'Off', liveTxt: s.liveAct ? 'On' : 'Off',
+      devices: s.devices.map((x) => ({ name: x.name, sub: x.cur ? (({ connected: 'Connected', connecting: 'Reconnecting…' })[s.conn] || 'Not connected') : 'Paired · last used yesterday', cur: x.cur, other: !x.cur, use: () => { this.setState({ devices: s.devices.map((y) => Object.assign({}, y, { cur: y.id === x.id })), conn: 'connecting' }); this.finishConnect(); }, forget: () => this.ask('Forget ' + x.name + '?', 'Auralis removes its settings and battery history for these earbuds. To unpair them from iPhone, use iOS Settings › Bluetooth.', 'Forget', () => { const rest = this.state.devices.filter((y) => y.id !== x.id); this.setState({ devices: rest, conn: rest.some((y) => y.cur) ? this.state.conn : 'none' }); }) })),
+      noDevices: s.devices.length === 0, hasDevices: s.devices.length > 0, reconnect: () => this.reconnect(),
+      modes: [{ id: 'system', name: 'System' }, { id: 'light', name: 'Light' }, { id: 'dark', name: 'Dark' }].map((m) => ({ name: m.name, cls: s.appearance === m.id ? 'on' : '', pick: () => this.setState({ appearance: m.id }) })),
+      homeSecs: s.homeOrder.filter((id) => !s.homeHide[id]).map((id) => ({ id, battery: id === 'battery', noise: id === 'noise', profiles: id === 'profiles', tiles: id === 'tiles' })),
+      homeRows: s.homeOrder.map((id, i) => { const name = { battery: 'Battery', noise: 'Noise control', profiles: 'Profiles', tiles: 'Quick tiles' }[id]; const mv = (d) => () => { const o = s.homeOrder.slice(); const j = i + d; if (j < 0 || j >= o.length) return; o[i] = o[j]; o[j] = id; this.setState({ homeOrder: o }); }; const hidden = !!s.homeHide[id]; return { name, upCls: 'rnd' + (i === 0 ? ' dis' : ''), dnCls: 'rnd' + (i === s.homeOrder.length - 1 ? ' dis' : ''), up: mv(-1), down: mv(1), upA: 'Move ' + name + ' up', dnA: 'Move ' + name + ' down', sw: this.sw(!hidden, () => this.setState({ homeHide: Object.assign({}, s.homeHide, { [id]: !hidden }) })), a11y: 'Show ' + name + ' on Home' }; }),
+      finishes: [{ id: 'graphite', name: 'Graphite' }, { id: 'silver', name: 'Silver' }].map((f) => ({ id: f.id, name: f.name, cls: 'chip' + (s.finish === f.id ? ' on' : ''), pick: () => this.setState({ finish: f.id }) })),
+      themeTxt: s.appearance === 'system' ? 'System' : s.appearance === 'dark' ? 'Dark' : 'Light', finTxt: s.finish === 'graphite' ? 'Graphite' : 'Silver',
+      lab, unv: s.unv, labExport: () => this.setState({ sheet: 'text', textSheet: { title: 'Export lab results', note: 'Anonymised: no Bluetooth address, name or serial number. Share it with the Pinna or Auralis project.', body: labExport } }), labReset: () => this.ask('Restore your settings?', 'Auralis sends again the settings you had before testing, so the earbuds return to how you set them.', 'Restore', () => this.send('Restore settings after lab tests', '0x78 · 0x84 · 0x86 · 0x90', {})),
+      logRows, noLog: s.log.length === 0, hasLog: s.log.length > 0, share: () => this.setState({ sheet: 'text', textSheet: { title: 'Share diagnostics', note: 'Addresses and names are removed. Check the text before you share it.', body: diagText } }), clearLog: () => this.ask('Clear the log?', 'This removes all diagnostic events from this iPhone.', 'Clear', () => this.setState({ log: [] })),
+      dvm: {
+        rows: [
+          { k: 'Battery L · R · case', v: s.bat.L + ' · ' + s.bat.R + ' · ' + (s.caseMissing ? 'n/a' : s.bat.C), src: stale ? 'Last known, ' + ago(s.batAge) : 'Reported · ADV 06 + 180F' },
+          { k: 'Volume', v: s.vol + '% · ' + Math.round(s.vol * 2.55) + '/255', src: live ? 'Reported · VCS 1844' : 'Last known' },
+          { k: 'Noise control', v: nm.long, src: 'Requested · 0x78 · not readable' },
+          { k: 'Ambient level', v: String(s.amb), src: 'Requested · 0x84' },
+          { k: 'Equalizer', v: eqName, src: 'Requested · 0x86' },
+          { k: 'Voice detect', v: s.vd ? 'On, ' + s.vdT + ' s' : 'Off', src: 'Requested · 0x7A, 0x7B' },
+          { k: 'Touch layout', v: '7-byte production', src: 'Requested · 0x90' },
+          { k: 'Fit test, in-ear, charging', v: 'Not available', src: 'Needs RFCOMM, which iOS apps can’t use' }
+        ],
+        caps: [{ n: 'Noise modes', v: 'Off, ANC, Ambient, Adaptive' }, { n: 'ANC strength', v: 'Hidden · 0 levels' }, { n: 'Ambient levels', v: '5' }, { n: 'Custom EQ', v: 'Bands yes · slot unverified' }, { n: 'Swipe, 12-byte touch', v: 'Lab only' }, { n: 'Head gestures', v: 'Samsung phones only' }, { n: '360 Audio, Auto Switch', v: 'Samsung phones only' }, { n: 'Edge volume, neck stretch, lights', v: 'Not on Buds4 Pro' }]
+      }
+    };
+
+    const groups = [['Primary', ['home', 'sound', 'controls', 'battery', 'settings']], ['Sound', ['eqEditor', 'presets', 'profiles', 'profileEdit', 'ambient']], ['Controls', ['noiseSettings', 'gestures', 'find']], ['Battery', ['batteryHistory', 'notifications']], ['Settings', ['devices', 'appearance', 'widgets', 'developer', 'lab', 'diagnostics', 'about', 'licenses']]];
+    const index = groups.map(([name, ids]) => ({ name, items: ids.map((id) => ({ title: K.ROUTES[id].title, cls: 'jl' + (route === id ? ' on' : ''), go: () => this.jump(id) })) }));
+    const sb = (name, on, fn) => ({ name, cls: 'simb' + (on ? ' on' : ''), go: fn });
+    const conn = (c, extra) => () => { clearTimeout(this.tc); this.setState(Object.assign({ conn: c, log: this.logIt('event', { connected: 'Connected', disconnected: 'Disconnected: out of range', btoff: 'Bluetooth turned off', denied: 'Bluetooth permission denied', none: 'No paired earbuds' }[c] || c, '') }, extra || {})); };
+    const sim = {
+      conn: [sb('Connected', s.conn === 'connected', conn('connected', { batAge: 0 })), sb('Reconnect', s.conn === 'connecting', () => this.reconnect()), sb('Out of range', s.conn === 'disconnected', conn('disconnected')), sb('Bluetooth off', s.conn === 'btoff', conn('btoff')), sb('No permission', s.conn === 'denied', conn('denied')), sb('No earbuds', s.conn === 'none', conn('none'))],
+      bat: [sb('Fresh report', !stale, () => this.setState({ batAge: 0 })), sb('Stale (+5 min)', stale && live, () => this.setState({ batAge: s.batAge + 300 })), sb('Case not reported', s.caseMissing, () => this.setState({ caseMissing: !s.caseMissing })),
+        sb('Drain 10%', false, () => { const L = Math.max(1, s.bat.L - 10), R = Math.max(1, s.bat.R - 10); const low = s.lowAlert && Math.min(L, R) <= 15 && Math.min(s.bat.L, s.bat.R) > 15; this.setState({ bat: { L, R, C: s.bat.C }, batAge: 0, banner: low ? { title: 'Auralis', text: (L <= R ? 'Left' : 'Right') + ' earbud is at ' + Math.min(L, R) + '%. Put it in the case soon.' } : s.banner }); }),
+        sb('Charge in case', false, () => this.setState({ bat: { L: Math.min(100, s.bat.L + 25), R: Math.min(100, s.bat.R + 25), C: Math.max(0, s.bat.C - 8) }, batAge: 0 }))],
+      hw: [sb('Volume − on earbuds', false, () => { const v = Math.max(0, s.vol - 6); this.setState({ vol: v, volAge: 0, log: this.logIt('read', 'Volume ' + v + '%, changed on the earbuds', 'VCS 1844') }); }), sb('Volume +', false, () => { const v = Math.min(100, s.vol + 6); this.setState({ vol: v, volAge: 0, log: this.logIt('read', 'Volume ' + v + '%, changed on the earbuds', 'VCS 1844') }); })],
+      phone: [sb('Dark', s.sysTheme === 'dark', () => this.setState({ sysTheme: 'dark' })), sb('Light', s.sysTheme === 'light', () => this.setState({ sysTheme: 'light' })), sb('375 pt', W === 375, () => this.setState({ size: 375 })), sb('393 pt', W === 393, () => this.setState({ size: 393 })), sb('440 pt', W === 440, () => this.setState({ size: 440 }))],
+      data: [sb('Empty data', s.presets.length === 0 && s.profiles.length === 0, () => this.setState({ presets: [], profiles: [], activeProfile: null, log: [], histEmpty: true, editId: null, editName: 'Custom' })), sb('Sample data', false, () => { const f = this.seed({ screen: 'home', scenario: 'normal' }); this.setState({ presets: f.presets, profiles: f.profiles, activeProfile: f.activeProfile, log: f.log, histEmpty: false }); }), sb('Reset all', false, () => this.setState(this.seed({ screen: 'home', scenario: 'normal', theme: s.sysTheme, size: s.size })))],
+      readout: [{ k: 'link', v: s.conn }, { k: 'battery', v: s.bat.L + ' / ' + s.bat.R + ' / ' + (s.caseMissing ? '—' : s.bat.C) + (stale ? ' (stale)' : '') }, { k: 'report age', v: s.batAge + ' s' }, { k: 'volume', v: s.vol + '%' }, { k: 'noise', v: s.noise + ' · amb ' + s.amb }, { k: 'eq', v: s.eq }, { k: 'profile', v: ap ? ap.name + (apOk ? '' : ' (changed)') : '—' }, { k: 'route', v: s.tab + ' › ' + route }]
+    };
+
+    return {
+      a, chrome, W, H, thc: dark ? 'th-d' : 'th-l', grp, nav, tabs, showTabs: !ro.hideTabs, sh, al,
+      toast: s.toast ? { show: true, text: s.toast.text, d: s.toast.d } : { show: false, text: '', d: '' },
+      banner: s.banner ? { show: true, title: s.banner.title, text: s.banner.text, close: () => this.setState({ banner: null }) } : { show: false, title: '', text: '', close: () => {} },
+      index, sim, pad: chrome ? '40px' : '0px', boardW: chrome ? '1300px' : 'auto', boardBg: chrome ? '#0E1012' : 'transparent'
+    };
+  }
+}
+</script>
+</body>
+</html>

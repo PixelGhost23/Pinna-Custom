@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis Controls screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display: contents">
+
+<sc-if value="{{ r.controls }}" hint-placeholder-val="{{ true }}">
+<div class="sc fade">
+<h1 class="lt">Controls</h1>
+<sc-if value="{{ cb.show }}" hint-placeholder-val="{{ false }}"><div class="grp row" role="status"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.warn }}" fill="none" stroke="var(--am)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg><span class="rl"><span style="font-size: 15px; font-weight: 600">{{ cb.title }}</span><span class="rs">Changes can’t be sent until the earbuds reconnect.</span></span></div></sc-if>
+
+<div class="grp">
+<button class="row" onClick="{{ goGestures }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.hand }}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="rl"><span>Earbud gestures</span><span class="rs">Pinch and hold: {{ gs.holdTxt }}</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goNoise }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.noise }}" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></span><span class="rl"><span>Noise control</span><span class="rs">{{ nmLong }}</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="row" onClick="{{ goFind }}"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.find }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">Find earbuds</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Wearing</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Pause when removed</span><span class="rs">Media pauses when you take an earbud out</span></span><button class="{{ sw.inEar.cls }}" onClick="{{ sw.inEar.flip }}" role="switch" aria-checked="{{ sw.inEar.aria }}" aria-label="Pause when removed"><span></span></button></div>
+<div class="row"><span class="rl"><span>Calls go to earbuds</span><span class="rs">When you put them in during a call</span></span><button class="{{ sw.inEarCalls.cls }}" onClick="{{ sw.inEarCalls.flip }}" role="switch" aria-checked="{{ sw.inEarCalls.aria }}" aria-label="Calls go to earbuds"><span></span></button></div>
+<div class="row"><span class="rl"><span>Noise cancelling with one earbud</span></span><button class="{{ sw.ancOne.cls }}" onClick="{{ sw.ancOne.flip }}" role="switch" aria-checked="{{ sw.ancOne.aria }}" aria-label="Noise cancelling with one earbud"><span></span></button></div>
+</div>
+<span class="ft">The earbuds handle these themselves. Auralis can’t see whether they’re in your ears.</span>
+</div>
+
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Calls</span></div>
+<div class="grp"><div class="row"><span class="rl"><span>Ambient sound during calls</span><span class="rs">Hear your own voice on calls</span></span><button class="{{ sw.sidetone.cls }}" onClick="{{ sw.sidetone.flip }}" role="switch" aria-checked="{{ sw.sidetone.aria }}" aria-label="Ambient sound during calls"><span></span></button></div></div>
+</div>
+
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Connection</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Seamless connection</span><span class="rs">Lets the earbuds move between your devices</span></span><button class="{{ sw.seamless.cls }}" onClick="{{ sw.seamless.flip }}" role="switch" aria-checked="{{ sw.seamless.aria }}" aria-label="Seamless connection"><span></span></button></div>
+<div class="row"><span class="rl"><span>Game mode</span><span class="rs">Lower latency needs a Samsung phone, so you may notice no change on iPhone</span></span><button class="{{ sw.game.cls }}" onClick="{{ sw.game.flip }}" role="switch" aria-checked="{{ sw.game.aria }}" aria-label="Game mode"><span></span></button></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sh"><span>Not available on iPhone</span></div>
+<div class="grp"><div class="row"><span class="rl"><span style="font-size: 15px">Ear tip fit test, head gestures</span><span class="rs">The fit test needs a Bluetooth connection type that iOS apps can’t use. Head gestures need a Samsung phone.</span></span></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.noiseSettings }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Mode</span><sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag">0x78 · requested</span></sc-if></div>
+<div class="grp" role="radiogroup" aria-label="Noise control">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="4"><button class="row" onClick="{{ k.pick }}" role="radio" aria-checked="{{ k.on }}"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ k.f }}" fill="currentColor"></path><path d="{{ k.d }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span class="rl">{{ k.a11y }}</span><sc-if value="{{ k.sel }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ac)"><path d="{{ ic.check }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></button></sc-for>
+</div>
+<span class="ft">The earbuds don’t report their mode, so Auralis shows the one it last sent. Noise cancelling strength isn’t adjustable on Buds4 Pro.</span>
+</div>
+
+<sc-if value="{{ gs.showCycle }}" hint-placeholder-val="{{ true }}">
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Pinch and hold switches between</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ gs.cycle }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div>
+<span class="ft">Choose at least two.</span>
+</div>
+</sc-if>
+
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Conversation</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Voice detect</span><span class="rs">Switches to Ambient when you speak, then back</span></span><button class="{{ sw.vd.cls }}" onClick="{{ sw.vd.flip }}" role="switch" aria-checked="{{ sw.vd.aria }}" aria-label="Voice detect"><span></span></button></div>
+<div class="row" style="gap: 10px"><span class="rl"><span>Return after</span><span class="rs" style="color: var(--am)">Experimental</span></span><div class="seg" style="width: 150px"><sc-for list="{{ vdT }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.name }}</button></sc-for></div></div>
+<div class="row"><span class="rl"><span>Siren detect</span><span class="rs">Switches to Ambient when a siren is nearby</span><span class="rs" style="color: var(--am)">Experimental</span></span><button class="{{ sw.siren.cls }}" onClick="{{ sw.siren.flip }}" role="switch" aria-checked="{{ sw.siren.aria }}" aria-label="Siren detect"><span></span></button></div>
+</div>
+<span class="ft">Experimental settings have worked in testing on Buds4 Pro but aren’t confirmed for every firmware.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.gestures }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="plate" style="padding: 18px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="display: flex; gap: 40px; align-items: flex-end"><dc-import name="G3Bud" side="L" w="64" finish="{{ fin }}" zone="pinch" hint-size="64px,107px"></dc-import><dc-import name="G3Bud" side="R" w="64" finish="{{ fin }}" zone="pinch" hint-size="64px,107px"></dc-import></div>
+<span class="rs" style="font-size: 15px; text-align: center">Pinch the flat part of either stem.</span>
+</div>
+<div class="sec {{ offCls }}">
+<div class="grp"><div class="row"><span class="rl"><span>Pinch gestures</span><span class="rs">Turn off to stop accidental touches</span></span><button class="{{ gs.on.cls }}" onClick="{{ gs.on.flip }}" role="switch" aria-checked="{{ gs.on.aria }}" aria-label="Pinch gestures"><span></span></button></div></div>
+</div>
+<div class="{{ gs.offCls }}" style="display: flex; flex-direction: column; gap: 22px">
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Media</span><sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag">0x90 · 7 bytes</span></sc-if></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Pinch</span><span class="rs">Play or pause</span></span><button class="{{ gs.pinch.cls }}" onClick="{{ gs.pinch.flip }}" role="switch" aria-checked="{{ gs.pinch.aria }}" aria-label="Pinch, play or pause"><span></span></button></div>
+<div class="row"><span class="rl"><span>Double pinch</span><span class="rs">Next track</span></span><button class="{{ gs.dbl.cls }}" onClick="{{ gs.dbl.flip }}" role="switch" aria-checked="{{ gs.dbl.aria }}" aria-label="Double pinch, next track"><span></span></button></div>
+<div class="row"><span class="rl"><span>Triple pinch</span><span class="rs">Previous track</span></span><button class="{{ gs.tri.cls }}" onClick="{{ gs.tri.flip }}" role="switch" aria-checked="{{ gs.tri.aria }}" aria-label="Triple pinch, previous track"><span></span></button></div>
+<div class="row"><span class="rl"><span>Pinch and hold</span><span class="rs">{{ gs.holdTxt }}</span></span><button class="{{ gs.hold.cls }}" onClick="{{ gs.hold.flip }}" role="switch" aria-checked="{{ gs.hold.aria }}" aria-label="Pinch and hold"><span></span></button></div>
+</div>
+</div>
+<div class="sec {{ offCls }} {{ gs.holdCls }}">
+<div class="sh"><span>Pinch and hold</span></div>
+<div class="grp" style="padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 600">Left earbud</span>
+<div class="seg"><sc-for list="{{ gs.holdL }}" as="o" hint-placeholder-count="3"><button class="{{ o.cls }}" onClick="{{ o.pick }}" style="font-size: 13px">{{ o.name }}</button></sc-for></div>
+<span style="font-size: 15px; font-weight: 600; margin-top: 4px">Right earbud</span>
+<div class="seg"><sc-for list="{{ gs.holdR }}" as="o" hint-placeholder-count="3"><button class="{{ o.cls }}" onClick="{{ o.pick }}" style="font-size: 13px">{{ o.name }}</button></sc-for></div>
+</div>
+<sc-if value="{{ gs.showCycle }}" hint-placeholder-val="{{ true }}">
+<div class="sh" style="margin-top: 6px"><span>Noise control switches between</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ gs.cycle }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div>
+</sc-if>
+</div>
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Calls</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Double pinch</span><span class="rs">Answer or end a call</span></span><button class="{{ gs.callDbl.cls }}" onClick="{{ gs.callDbl.flip }}" role="switch" aria-checked="{{ gs.callDbl.aria }}" aria-label="Double pinch to answer or end calls"><span></span></button></div>
+<div class="row"><span class="rl"><span>Pinch and hold</span><span class="rs">Decline a call</span></span><button class="{{ gs.callHold.cls }}" onClick="{{ gs.callHold.flip }}" role="switch" aria-checked="{{ gs.callHold.aria }}" aria-label="Pinch and hold to decline calls"><span></span></button></div>
+</div>
+</div>
+</div>
+<div class="sec">
+<div class="sh"><span>Not available yet</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span style="font-size: 15px">Swipe for volume</span><span class="rs">Being tested. It uses a touch layout that isn’t confirmed on Buds4 Pro.</span></span></div>
+<div class="row"><span class="rl"><span style="font-size: 15px">Head gestures</span><span class="rs">Nod or shake to answer calls. Needs a Samsung phone.</span></span></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.find }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="plate" style="padding: 26px 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="display: flex; gap: 46px; align-items: flex-end"><dc-import name="G3Bud" side="L" w="84" finish="{{ fin }}" zone="{{ budZone }}" hint-size="84px,140px"></dc-import><dc-import name="G3Bud" side="R" w="84" finish="{{ fin }}" zone="{{ budZone }}" hint-size="84px,140px"></dc-import></div>
+<sc-if value="{{ ring }}" hint-placeholder-val="{{ false }}"><span style="font-size: 20px; font-weight: 700" aria-live="polite">Ringing…</span></sc-if>
+<sc-if value="{{ notRing }}" hint-placeholder-val="{{ true }}"><span style="font-size: 20px; font-weight: 700">Find your earbuds</span></sc-if>
+<span class="rs" style="font-size: 15px; text-align: center">Both earbuds play a sound that gets louder until you stop it.</span>
+</div>
+<div class="grp row" style="gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="{{ ic.warn }}" fill="none" stroke="var(--am)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg><span class="rs" style="font-size: 15px; line-height: 20px; color: var(--fg)">Take the earbuds out of your ears first. The sound is loud.</span></div>
+<div class="{{ offCls }}">
+<sc-if value="{{ notRing }}" hint-placeholder-val="{{ true }}"><button class="btn" style="width: 100%" onClick="{{ ringStart }}">Start ringing</button></sc-if>
+<sc-if value="{{ ring }}" hint-placeholder-val="{{ false }}"><button class="btn" style="width: 100%; background: var(--rd); color: #FFFFFF" onClick="{{ ringStop }}">Stop ringing</button></sc-if>
+</div>
+<span class="ft">Auralis can ring earbuds that are connected. It can’t show where they are on a map.</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  renderVals() { return this.props.a || {}; }
+}
+</script>
+</body>
+</html>

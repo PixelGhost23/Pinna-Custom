@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 2 — Noise control studies</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.seg{border:0;cursor:pointer;font:500 14px Inter,sans-serif;padding:0 18px;border-radius:999px;min-height:44px}
+.sd{--bg:#0C0D0F;--pl:#17191C;--pl2:#1D2024;--rail:#08090A;--ln:rgba(255,255,255,0.07);--fg:#ECEEF0;--f2:#9AA3AB;--f3:#6B747C;--ac:#5BD3E3;--am:#E8B66A}
+.slot{flex:1;border:0;background:transparent;cursor:pointer;min-height:52px;font:500 14px -apple-system,Inter,sans-serif;position:relative;z-index:1;transition:color .25s}
+.puck{position:absolute;top:5px;bottom:5px;border-radius:14px;background:linear-gradient(180deg,#F4F6F7,#C2C8CE);box-shadow:inset 0 1px 0 #FFFFFF,0 3px 10px rgba(0,0,0,0.5),0 1px 2px rgba(0,0,0,0.4);transition:left .32s cubic-bezier(.3,.7,.2,1)}
+.bar{width:6px;border-radius:3px;background:var(--ac);transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.key{flex:1;border:0;cursor:pointer;border-radius:16px;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 12px 10px;font:500 13px -apple-system,Inter,sans-serif;transition:background .3s,box-shadow .3s,color .3s}
+.step{flex:1;height:30px;border:0;border-radius:8px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.puck,.bar,.key{transition:none}}
+</style>
+</helmet>
+<div class="sf sd" style="width: 1440px; box-sizing: border-box; padding: 80px 112px 88px; background: #0E1012; color: #ECEEF0; display: flex; flex-direction: column; gap: 36px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">GATE 2 · NOISE CONTROL · ONE SHARED STATE</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 48px; letter-spacing: -0.02em">Three ways to switch, one tap each</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B4BCC3">All three studies drive the same state, so switching one moves the others. Every mode is a single tap and reachable with VoiceOver as one adjustable control. No rotary dial: a dial needs a drag and gives four discrete positions no advantage in accessibility.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #B4BCC3; cursor: pointer; min-height: 44px"><input type="checkbox" checked="{{ cap }}" onChange="{{ toggleCap }}" style="width: 20px; height: 20px; accent-color: #B3A8FF">Capability: ANC strength reported</label>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">◌ {{ status }}</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<div style="background: linear-gradient(180deg,#17191C,#121417); border-radius: 28px; padding: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px #24292E; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 18px; font-weight: 600">V1 · Milled rail</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5BD3E3">RECOMMENDED</span></div>
+<div role="radiogroup" aria-label="Noise control" style="position: relative; display: flex; background: #08090A; border-radius: 18px; padding: 5px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.04)">
+<div class="puck" style="width: calc((100% - 10px) / 4); left: calc(5px + (100% - 10px) / 4 * {{ idx }})"></div>
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="slot" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="color: {{ o.railInk }}">{{ o.short }}</button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 22px; font-weight: 500; letter-spacing: -0.01em">{{ cur.name }}</span><span style="font-size: 14px; line-height: 1.5; color: #9AA3AB">{{ cur.desc }}</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #7D858C">A machined slot with an aluminium puck that slides between detents. It’s the most legible, the densest, and maps directly onto a SwiftUI Picker with a custom style.</span>
+</div>
+
+<div style="background: linear-gradient(180deg,#17191C,#121417); border-radius: 28px; padding: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px #24292E; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 18px; font-weight: 600">V2 · Rail with acoustic field</span>
+<div aria-hidden="true" style="height: 96px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; border-radius: 18px; background: #0A0B0D; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04)">
+<sc-for list="{{ field }}" as="b" hint-placeholder-count="24"><span class="bar" style="height: {{ b.h }}px; opacity: {{ b.o }}"></span></sc-for>
+</div>
+<div role="radiogroup" aria-label="Noise control" style="position: relative; display: flex; background: #08090A; border-radius: 16px; padding: 4px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7)">
+<div class="puck" style="top: 4px; bottom: 4px; border-radius: 12px; width: calc((100% - 8px) / 4); left: calc(4px + (100% - 8px) / 4 * {{ idx }})"></div>
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="slot" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 44px; font-size: 13px; color: {{ o.railInk }}">{{ o.short }}</button></sc-for>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B747C">FIELD IS ILLUSTRATIVE · NOT MEASURED</span>
+<span style="font-size: 13px; line-height: 1.5; color: #7D858C">Bars describe the mode: closed and still for ANC, open and lively for Ambient, mixed for Adaptive. They come from the mode, never from a microphone. With Reduce Motion they jump to the new state.</span>
+</div>
+
+<div style="background: linear-gradient(180deg,#17191C,#121417); border-radius: 28px; padding: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px #24292E; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 18px; font-weight: 600">V3 · Material keys</span>
+<div role="radiogroup" aria-label="Noise control" style="display: flex; gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="key" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="cursor: pointer; {{ o.keySt }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{ o.icon }}"></path></svg><span>{{ o.short }}</span></button></sc-for>
+</div>
+<div style="border-radius: 18px; padding: 16px; transition: background .3s; {{ cur.plate }}"><span style="font-size: 14px; line-height: 1.5; color: #C9D0D6">{{ cur.desc }}</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #7D858C">Each key is a small machined plate. The active key lifts and the panel below takes the mode’s tone: cool for ANC, warm for Ambient, neutral for Adaptive. It has the most character, with larger targets, but needs more height.</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #16191C; border-radius: 24px; padding: 24px 26px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 16px; font-weight: 600">{{ ctxTitle }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AB">{{ ctxValue }}</span></div>
+<sc-if value="{{ hasCtx }}" hint-placeholder-val="{{ true }}">
+<div role="slider" aria-label="{{ ctxTitle }}" aria-valuemin="0" aria-valuemax="4" aria-valuenow="{{ ctxNow }}" style="display: flex; gap: 6px">
+<sc-for list="{{ ctxSteps }}" as="s" hint-placeholder-count="5"><button class="step" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="cursor: pointer; {{ s.st }}"></button></sc-for>
+</div>
+<span style="font-size: 13px; line-height: 1.5; color: #9AA3AB">{{ ctxNote }}</span>
+</sc-if>
+<sc-if value="{{ noCtx }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.5; color: #9AA3AB">{{ ctxEmpty }}</span></sc-if>
+</div>
+<div style="background: #16191C; border-radius: 24px; padding: 24px 26px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 16px; font-weight: 600">VoiceOver and behaviour</span>
+<span style="font-size: 14px; line-height: 1.5; color: #C9D0D6">One element: “Noise control, adjustable, {{ cur.name }}. Swipe up or down to change.” Each change sends at once; nothing waits for a confirm button.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #C9D0D6">Status reads “Set by Auralis”, never “Confirmed”: the earbuds don’t report the mode back over BLE. A pinch on the stem can change it without the app knowing, so after reconnecting it reads “Last set by Auralis”.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #C9D0D6">Off is a real position, not a toggle-away. Its label is always visible, so “nothing selected” never happens.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'adaptive', amb: 2, anc: 2, cap: false, sending: false }; }
+  setMode(m) {
+    if (m === this.state.mode) return;
+    this.setState({ mode: m, sending: true });
+    clearTimeout(this._t); this._t = setTimeout(() => this.setState({ sending: false }), 700);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const { mode, amb, anc, cap, sending } = this.state;
+    const M = [
+      { id: 'off', short: 'Off', name: 'Off', desc: 'No processing. You hear the earbuds’ passive seal only.', icon: 'M6 12h12', plate: 'background: #1A1C1F', keyOn: 'background: linear-gradient(180deg,#3A3F45,#2A2E33)' },
+      { id: 'ambient', short: 'Ambient', name: 'Ambient sound', desc: 'Outside sound is passed through so you can hear traffic and voices.', icon: 'M4 12c3-6 5-6 8 0s5 6 8 0', plate: 'background: linear-gradient(180deg,#2A241B,#1E1A15)', keyOn: 'background: linear-gradient(180deg,#F1E4CF,#C9B89C); color: #1A1611' },
+      { id: 'adaptive', short: 'Adaptive', name: 'Adaptive', desc: 'The earbuds balance cancellation and ambient sound based on your surroundings.', icon: 'M4 12h4l2-5 4 10 2-5h4', plate: 'background: linear-gradient(180deg,#1E2327,#181B1E)', keyOn: 'background: linear-gradient(180deg,#F4F6F7,#C2C8CE); color: #0C0D0F' },
+      { id: 'anc', short: 'ANC', name: 'Noise cancelling', desc: 'Active noise cancellation reduces steady outside noise.', icon: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M9 12h6', plate: 'background: linear-gradient(180deg,#13232A,#10191E)', keyOn: 'background: linear-gradient(180deg,#9EE7F0,#4FB8C7); color: #06181B' }
+    ];
+    const idx = M.findIndex((m) => m.id === mode);
+    const cur = M[idx];
+    const opts = M.map((m, i) => ({ ...m, on: i === idx ? 'true' : 'false', pick: () => this.setMode(m.id),
+      railInk: i === idx ? '#0C0D0F' : '#9AA3AB',
+      keySt: i === idx ? m.keyOn + '; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(0,0,0,0.45)' : 'background: #0F1113; color: #9AA3AB; box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.04)' }));
+    const field = Array.from({ length: 24 }, (_, i) => {
+      const w = Math.sin(i * 1.7) * 0.5 + Math.sin(i * 0.6 + 1) * 0.5;
+      const h = { off: 30 + w * 10, ambient: 44 + w * 34, adaptive: 26 + w * 18 + (i % 5 === 0 ? 14 : 0), anc: 8 + Math.abs(w) * 4 }[mode];
+      const o = { off: 0.25, ambient: 0.85, adaptive: 0.6, anc: 0.5 }[mode];
+      return { h: Math.max(4, Math.round(h)), o };
+    });
+    const ambCtx = mode === 'ambient' || mode === 'adaptive';
+    const ancCtx = mode === 'anc' && cap;
+    const level = ambCtx ? amb : anc;
+    const ctxSteps = [0, 1, 2, 3, 4].map((n) => ({ aria: 'Level ' + (n + 1) + ' of 5', pick: () => this.setState(ambCtx ? { amb: n } : { anc: n }),
+      st: n <= level ? (ambCtx ? 'background: #E8B66A' : 'background: #B3A8FF') : 'background: #0A0B0D; box-shadow: inset 0 1px 3px rgba(0,0,0,0.7)' }));
+    return {
+      idx, cur, opts, field, cap, toggleCap: () => this.setState({ cap: !cap }),
+      status: sending ? 'Sending…' : 'Set by Auralis · not readable over BLE',
+      hasCtx: ambCtx || ancCtx, noCtx: !(ambCtx || ancCtx), ctxSteps, ctxNow: level,
+      ctxTitle: ambCtx ? 'Ambient level' : (mode === 'anc' ? 'ANC strength ◆ Experimental' : 'Contextual setting'),
+      ctxValue: (ambCtx || ancCtx) ? (level + 1) + ' / 5' : '—',
+      ctxNote: ambCtx ? 'Shown only in Ambient and Adaptive, where it does something. Command 0x84 (0–4). Set by Auralis.' : 'Command 0x83 (0–4). Shown only when the capability check passes; it can be turned off in Labs.',
+      ctxEmpty: mode === 'anc' ? 'ANC strength is hidden because this capability hasn’t been confirmed for these earbuds. Turn on the toggle at the top to preview it.' : 'Off has no extra settings, so this space stays empty rather than showing disabled controls.'
+    };
+  }
+}
+</script>
+</body>
+</html>

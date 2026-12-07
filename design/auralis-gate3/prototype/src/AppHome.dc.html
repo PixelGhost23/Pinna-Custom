@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis Home screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div class="sc fade">
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 4px 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: 0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ devName }}</h1>
+<sc-if value="{{ hasDevice }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--f2)"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{ dot }}"></span>{{ connTxt }}<span style="color: var(--f3)">· Demo device</span></span></sc-if>
+</div>
+<button class="rnd" style="width: 44px; height: 44px; border-radius: 22px" onClick="{{ goDevices }}" aria-label="Devices"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.buds }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+</div>
+
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div class="plate" style="padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="display: flex; align-items: flex-end; gap: 10px; opacity: 0.55"><dc-import name="G3Bud" side="L" w="44" finish="{{ fin }}" hint-size="44px,73px"></dc-import><dc-import name="G3Case" w="110" finish="{{ fin }}" hint-size="110px,90px"></dc-import><dc-import name="G3Bud" side="R" w="44" finish="{{ fin }}" hint-size="44px,73px"></dc-import></div>
+<span style="font-size: 22px; font-weight: 700">Add your earbuds</span>
+<span style="font-size: 15px; line-height: 21px; color: var(--f2)">Pair your Galaxy Buds4 Pro in iOS Settings › Bluetooth, then add them here. Auralis shows battery, noise control and sound settings.</span>
+<button class="btn" style="align-self: stretch" onClick="{{ addDevice }}">Add earbuds</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasDevice }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ cb.show }}" hint-placeholder-val="{{ false }}">
+<div class="grp" role="status" style="padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start">
+<sc-if value="{{ cb.spin }}" hint-placeholder-val="{{ false }}"><svg class="spin" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round"></path></svg></sc-if>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 600">{{ cb.title }}</span><span class="rs" style="font-size: 15px; line-height: 20px">{{ cb.msg }}</span>
+<sc-if value="{{ cb.hasBtn }}" hint-placeholder-val="{{ true }}"><button class="btn2" style="min-height: 40px; margin-top: 6px; align-self: flex-start; border-radius: 20px; font-size: 15px" onClick="{{ cb.act }}">{{ cb.btn }}</button></sc-if></div>
+</div>
+</sc-if>
+
+<sc-for list="{{ homeSecs }}" as="h" hint-placeholder-count="4">
+<sc-if value="{{ h.battery }}" hint-placeholder-val="{{ true }}">
+<div class="plate" style="padding: 18px 12px 12px; display: flex; flex-direction: column; gap: 12px" role="group" aria-label="Battery">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" aria-label="{{ bL.a11y }}" role="img">
+<div style="height: 82px; display: flex; align-items: flex-end; justify-content: center"><dc-import name="G3Bud" side="L" w="46" finish="{{ fin }}" hint-size="46px,77px"></dc-import></div>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: {{ bL.fg }}; font-variant-numeric: tabular-nums">{{ bL.num }}<span style="font-size: 15px; font-weight: 500; color: var(--f2)">{{ bL.pct }}</span></span>
+<div class="bar" style="width: 64%"><span style="width: {{ bL.w }}%; background: {{ bL.barColor }}"></span></div>
+<span style="font-size: 13px; color: var(--f2)">{{ bL.sub }}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" aria-label="{{ bCase.a11y }}" role="img">
+<div style="height: 82px; display: flex; align-items: flex-end; justify-content: center"><dc-import name="G3Case" w="98" finish="{{ fin }}" dim="{{ caseDim }}" hint-size="98px,80px"></dc-import></div>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: {{ bCase.fg }}; font-variant-numeric: tabular-nums">{{ bCase.num }}<span style="font-size: 15px; font-weight: 500; color: var(--f2)">{{ bCase.pct }}</span></span>
+<div class="bar" style="width: 64%"><span style="width: {{ bCase.w }}%; background: {{ bCase.barColor }}"></span></div>
+<span style="font-size: 13px; color: var(--f2)">{{ bCase.sub }}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" aria-label="{{ bR.a11y }}" role="img">
+<div style="height: 82px; display: flex; align-items: flex-end; justify-content: center"><dc-import name="G3Bud" side="R" w="46" finish="{{ fin }}" hint-size="46px,77px"></dc-import></div>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: {{ bR.fg }}; font-variant-numeric: tabular-nums">{{ bR.num }}<span style="font-size: 15px; font-weight: 500; color: var(--f2)">{{ bR.pct }}</span></span>
+<div class="bar" style="width: 64%"><span style="width: {{ bR.w }}%; background: {{ bR.barColor }}"></span></div>
+<span style="font-size: 13px; color: var(--f2)">{{ bR.sub }}</span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 0; box-shadow: inset 0 1px 0 var(--sep)">
+<span style="font-size: 13px; color: var(--f2); padding-top: 8px">{{ batCap }}</span>
+<sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag" style="padding-top: 8px">ADV 06 + 180F</span></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ h.noise }}" hint-placeholder-val="{{ false }}">
+<div class="sec {{ offCls }}">
+<div class="sh"><span>Noise control</span><span style="font-size: 13px; font-weight: 400; color: var(--f2)" aria-live="polite">{{ sentTxt }}<sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag" style="margin-left: 8px">0x78 · requested</span></sc-if></span></div>
+<div class="keys" role="radiogroup" aria-label="Noise control">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="4"><button class="{{ k.cls }}" onClick="{{ k.pick }}" role="radio" aria-checked="{{ k.on }}" aria-label="{{ k.a11y }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ k.f }}" fill="currentColor"></path><path d="{{ k.d }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span>{{ k.name }}</span></button></sc-for>
+</div>
+<div class="grp">
+<sc-if value="{{ tray.amb }}" hint-placeholder-val="{{ true }}"><div class="row" style="gap: 14px"><span style="font-size: 15px; flex: none; width: 104px">Ambient level</span><div class="steps" role="group" aria-label="Ambient level, {{ tray.ambTxt }}"><sc-for list="{{ steps }}" as="st" hint-placeholder-count="5"><button class="{{ st.cls }}" onClick="{{ st.pick }}" aria-label="{{ st.a11y }}"></button></sc-for></div></div></sc-if>
+<sc-if value="{{ tray.anc }}" hint-placeholder-val="{{ false }}"><div class="row"><span class="rl"><span style="font-size: 15px">Voice detect</span><span class="rs">Switches to Ambient when you speak</span></span><button class="{{ vdSw.cls }}" onClick="{{ vdSw.flip }}" role="switch" aria-checked="{{ vdSw.aria }}" aria-label="Voice detect"><span></span></button></div></sc-if>
+<sc-if value="{{ tray.off }}" hint-placeholder-val="{{ false }}"><div class="row"><span class="rs" style="font-size: 15px">No cancellation and no ambient sound.</span></div></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ h.profiles }}" hint-placeholder-val="{{ false }}">
+<div class="sec">
+<div class="sh"><span>Profiles</span><button class="lk" onClick="{{ goProfiles }}">All profiles</button></div>
+<sc-if value="{{ hasProfiles }}" hint-placeholder-val="{{ true }}">
+<div class="{{ offCls }}" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px">
+<sc-for list="{{ profChips }}" as="p" hint-placeholder-count="4"><button class="{{ p.cls }}" onClick="{{ p.pick }}" aria-label="{{ p.a11y }}" style="min-height: 40px; border-radius: 20px">{{ p.name }}</button></sc-for>
+<button class="chip" onClick="{{ newProfile }}" aria-label="New profile" style="min-height: 40px; border-radius: 20px; color: var(--ac)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.plus }}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg>New</button>
+</div>
+</sc-if>
+<sc-if value="{{ noProfiles }}" hint-placeholder-val="{{ false }}">
+<button class="grp row" onClick="{{ newProfile }}" style="border-radius: 22px"><span class="rl"><span style="font-size: 15px; font-weight: 600">Save your first profile</span><span class="rs">A profile stores noise control, EQ and balance so you can switch in one tap.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.plus }}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ h.tiles }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button class="tile" onClick="{{ goSound }}" aria-label="Equalizer, {{ eqName }}. Opens Sound.">
+<span class="tl"><span>Equalizer</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<svg width="100%" height="34" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="20" x2="120" y2="20" stroke="var(--sep)"></line><path d="{{ eqThumb }}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
+<span class="tv">{{ eqName }}</span>
+</button>
+<div class="tile" style="cursor: default" role="group" aria-label="Volume">
+<span class="tl"><span>Volume</span><sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag">VCS</span></sc-if></span>
+<span class="tv" style="font-variant-numeric: tabular-nums">{{ vol }}%</span>
+<div class="{{ offCls }}" style="display: flex; align-items: center; gap: 8px; margin-top: auto"><button class="rnd" onClick="{{ volDown }}" aria-label="Volume down"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.minus }}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button><div class="bar" style="flex: 1"><span style="width: {{ vol }}%; background: var(--ac)"></span></div><button class="rnd" onClick="{{ volUp }}" aria-label="Volume up"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.plus }}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button></div>
+</div>
+<div class="tile {{ offCls }}" style="cursor: default" role="group" aria-label="Voice detect">
+<span class="tl"><span>Voice detect</span></span>
+<span class="tv">{{ vdTxt }}</span>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto"><span class="rs">Ambient when you speak</span><button class="{{ vdSw.cls }}" onClick="{{ vdSw.flip }}" role="switch" aria-checked="{{ vdSw.aria }}" aria-label="Voice detect"><span></span></button></div>
+</div>
+<button class="tile" onClick="{{ goFind }}" aria-label="Find earbuds">
+<span class="tl"><span>Find earbuds</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.find }}" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round"></path></svg>
+<span class="tv">Ring</span>
+</button>
+</div>
+</sc-if>
+</sc-for>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  renderVals() { return this.props.a || {}; }
+}
+</script>
+</body>
+</html>

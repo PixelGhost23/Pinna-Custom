@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 2 — Sound</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.sd{--bg:#0C0D0F;--pl:#17191C;--pl2:#1D2024;--rail:#08090A;--ln:rgba(255,255,255,0.07);--hl:rgba(255,255,255,0.07);--fg:#ECEEF0;--f2:#9AA3AB;--f3:#6B747C;--ac:#5BD3E3;--am:#E8B66A;--ir:#B3A8FF;--er:#FF8A7A;--sh:rgba(0,0,0,0.55)}
+.phone{width:410px;height:864px;border-radius:64px;padding:10px;box-sizing:border-box;background:linear-gradient(160deg,#3A3F45,#16191C);box-shadow:0 30px 60px rgba(0,0,0,0.45);flex:none}
+.scr{width:390px;height:844px;border-radius:54px;overflow:hidden;position:relative;background:var(--bg);color:var(--fg);display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;padding:58px 16px 28px;display:flex;flex-direction:column;gap:18px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.plate{background:linear-gradient(180deg,var(--pl),var(--pl2));box-shadow:inset 0 1px 0 var(--hl),0 1px 2px var(--sh);border-radius:20px}
+.hd{font-size:13px;font-weight:600;color:var(--f2);padding:0 6px;letter-spacing:0.02em}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:28px;border-top:1px solid var(--ln)}
+.row:first-child{border-top:0}
+.rt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.rs{font-size:12px;color:var(--f2);line-height:1.35}
+.sw{width:51px;height:31px;border-radius:16px;border:0;cursor:pointer;position:relative;flex:none;transition:background .2s}
+.chip{border:0;cursor:pointer;border-radius:12px;min-height:40px;padding:0 12px;font:500 13px -apple-system,Inter,sans-serif;white-space:nowrap}
+.mini{border:0;cursor:pointer;border-radius:10px;min-height:36px;padding:0 12px;font:500 13px -apple-system,Inter,sans-serif;background:var(--rail);color:var(--fg);box-shadow:inset 0 1px 2px var(--sh)}
+.mini:disabled{opacity:0.4;cursor:not-allowed}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.step{flex:1;height:18px;border:0;border-radius:5px;cursor:pointer}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--rail)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#F4F6F7,#C2C8CE);box-shadow:0 1px 4px rgba(0,0,0,0.4);cursor:pointer}
+.band{flex:1;border:0;cursor:pointer;background:transparent;border-radius:8px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--f2)}
+.inp{width:100%;box-sizing:border-box;background:var(--rail);border:0;border-radius:12px;padding:11px 12px;color:var(--fg);font:500 15px -apple-system,Inter,sans-serif;box-shadow:inset 0 1px 3px var(--sh)}
+</style>
+</helmet>
+<div class="sf" style="width: 1440px; box-sizing: border-box; padding: 72px 64px 72px; background: #0E1012; color: #ECEEF0; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 16px; max-width: 900px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">GATE 2 · SCULPTURAL PRECISION · SOUND</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 44px; letter-spacing: -0.02em">Sound, with an honest equalizer</h1>
+<span style="font-size: 15px; line-height: 1.5; color: #B4BCC3">The left phone is the full Sound screen (scroll it). The right phone is the custom EQ editor: drag the points, step the gains, compare A and B, and save, import or export presets. All data is simulated.</span>
+</div>
+
+<div style="display: flex; gap: 40px; align-items: flex-start">
+
+<div class="phone"><div class="scr sd"><div class="scroll">
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.01em; padding: 0 6px">Sound</span>
+
+<span class="hd">EQUALIZER</span>
+<div class="plate" style="padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<svg width="100%" height="64" viewBox="0 0 330 64" preserveAspectRatio="none" aria-label="Selected preset gain curve, not measured response"><line x1="0" y1="32" x2="330" y2="32" stroke="var(--ln)"></line><path d="{{ activePath }}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round"></path></svg>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 500">{{ activeName }}</span><span class="mono" style="font-size: 10px; color: var(--f3)">{{ activeProv }}</span></div>
+<span class="mono" style="font-size: 10px; color: var(--f3)">SAMSUNG PRESETS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ samsung }}" as="p" hint-placeholder-count="6"><button class="chip" onClick="{{ p.pick }}" style="cursor: pointer; {{ p.st }}">{{ p.name }}</button></sc-for></div>
+<span class="mono" style="font-size: 10px; color: var(--f3)">YOUR PRESETS · STORED IN AURALIS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ customs }}" as="p" hint-placeholder-count="2"><button class="chip" onClick="{{ p.pick }}" style="cursor: pointer; {{ p.st }}">{{ p.name }}</button></sc-for><button class="chip" onClick="{{ newPreset }}" style="cursor: pointer; background: transparent; color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac)">+ New</button></div>
+</div>
+
+<span class="hd">AMBIENT SOUND</span>
+<div class="plate">
+<div class="row"><div class="rt">Ambient level<span class="rs">Used in Ambient and Adaptive · 0x84</span></div><span class="mono" style="font-size: 11px; color: var(--f2)">{{ ambLabel }}</span></div>
+<div style="display: flex; gap: 5px; padding: 0 16px 14px"><sc-for list="{{ ambSteps }}" as="s" hint-placeholder-count="5"><button class="step" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="cursor: pointer; {{ s.st }}"></button></sc-for></div>
+<div class="row"><div class="rt">Ambient sound during calls<span class="rs">Hear your own voice on calls</span></div><button class="sw" role="switch" aria-checked="{{ tg.calls.on }}" aria-label="Ambient sound during calls" onClick="{{ tg.calls.flip }}" style="background: {{ tg.calls.bg }}"><span style="position: absolute; top: 2px; left: {{ tg.calls.x }}px; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(180deg,#FFFFFF,#D9DDE1); box-shadow: 0 2px 4px rgba(0,0,0,0.35); transition: left .2s"></span></button></div>
+<div class="row"><div class="rt">Customize ambient sound <span class="mono" style="font-size: 10px; color: var(--ir)">◆ EXPERIMENTAL</span><span class="rs">Separate left and right levels and tone. Needs a capability check before it’s shown to users.</span></div><span style="color: var(--f3); font-size: 18px">›</span></div>
+</div>
+
+<span class="hd">CONVERSATION</span>
+<div class="plate">
+<div class="row"><div class="rt">Voice detect <span class="mono" style="font-size: 10px; color: var(--ir)">◆</span><span class="rs">Switches to Ambient and lowers media when you speak · 0x7A</span></div><button class="sw" role="switch" aria-checked="{{ tg.vd.on }}" aria-label="Voice detect" onClick="{{ tg.vd.flip }}" style="background: {{ tg.vd.bg }}"><span style="position: absolute; top: 2px; left: {{ tg.vd.x }}px; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(180deg,#FFFFFF,#D9DDE1); box-shadow: 0 2px 4px rgba(0,0,0,0.35); transition: left .2s"></span></button></div>
+<sc-if value="{{ vdOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; padding: 0 16px 14px"><span class="rs" style="flex: 1">Return after</span><sc-for list="{{ vdTimes }}" as="t" hint-placeholder-count="3"><button class="mini" onClick="{{ t.pick }}" style="cursor: pointer; {{ t.st }}">{{ t.l }}</button></sc-for></div></sc-if>
+<div class="row"><div class="rt">Siren detect <span class="mono" style="font-size: 10px; color: var(--ir)">◆</span><span class="rs">Switches to Ambient when an emergency siren is near</span></div><button class="sw" role="switch" aria-checked="{{ tg.siren.on }}" aria-label="Siren detect" onClick="{{ tg.siren.flip }}" style="background: {{ tg.siren.bg }}"><span style="position: absolute; top: 2px; left: {{ tg.siren.x }}px; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(180deg,#FFFFFF,#D9DDE1); box-shadow: 0 2px 4px rgba(0,0,0,0.35); transition: left .2s"></span></button></div>
+</div>
+
+<span class="hd">BALANCE AND MORE</span>
+<div class="plate">
+<div class="row" style="flex-direction: column; align-items: stretch; gap: 10px"><div style="display: flex; justify-content: space-between"><span style="font-size: 15px">Left/right balance</span><span class="mono" style="font-size: 11px; color: var(--f2)">{{ balLabel }}</span></div><div style="display: flex; align-items: center; gap: 10px"><span class="rs">L</span><input class="rng" type="range" min="0" max="32" value="{{ bal }}" onInput="{{ onBal }}" aria-label="Balance" aria-valuetext="{{ balLabel }}"><span class="rs">R</span></div><button class="mini" onClick="{{ centre }}" style="align-self: flex-start; cursor: pointer">Centre</button></div>
+<div class="row"><div class="rt">Noise control with one earbud<span class="rs">Keep ANC working when only one bud is in</span></div><button class="sw" role="switch" aria-checked="{{ tg.one.on }}" aria-label="Noise control with one earbud" onClick="{{ tg.one.flip }}" style="background: {{ tg.one.bg }}"><span style="position: absolute; top: 2px; left: {{ tg.one.x }}px; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(180deg,#FFFFFF,#D9DDE1); box-shadow: 0 2px 4px rgba(0,0,0,0.35); transition: left .2s"></span></button></div>
+<div class="row"><div class="rt">Game mode <span class="mono" style="font-size: 10px; color: var(--ir)">◆</span><span class="rs">Lower latency. iOS may not benefit.</span></div><button class="sw" role="switch" aria-checked="{{ tg.game.on }}" aria-label="Game mode" onClick="{{ tg.game.flip }}" style="background: {{ tg.game.bg }}"><span style="position: absolute; top: 2px; left: {{ tg.game.x }}px; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(180deg,#FFFFFF,#D9DDE1); box-shadow: 0 2px 4px rgba(0,0,0,0.35); transition: left .2s"></span></button></div>
+<div class="row" style="opacity: 0.55"><div class="rt">360 Audio <span class="mono" style="font-size: 10px; color: var(--f2)">⊘ UNAVAILABLE</span><span class="rs">Needs head tracking on a Galaxy phone; not available on iPhone.</span></div></div>
+</div>
+<span class="mono" style="font-size: 10px; color: var(--f3); padding: 0 6px; line-height: 1.6">◌ Settings on this screen are set by Auralis and can’t be read back from the earbuds.</span>
+</div></div></div>
+
+<div class="phone"><div class="scr sd"><div class="scroll" style="gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px"><span style="font-size: 15px; color: var(--ac)">‹ Sound</span><span style="font-size: 17px; font-weight: 600">Custom EQ</span><button onClick="{{ save }}" style="border: 0; background: transparent; color: var(--ac); font: 600 15px -apple-system, Inter, sans-serif; cursor: pointer; min-height: 44px">Save</button></div>
+<input class="inp" value="{{ name }}" onInput="{{ onName }}" maxlength="24" aria-label="Preset name">
+<div style="display: flex; gap: 8px; align-items: center">
+<div role="group" aria-label="Compare" style="display: flex; background: var(--rail); border-radius: 12px; padding: 3px; box-shadow: inset 0 1px 3px var(--sh)"><sc-for list="{{ abOpts }}" as="o" hint-placeholder-count="2"><button class="mini" onClick="{{ o.pick }}" style="cursor: pointer; min-width: 52px; {{ o.st }}">{{ o.l }}</button></sc-for></div>
+<span class="rs" style="flex: 1">{{ abNote }}</span>
+</div>
+<div class="plate" style="padding: 12px 8px 6px">
+<svg width="100%" height="220" viewBox="0 0 354 220" style="display: block; touch-action: none; cursor: ns-resize" role="group" aria-label="Equalizer curve, 9 bands. Use the band buttons below to adjust precisely." onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerLeave="{{ pUp }}">
+<sc-for list="{{ grid }}" as="g" hint-placeholder-count="5"><line x1="10" x2="344" y1="{{ g.y }}" y2="{{ g.y }}" stroke="var(--ln)" stroke-dasharray="{{ g.dash }}"></line><text x="344" y="{{ g.ty }}" font-size="9" text-anchor="end" fill="var(--f3)" font-family="JetBrains Mono, monospace">{{ g.l }}</text></sc-for>
+<path d="{{ refPath }}" fill="none" stroke="var(--f3)" stroke-width="1.5" stroke-dasharray="4 4"></path>
+<path d="{{ fillPath }}" fill="var(--ac)" opacity="0.08"></path>
+<path d="{{ curPath }}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round"></path>
+<sc-for list="{{ pts }}" as="p" hint-placeholder-count="9"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" fill="{{ p.fill }}" stroke="var(--ac)" stroke-width="2"></circle></sc-for>
+</svg>
+<div style="display: flex"><sc-for list="{{ bands }}" as="b" hint-placeholder-count="9"><button class="band" onClick="{{ b.pick }}" aria-label="{{ b.aria }}" style="cursor: pointer; {{ b.st }}"><span class="mono" style="font-size: 11px; font-weight: 500">{{ b.v }}</span><span style="font-size: 9px">{{ b.f }}</span></button></sc-for></div>
+</div>
+<div class="plate" style="padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+<button class="mini" onClick="{{ dec }}" aria-label="Decrease gain" style="cursor: pointer; width: 44px; height: 44px; font-size: 20px">−</button>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center"><span class="mono" style="font-size: 22px; font-variant-numeric: tabular-nums">{{ selGain }} dB</span><span class="rs">{{ selFreq }} · range −10 to +10</span></div>
+<button class="mini" onClick="{{ inc }}" aria-label="Increase gain" style="cursor: pointer; width: 44px; height: 44px; font-size: 20px">+</button>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button class="mini" onClick="{{ reset }}" style="cursor: pointer">Reset</button>
+<button class="mini" onClick="{{ dup }}" style="cursor: pointer">Duplicate</button>
+<button class="mini" onClick="{{ toggleIO }}" style="cursor: pointer">Import / Export</button>
+<button class="mini" disabled="{{ true }}" title="Gated until the custom slot mapping is resolved">Apply to earbuds</button>
+</div>
+<sc-if value="{{ io }}" hint-placeholder-val="{{ false }}">
+<div class="plate" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span class="rs">Export code (copy to share)</span>
+<span class="mono" style="font-size: 11px; word-break: break-all; background: var(--rail); border-radius: 10px; padding: 10px; user-select: all">{{ code }}</span>
+<span class="rs">Import</span>
+<input class="inp mono" style="font-size: 12px" value="{{ importText }}" onInput="{{ onImport }}" placeholder="AURALIS-EQ1:Name:+3,+2,0,…" aria-label="Import code">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="rs" style="color: {{ importColor }}">{{ importMsg }}</span><button class="mini" onClick="{{ doImport }}" style="cursor: pointer">Load</button></div>
+</div>
+</sc-if>
+<div style="border-radius: 14px; padding: 12px 14px; background: rgba(232,182,106,0.10); box-shadow: inset 0 0 0 1px rgba(232,182,106,0.35); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; color: var(--am)">Custom slot mapping unresolved for Buds4 Pro</span><span class="rs">Presets save in Auralis. Sending a custom curve to the earbuds stays off until the preset index is confirmed on hardware.</span></div>
+<span class="mono" style="font-size: 10px; color: var(--f3); line-height: 1.6; padding: 0 4px">GAIN SETTINGS, NOT MEASURED RESPONSE · {{ toast }}</span>
+</div></div></div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+<div style="background: #16191C; border-radius: 22px; padding: 22px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 15px; font-weight: 600">What the curve means</span><span style="font-size: 13px; line-height: 1.55; color: #B4BCC3">It’s the gain Auralis would ask for at each of the nine bands (63 Hz to 16 kHz, −10 to +10). It isn’t what reaches your ear: the drivers, fit and the earbuds’ own tuning all change that. The label says so on screen.</span></div>
+<div style="background: #16191C; border-radius: 22px; padding: 22px; box-shadow: inset 0 0 0 1px #E8B66A; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 15px; font-weight: 600; color: #E8B66A">The preset index conflict stays open</span><span style="font-size: 13px; line-height: 1.55; color: #B4BCC3">The repo assumes preset 6 selects the custom curve (0x86), with the bands sent by 0x89. That hasn’t been confirmed for Buds4 Pro, and the sources disagree. So Save keeps the preset in Auralis, and “Apply to earbuds” is gated. Samsung presets 0–5 are sent normally.</span></div>
+<div style="background: #16191C; border-radius: 22px; padding: 22px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 15px; font-weight: 600">A/B</span><span style="font-size: 13px; line-height: 1.55; color: #B4BCC3">A is your edit; B is a reference preset, drawn dashed. Switching compares curves on screen only. Once applying is ungated, A/B can also send each curve so you can listen to it.</span></div>
+<div style="background: #16191C; border-radius: 22px; padding: 22px; box-shadow: inset 0 0 0 1px #2B3036; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 15px; font-weight: 600">Commands referenced</span><span class="mono" style="font-size: 12px; line-height: 1.8; color: #9AA3AB">0x86 preset 0–5 (6 = custom, unconfirmed)<br>0x89 custom bands × 9, −10…+10<br>0x8F balance 0–32, centre 16<br>0x84 ambient level 0–4<br>0x7A voice detect</span><span style="font-size: 12px; line-height: 1.5; color: #7D858C">All are write-only, so everything here is “Set by Auralis” at best.</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+  h() {
+    const F = ['63', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
+    const SAM = [
+      { id: 'normal', name: 'Normal', g: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { id: 'bass', name: 'Bass boost', g: [5, 4, 3, 1, 0, 0, 0, 0, 0] },
+      { id: 'soft', name: 'Soft', g: [-1, -1, 0, 0, 0, -1, -2, -3, -3] },
+      { id: 'dynamic', name: 'Dynamic', g: [3, 2, 0, -1, -1, 0, 1, 2, 3] },
+      { id: 'clear', name: 'Clear', g: [-1, 0, 0, 1, 2, 3, 3, 2, 1] },
+      { id: 'treble', name: 'Treble boost', g: [0, 0, 0, 0, 0, 1, 2, 4, 5] }
+    ];
+    const clamp = (v) => Math.max(-10, Math.min(10, Math.round(v)));
+    const sgn = (v) => (v > 0 ? '+' : '') + v;
+    function smooth(p) {
+      let d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+      for (let i = 0; i < p.length - 1; i++) {
+        const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+        d += ' C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ' ' + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + ' ' + (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ' ' + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+      }
+      return d;
+    }
+    return { F, SAM, clamp, sgn, smooth };
+  }
+  constructor(p) {
+    super(p);
+    this.state = {
+      active: 'dynamic', customs: [{ id: 'c1', name: 'Late night', g: [-3, -2, -1, 0, 1, 1, 0, -2, -3] }, { id: 'c2', name: 'Podcast', g: [-4, -3, -1, 1, 3, 3, 2, 0, -1] }],
+      editId: 'c2', name: 'Podcast', g: [-4, -3, -1, 1, 3, 3, 2, 0, -1], sel: 4, ab: 'A', ref: 'normal', drag: false,
+      amb: 2, bal: 16, vdT: 10, tg: { calls: false, vd: true, siren: false, one: true, game: false },
+      io: false, importText: '', importMsg: 'Paste a code, then Load.', importOk: null, toast: 'UNSAVED CHANGES: NONE'
+    };
+  }
+  setBand(i, v) { const { clamp } = this.h(); const g = this.state.g.slice(); g[i] = clamp(v); this.setState({ g, sel: i, toast: 'UNSAVED CHANGES' }); }
+  fromPointer(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * 354, y = (e.clientY - r.top) / r.height * 220;
+    const i = Math.max(0, Math.min(8, Math.round((x - 24) / 38.25)));
+    return { i, v: (110 - y) / 9 };
+  }
+  load(p) { this.setState({ editId: p.id, name: p.name, g: p.g.slice(), toast: 'LOADED ' + p.name.toUpperCase() }); }
+  renderVals() {
+    const { F, SAM, sgn, smooth } = this.h();
+    const s = this.state;
+    const all = SAM.concat(s.customs);
+    const act = all.find((p) => p.id === s.active) || SAM[0];
+    const isCustomActive = s.customs.some((p) => p.id === s.active);
+    const X = (i) => 24 + i * 38.25, Y = (v) => 110 - v * 9;
+    const ref = (SAM.find((p) => p.id === s.ref) || SAM[0]).g;
+    const showB = s.ab === 'B';
+    const pts = s.g.map((v, i) => [X(i), Y(v)]);
+    const chipSt = (on) => on ? 'background: linear-gradient(180deg,#F4F6F7,#C2C8CE); color: #0C0D0F; box-shadow: 0 2px 6px rgba(0,0,0,0.4)' : 'background: var(--rail); color: var(--fg); box-shadow: inset 0 1px 2px var(--sh)';
+    const sw = (k) => ({ on: s.tg[k] ? 'true' : 'false', bg: s.tg[k] ? 'var(--ac)' : 'var(--rail)', x: s.tg[k] ? 22 : 2, flip: () => this.setState({ tg: { ...s.tg, [k]: !s.tg[k] } }) });
+    const code = 'AURALIS-EQ1:' + s.name.replace(/[:]/g, '') + ':' + s.g.map(sgn).join(',');
+    return {
+      activePath: smooth(act.g.map((v, i) => [10 + i * 38.75, 32 - v * 2.8])), activeName: act.name,
+      activeProv: isCustomActive ? '◌ SAVED IN AURALIS · NOT SENT' : '◌ SET BY AURALIS · 0x86',
+      samsung: SAM.map((p) => ({ name: p.name, st: chipSt(p.id === s.active), pick: () => this.setState({ active: p.id }) })),
+      customs: s.customs.map((p) => ({ name: p.name, st: chipSt(p.id === s.active), pick: () => { this.setState({ active: p.id }); this.load(p); } })),
+      newPreset: () => this.setState({ editId: null, name: 'Custom ' + (s.customs.length + 1), g: act.g.slice(), toast: 'NEW FROM ' + act.name.toUpperCase() }),
+      ambLabel: (s.amb + 1) + ' / 5',
+      ambSteps: [0, 1, 2, 3, 4].map((n) => ({ aria: 'Ambient level ' + (n + 1) + ' of 5', pick: () => this.setState({ amb: n }), st: n <= s.amb ? 'background: var(--am)' : 'background: var(--rail); box-shadow: inset 0 1px 2px var(--sh)' })),
+      tg: { calls: sw('calls'), vd: sw('vd'), siren: sw('siren'), one: sw('one'), game: sw('game') }, vdOn: s.tg.vd,
+      vdTimes: [5, 10, 15].map((t) => ({ l: t + ' s', pick: () => this.setState({ vdT: t }), st: t === s.vdT ? 'background: linear-gradient(180deg,#F4F6F7,#C2C8CE); color: #0C0D0F' : '' })),
+      bal: s.bal, balLabel: s.bal === 16 ? 'Centre · 16' : (s.bal < 16 ? 'Left +' + (16 - s.bal) : 'Right +' + (s.bal - 16)),
+      onBal: (e) => this.setState({ bal: +e.target.value }), centre: () => this.setState({ bal: 16 }),
+      name: s.name, onName: (e) => this.setState({ name: e.target.value.slice(0, 24), toast: 'UNSAVED CHANGES' }),
+      abOpts: [['A', 'A · Edit'], ['B', 'B · Ref']].map(([id, l]) => ({ l, pick: () => { if (id === 'B' && s.ab === 'B') { const k = SAM.findIndex((p) => p.id === s.ref); this.setState({ ref: SAM[(k + 1) % SAM.length].id }); } else this.setState({ ab: id }); }, st: s.ab === id ? 'background: linear-gradient(180deg,#F4F6F7,#C2C8CE); color: #0C0D0F' : 'background: transparent; box-shadow: none' })),
+      abNote: showB ? 'Reference: ' + (SAM.find((p) => p.id === s.ref) || SAM[0]).name + ' (dashed). Tap again to cycle.' : 'Editing A. B shows a reference curve.',
+      grid: [10, 5, 0, -5, -10].map((v) => ({ y: Y(v), ty: Y(v) - 3, l: sgn(v), dash: v === 0 ? '' : '2 4' })),
+      refPath: showB ? smooth(ref.map((v, i) => [X(i), Y(v)])) : '',
+      curPath: smooth(pts), fillPath: smooth(pts) + ' L' + X(8) + ' 110 L' + X(0) + ' 110 Z',
+      pts: pts.map((p, i) => ({ x: p[0], y: p[1], r: i === s.sel ? 8 : 6, fill: i === s.sel ? 'var(--ac)' : 'var(--bg)' })),
+      bands: s.g.map((v, i) => ({ v: sgn(v), f: F[i], aria: F[i] + ' hertz, ' + sgn(v) + ' decibels', pick: () => this.setState({ sel: i }), st: i === s.sel ? 'background: var(--rail); color: var(--fg)' : '' })),
+      pDown: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} const p = this.fromPointer(e); this.setState({ drag: true }); this.setBand(p.i, p.v); },
+      pMove: (e) => { if (!this.state.drag) return; const p = this.fromPointer(e); this.setBand(this.state.sel, p.v); },
+      pUp: () => { if (this.state.drag) this.setState({ drag: false }); },
+      selGain: sgn(s.g[s.sel]), selFreq: F[s.sel] + ' Hz',
+      dec: () => this.setBand(s.sel, s.g[s.sel] - 1), inc: () => this.setBand(s.sel, s.g[s.sel] + 1),
+      reset: () => this.setState({ g: [0, 0, 0, 0, 0, 0, 0, 0, 0], toast: 'RESET TO FLAT' }),
+      dup: () => { const id = 'c' + Date.now(); const n = (s.name + ' copy').slice(0, 24); this.setState({ customs: s.customs.concat({ id, name: n, g: s.g.slice() }), editId: id, name: n, active: id, toast: 'DUPLICATED' }); },
+      save: () => {
+        const nm = s.name.trim() || 'Untitled';
+        if (s.editId && s.customs.some((p) => p.id === s.editId)) this.setState({ customs: s.customs.map((p) => p.id === s.editId ? { ...p, name: nm, g: s.g.slice() } : p), active: s.editId, toast: 'SAVED IN AURALIS · NOT SENT' });
+        else { const id = 'c' + Date.now(); this.setState({ customs: s.customs.concat({ id, name: nm, g: s.g.slice() }), editId: id, active: id, toast: 'SAVED IN AURALIS · NOT SENT' }); }
+      },
+      io: s.io, toggleIO: () => this.setState({ io: !s.io }), code,
+      importText: s.importText, onImport: (e) => this.setState({ importText: e.target.value, importMsg: 'Paste a code, then Load.', importOk: null }),
+      importMsg: s.importMsg, importColor: s.importOk === false ? 'var(--er)' : (s.importOk ? 'var(--ac)' : 'var(--f2)'),
+      doImport: () => {
+        const m = /^AURALIS-EQ1:([^:]{1,24}):((?:[+-]?\d{1,2},){8}[+-]?\d{1,2})$/.exec(s.importText.trim());
+        const g = m ? m[2].split(',').map(Number) : null;
+        if (!g || g.some((v) => v < -10 || v > 10)) { this.setState({ importOk: false, importMsg: 'Not a valid Auralis EQ code. Nothing changed.' }); return; }
+        this.setState({ editId: null, name: m[1], g, importOk: true, importMsg: 'Loaded. Save to keep it.', toast: 'IMPORTED' });
+      },
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 2 — Aperture refinements</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5BD3E3}a:hover{color:#9BE6F0}
+.seg{border:0;cursor:pointer;font:500 14px Inter,sans-serif;padding:0 18px;border-radius:999px;min-height:44px}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+</style>
+</helmet>
+<div class="sf" style="width: 1440px; box-sizing: border-box; padding: 88px 112px 96px; background: #0E1012; color: #ECEEF0; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">GATE 2 · LOGO &amp; APP ICON · FOR APPROVAL</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 56px; letter-spacing: -0.02em; line-height: 1.05">Aperture, four refinements</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #B4BCC3">All four share one construction: concentric geometry on a 100-unit grid, a centre point at the optical (not the mathematical) centre, and round terminals. Each is checked from a 180 pt master down to the 29 pt Settings size. There is no text inside any icon.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+<div role="group" aria-label="Appearance" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button class="seg" onClick="{{ m.pick }}" style="min-width: 70px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+<div role="group" aria-label="View" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ views }}" as="m" hint-placeholder-count="3"><button class="seg" onClick="{{ m.pick }}" style="min-width: 70px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{ variants }}" as="v" hint-placeholder-count="4">
+<div style="background: #16191C; border-radius: 28px; padding: 28px 24px; display: flex; flex-direction: column; gap: 22px; {{ v.cardSt }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 22px; font-weight: 600">{{ v.letter }} · {{ v.name }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5BD3E3">{{ v.flag }}</span></div>
+
+<sc-if value="{{ showIcon }}" hint-placeholder-val="{{ true }}">
+<div style="height: 236px; display: flex; align-items: center; justify-content: center; border-radius: 20px; {{ wall }}">
+<div style="width: 176px; height: 176px; border-radius: 40px; display: flex; align-items: center; justify-content: center; {{ v.tile }}">
+<svg width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="dStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ dA }}"></stop><stop offset="0.5" stop-color="{{ dB }}"></stop><stop offset="1" stop-color="{{ dC }}"></stop></linearGradient><radialGradient id="dDot" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="{{ dotHi }}"></stop><stop offset="1" stop-color="{{ ac }}"></stop></radialGradient></defs><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="2"><path d="{{ p.d }}" fill="none" stroke="{{ p.stroke }}" stroke-width="{{ p.sw }}" stroke-linecap="round" opacity="{{ p.op }}"></path></sc-for><sc-if value="{{ v.sculpt }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="2"><path d="{{ p.d }}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" opacity="{{ hiOp }}" transform="translate(-0.9 -0.9)"></path></sc-for></sc-if><circle cx="{{ v.dx }}" cy="50" r="{{ v.dr }}" fill="{{ v.dotFill }}"></circle></svg>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showHome }}" hint-placeholder-val="{{ false }}">
+<div style="height: 236px; border-radius: 26px; padding: 22px 16px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; justify-items: center; align-content: start; {{ wall }}">
+<sc-for list="{{ ghostsA }}" as="g" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><div style="width: 50px; height: 50px; border-radius: 12px; {{ ghost }}"></div><div style="width: 30px; height: 6px; border-radius: 3px; {{ ghost }}"></div></div></sc-for>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><div style="width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); {{ v.tile }}"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="2"><path d="{{ p.d }}" fill="none" stroke="{{ p.stroke }}" stroke-width="{{ p.swS }}" stroke-linecap="round" opacity="{{ p.op }}"></path></sc-for><circle cx="{{ v.dx }}" cy="50" r="{{ v.dr }}" fill="{{ v.dotFill }}"></circle></svg></div><span style="font-size: 10px; font-weight: 500; {{ label }}">Auralis</span></div>
+<sc-for list="{{ ghostsB }}" as="g" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><div style="width: 50px; height: 50px; border-radius: 12px; {{ ghost }}"></div><div style="width: 30px; height: 6px; border-radius: 3px; {{ ghost }}"></div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ showLockup }}" hint-placeholder-val="{{ false }}">
+<div style="height: 236px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; {{ plate }}">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="2"><path d="{{ p.d }}" fill="none" stroke="{{ inkMark }}" stroke-width="{{ p.sw }}" stroke-linecap="round" opacity="{{ p.op }}"></path></sc-for><circle cx="{{ v.dx }}" cy="50" r="{{ v.dr }}" fill="{{ ac }}"></circle></svg><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: 0.02em; {{ inkText }}">auralis</span></div>
+<span style="font-size: 12px; {{ inkSub }}">Companion for Galaxy Buds4 Pro</span>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 16px 12px 12px; border-radius: 16px; {{ wall }}">
+<sc-for list="{{ v.smalls }}" as="s" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="display: flex; align-items: center; justify-content: center; {{ s.box }}; {{ v.tile }}"><svg width="{{ s.g }}" height="{{ s.g }}" viewBox="0 0 100 100" aria-hidden="true"><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="2"><path d="{{ p.d }}" fill="none" stroke="{{ p.stroke }}" stroke-width="{{ s.swOf }}" stroke-linecap="round" opacity="{{ p.op }}"></path></sc-for><circle cx="{{ v.dx }}" cy="50" r="{{ s.dot }}" fill="{{ v.dotFill }}"></circle></svg></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; {{ label }}">{{ s.k }}</span></div></sc-for>
+</div>
+
+<span style="font-size: 14px; line-height: 1.55; color: #B4BCC3">{{ v.why }}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #9AA3AB">{{ v.score }}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #2B3036; padding-top: 28px; font-size: 15px; line-height: 1.55; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">My pick: A, finished as D.</b> Precision has the clearest silhouette at 29 pt. In the 1024 px masters it can take on D’s machined material, falling back to flat ink below 60 pt and in Tinted. This is the strongest pairing, but it’s your decision.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">What changed from v1.</b> The arcs are now concentric, not offset; the openings mirror at 100°; the dot moves 0.5 units left for optical balance; the stroke is 7.5 units, so it renders at least 2 px at 29 pt.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">After approval.</b> I’ll prepare SVG master artwork on a 1024 grid, the iOS 18+ light, dark and tinted 1024 px PNG masters, and the mark and wordmark as vector PDF. None of this is finalised until you choose.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'dark', view: 'icon' }; }
+  renderVals() {
+    const { mode, view } = this.state;
+    const T = {
+      light: { tile: 'background: linear-gradient(160deg,#FAFBFB,#D3D8DD); box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,0.08)', fg: '#16191C', ac: '#0A7F8F', wall: 'background: linear-gradient(170deg,#E3E6E9,#C5CBD0)', ghost: 'background: rgba(22,25,28,0.10)', label: 'color: #16191C', plate: 'background: #ECEEF0', ink: '#16191C', sub: 'color: #5C656D', dA: '#5A6068', dB: '#16191C', dC: '#3A3F45', hi: '0.55', dotHi: '#7FD7E2' },
+      dark: { tile: 'background: linear-gradient(160deg,#2C3136,#0D0F11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(0,0,0,0.5)', fg: '#ECEEF0', ac: '#5BD3E3', wall: 'background: linear-gradient(170deg,#1B1F23,#06070A)', ghost: 'background: rgba(236,238,240,0.08)', label: 'color: #ECEEF0', plate: 'background: #0A0B0D; box-shadow: inset 0 0 0 1px #2B3036', ink: '#ECEEF0', sub: 'color: #9AA3AB', dA: '#FFFFFF', dB: '#AEB5BC', dC: '#E3E7EA', hi: '0.4', dotHi: '#D8F6FA' },
+      tinted: { tile: 'background: linear-gradient(160deg,#2A251E,#120F0C); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06)', fg: '#E6D3B3', ac: '#E6D3B3', wall: 'background: linear-gradient(170deg,#2A2219,#0F0C09)', ghost: 'background: rgba(230,211,179,0.12)', label: 'color: #E6D3B3', plate: 'background: #15110D; box-shadow: inset 0 0 0 1px #3A3127', ink: '#E6D3B3', sub: 'color: #B8A88D', dA: '#E6D3B3', dB: '#E6D3B3', dC: '#E6D3B3', hi: '0', dotHi: '#E6D3B3' }
+    }[mode];
+    const seg = (on) => on ? 'background: #ECEEF0; color: #0E1012' : 'background: transparent; color: #B4BCC3';
+    const P = (d, sw, op) => ({ d, sw, op: op == null ? 1 : op });
+    const precision = [P('M71.9 24 A34 34 0 1 0 71.9 76', 7.5), P('M37.8 35.4 A19 19 0 1 1 37.8 64.6', 7.5)];
+    const V = [
+      { letter: 'A', name: 'Aperture Precision', flag: 'RECOMMENDED', paths: precision, dr: 6.2, dx: 49.5,
+        why: 'The v1 idea, made exact. A large arc open to the right and a small arc open to the left wrap one point. It reads as an ear, a listener and a lowercase “a” all at once.', score: 'RECOGNITION ●●●● · DISTINCT ●●●○ · SMALL SIZE ●●●●' },
+      { letter: 'B', name: 'Acoustic Aperture', flag: '', paths: [P('M73.1 22.4 A36 36 0 1 0 73.1 77.6', 5.5), P('M59.2 24.6 A27 27 0 1 0 59.2 75.4', 2.5, 0.5), P('M39.1 37 A17 17 0 1 1 39.1 63', 7.5)], dr: 5.5, dx: 49.5,
+        why: 'A third, finer arc sits between the two like a reflection inside a chamber. The weights fall away from the centre (7.5 · 2.5 · 5.5) the way energy decays. It’s resonance without drawing a waveform.', score: 'RECOGNITION ●●●○ · DISTINCT ●●●● · SMALL SIZE ●●○○' },
+      { letter: 'C', name: 'Twin Aperture', flag: '', paths: [P('M36.8 25.4 A30 30 0 0 0 36.8 74.6', 8), P('M63.2 25.4 A30 30 0 0 1 63.2 74.6', 8)], dr: 6.5, dx: 50,
+        why: 'Two equal, opposed arcs, left and right, hold the listener between them. It’s the most symmetrical and the most literal about a pair. It loses some of the aperture’s asymmetry, so it’s calmer but less ownable.', score: 'RECOGNITION ●●●○ · DISTINCT ●●○○ · SMALL SIZE ●●●● ' },
+      { letter: 'D', name: 'Sculptural Aperture', flag: 'MATERIAL STUDY', paths: precision, dr: 6.4, dx: 49.5, sculpt: true,
+        why: 'Precision geometry as machined metal: a brushed stroke with a chamfer highlight, a polished cyan bead, and a tile with a milled edge. It’s a finish more than a new form, so it pairs with A.', score: 'RECOGNITION ●●●● · DISTINCT ●●●● · SMALL SIZE ●●●○' }
+    ];
+    const smallsOf = (v) => [{ k: '60', g: 46, box: 'width: 60px; height: 60px; border-radius: 13.5px', swOf: 8, dot: v.dr + 0.5 }, { k: '40 · SPOTLIGHT', g: 30, box: 'width: 40px; height: 40px; border-radius: 9px', swOf: 9, dot: v.dr + 1 }, { k: '29 · SETTINGS', g: 22, box: 'width: 29px; height: 29px; border-radius: 6.5px', swOf: 10, dot: v.dr + 1.5 }];
+    const sculptOn = mode !== 'tinted';
+    const variants = V.map((v, i) => ({
+      ...v, cardSt: i === 0 ? 'box-shadow: inset 0 0 0 1px #5BD3E3' : 'box-shadow: inset 0 0 0 1px #2B3036', tile: T.tile,
+      sculpt: !!v.sculpt && sculptOn,
+      paths: v.paths.map((p) => ({ ...p, stroke: v.sculpt && sculptOn ? 'url(#dStroke)' : T.fg, swS: p.sw + 1 })),
+      dotFill: v.sculpt && sculptOn ? 'url(#dDot)' : T.ac, smalls: smallsOf(v)
+    }));
+    return {
+      variants, modes: [['light', 'Light'], ['dark', 'Dark'], ['tinted', 'Tinted']].map(([id, label]) => ({ label, pick: () => this.setState({ mode: id }), st: seg(mode === id) })),
+      views: [['icon', 'Icon'], ['home', 'Home Screen'], ['lockup', 'With wordmark']].map(([id, label]) => ({ label, pick: () => this.setState({ view: id }), st: seg(view === id) })),
+      showIcon: view === 'icon', showHome: view === 'home', showLockup: view === 'lockup',
+      wall: T.wall, ghost: T.ghost, label: T.label, plate: T.plate, inkMark: T.ink, inkText: 'color: ' + T.ink, inkSub: T.sub, ac: T.ac,
+      dA: T.dA, dB: T.dB, dC: T.dC, hiOp: T.hi, dotHi: T.dotHi,
+      ghostsA: [1, 2, 3, 4, 5], ghostsB: [1, 2, 3, 4, 5, 6]
+    };
+  }
+}
+</script>
+</body>
+</html>

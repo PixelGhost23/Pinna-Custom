@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auralis — Gate 3 prototype (live sources)</title>
+<!--
+  Development viewer: reads the .dc.html files in ./src directly, so edits show on reload.
+  Browsers block file:// fetches, so serve this folder first, for example:
+    python3 -m http.server 8000      then open http://localhost:8000/
+  To open without a server, use standalone/auralis-prototype.html instead.
+-->
+<script src="runtime/vendor/react.production.min.js"></script>
+<script src="runtime/vendor/react-dom.production.min.js"></script>
+<script src="runtime/dc-lite.js"></script>
+</head>
+<body style="margin:0;background:#0E1012">
+<script>
+(async function () {
+  try {
+    const manifest = await (await fetch('src/manifest.json', { cache: 'no-store' })).json();
+    const files = {};
+    await Promise.all(manifest.files.map(async (f) => { files[f] = await (await fetch('src/' + f, { cache: 'no-store' })).text(); }));
+    window.__DC_FILES = files;
+    window.__DC_CANVAS = await (await fetch('src/canvas.json', { cache: 'no-store' })).json();
+    const s = document.createElement('script'); s.src = 'runtime/viewer.js'; document.body.appendChild(s);
+  } catch (e) {
+    document.body.innerHTML = '<p style="font:16px system-ui;color:#ECEEF0;padding:32px;max-width:640px">Could not load the sources (' + e.message + '). ' +
+      'Serve this folder over HTTP (for example <code>python3 -m http.server</code>) or open <a style="color:#5BD3E3" href="standalone/auralis-prototype.html">standalone/auralis-prototype.html</a>.</p>';
+  }
+})();
+</script>
+</body>
+</html>

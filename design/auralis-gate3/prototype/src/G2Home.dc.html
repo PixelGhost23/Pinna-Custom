@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 2 — Home compositions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.seg{border:0;cursor:pointer;font:500 13px Inter,sans-serif;padding:0 14px;border-radius:999px;min-height:40px}
+.sd{--bg:#0C0D0F;--bg2:#121417;--pl:#17191C;--pl2:#1D2024;--rail:#08090A;--ln:rgba(255,255,255,0.07);--hl:rgba(255,255,255,0.07);--fg:#ECEEF0;--f2:#9AA3AB;--f3:#6B747C;--ac:#5BD3E3;--am:#E8B66A;--ir:#B3A8FF;--er:#FF8A7A;--sh:rgba(0,0,0,0.55);--tab:rgba(18,20,23,0.88)}
+.sl{--bg:#E8EAEC;--bg2:#F4F5F6;--pl:#F7F8F9;--pl2:#EDEFF1;--rail:#D5D9DD;--ln:rgba(0,0,0,0.07);--hl:rgba(255,255,255,0.9);--fg:#121417;--f2:#5C656D;--f3:#7D858C;--ac:#0A7F8F;--am:#8F5400;--ir:#5B4BD1;--er:#B3261E;--sh:rgba(40,50,60,0.18);--tab:rgba(244,245,246,0.9)}
+.phone{width:410px;height:864px;border-radius:64px;padding:10px;box-sizing:border-box;background:linear-gradient(160deg,#3A3F45,#16191C);box-shadow:0 30px 60px rgba(0,0,0,0.45)}
+.scr{width:390px;height:844px;border-radius:54px;overflow:hidden;position:relative;background:var(--bg);color:var(--fg);display:flex;flex-direction:column}
+.plate{background:linear-gradient(180deg,var(--pl),var(--pl2));box-shadow:inset 0 1px 0 var(--hl),0 1px 2px var(--sh);border-radius:22px}
+.rail{position:relative;display:flex;background:var(--rail);border-radius:16px;padding:4px;box-shadow:inset 0 2px 5px var(--sh)}
+.slot{flex:1;border:0;background:transparent;cursor:pointer;min-height:44px;font:500 13px -apple-system,Inter,sans-serif;position:relative;z-index:1;transition:color .25s}
+.puck{position:absolute;top:4px;bottom:4px;border-radius:12px;background:linear-gradient(180deg,#F4F6F7,#C2C8CE);box-shadow:inset 0 1px 0 #FFFFFF,0 2px 8px rgba(0,0,0,0.35);transition:left .32s cubic-bezier(.3,.7,.2,1)}
+.bar{border-radius:3px;background:var(--ac);transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.step{flex:1;height:22px;border:0;border-radius:6px;cursor:pointer}
+.key{flex:1;border:0;cursor:pointer;border-radius:14px;min-height:64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:10px;font:500 12px -apple-system,Inter,sans-serif;transition:background .3s,color .3s}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.vol{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--rail);outline-offset:6px}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#F4F6F7,#C2C8CE);box-shadow:0 1px 4px rgba(0,0,0,0.4);cursor:pointer}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:500}
+@keyframes pl{0%,100%{opacity:.4}50%{opacity:1}}.pulse{animation:pl 1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.puck,.bar,.key{transition:none}.pulse{animation:none}}
+</style>
+</helmet>
+<div class="sf" style="width: 1440px; box-sizing: border-box; padding: 72px 64px 72px; background: #0E1012; color: #ECEEF0; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #5BD3E3">GATE 2 · SCULPTURAL PRECISION · HOME</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 44px; letter-spacing: -0.02em">Three Home compositions</h1>
+<span style="font-size: 15px; line-height: 1.5; color: #B4BCC3">Same data, same tokens, same controls. Everything is interactive and shared: change the mode on one phone and all three follow.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end">
+<div role="group" aria-label="Device state" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ devs }}" as="m" hint-placeholder-count="4"><button class="seg" onClick="{{ m.pick }}" style="min-width: 60px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+<div style="display: flex; gap: 8px">
+<div role="group" aria-label="Appearance" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ themes }}" as="m" hint-placeholder-count="2"><button class="seg" onClick="{{ m.pick }}" style="min-width: 56px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+<div role="group" aria-label="Finish" style="display: flex; gap: 4px; background: #16191C; border: 1px solid #2B3036; border-radius: 999px; padding: 4px"><sc-for list="{{ finishes }}" as="m" hint-placeholder-count="2"><button class="seg" onClick="{{ m.pick }}" style="min-width: 56px; {{ m.st }}">{{ m.label }}</button></sc-for></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; justify-content: space-between">
+
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: center">
+<div class="phone"><div class="scr {{ th }}">
+<div style="flex: 1; overflow: hidden; padding: 58px 18px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px"><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Buds4 Pro</span><span class="mono" style="font-size: 11px; color: {{ conn.color }}">{{ conn.label }}</span></div>
+<div class="plate" style="padding: 18px 12px 14px; display: flex; flex-direction: column; gap: 10px; {{ dim }}">
+<div style="display: flex; justify-content: space-around; align-items: flex-end; height: 150px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Bud" side="L" finish="{{ finish }}" w="66" hint-size="66,116"></dc-import></div>
+<div style="padding-bottom: 8px"><dc-import name="Case" view="front" finish="{{ finish }}" buds="{{ true }}" w="130" hint-size="130,73"></dc-import></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Bud" side="R" finish="{{ finish }}" w="66" hint-size="66,116"></dc-import></div>
+</div>
+<div style="height: 1px; background: var(--ln)"></div>
+<div style="display: flex; justify-content: space-around">
+<sc-for list="{{ batt }}" as="b" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 80px"><span style="font-size: 24px; font-weight: 300; font-variant-numeric: tabular-nums; color: {{ b.color }}">{{ b.v }}<span style="font-size: 13px; color: var(--f2)">%</span></span><span style="font-size: 11px; color: var(--f2)">{{ b.k }}</span></div></sc-for>
+</div>
+<span class="mono" style="text-align: center; font-size: 10px; color: var(--f3)">{{ prov.batt }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; padding: 0 4px"><span style="font-size: 13px; font-weight: 600; color: var(--f2)">NOISE CONTROL</span><span class="mono {{ modePulse }}" style="font-size: 10px; color: var(--f3)">{{ prov.mode }}</span></div>
+<div class="rail" role="radiogroup" aria-label="Noise control"><div class="puck" style="width: calc((100% - 8px) / 4); left: calc(4px + (100% - 8px) / 4 * {{ idx }})"></div><sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="slot" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="color: {{ o.ink }}">{{ o.short }}</button></sc-for></div>
+<sc-if value="{{ hasAmb }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 10px; padding: 4px 4px 0"><span style="font-size: 12px; color: var(--f2); width: 64px">Ambient</span><div style="flex: 1; display: flex; gap: 4px"><sc-for list="{{ ambSteps }}" as="s" hint-placeholder-count="5"><button class="step" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="height: 16px; {{ s.st }}"></button></sc-for></div></div></sc-if>
+</div>
+<div class="plate" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; {{ dimVol }}">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 500">Earbud volume</span><span class="mono" style="font-size: 11px; color: var(--f2)">{{ volPct }} · {{ prov.vol }}</span></div>
+<input class="vol" type="range" min="0" max="255" value="{{ vol }}" onInput="{{ onVol }}" aria-label="Earbud volume" style="accent-color: var(--ac)">
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="4"><div class="plate" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; border-radius: 18px"><span style="font-size: 11px; color: var(--f2)">{{ q.k }}</span><span style="font-size: 15px; font-weight: 500">{{ q.v }}</span></div></sc-for>
+</div>
+</div>
+<div style="height: 84px; flex: none; display: flex; padding: 8px 8px 0; background: var(--tab); border-top: 1px solid var(--ln)"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><div class="tab" style="color: {{ t.c }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg>{{ t.l }}</div></sc-for></div>
+</div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 400px; text-align: center"><span style="font-size: 17px; font-weight: 600">1 · Hardware Showcase</span><span style="font-size: 13px; line-height: 1.45; color: #9AA3AB">The product sits on a lit plinth with a reading under each piece. Mode, volume and four quick facts fit without scrolling. It’s the most product-proud option.</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: center">
+<div class="phone"><div class="scr {{ th }}">
+<div style="flex: 1; overflow: hidden; padding: 58px 18px 0; display: flex; flex-direction: column; gap: 16px">
+<div class="plate" style="padding: 10px 14px; display: flex; align-items: center; gap: 10px; border-radius: 18px; {{ dim }}">
+<div style="display: flex; align-items: flex-end; gap: 2px"><dc-import name="Bud" side="L" finish="{{ finish }}" w="22" hint-size="22,39"></dc-import><dc-import name="Bud" side="R" finish="{{ finish }}" w="22" hint-size="22,39"></dc-import></div>
+<div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Buds4 Pro</span><span class="mono" style="font-size: 10px; color: {{ conn.color }}">{{ conn.label }}</span></div>
+<sc-for list="{{ batt }}" as="b" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; align-items: center; min-width: 34px"><span style="font-size: 15px; font-variant-numeric: tabular-nums; color: {{ b.color }}">{{ b.v }}</span><span style="font-size: 10px; color: var(--f2)">{{ b.s }}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 4px 0"><span class="mono {{ modePulse }}" style="font-size: 10px; color: var(--f3)">{{ prov.mode }}</span><span style="font-size: 30px; font-weight: 300; letter-spacing: -0.01em">{{ cur.name }}</span><span style="font-size: 14px; line-height: 1.45; color: var(--f2); min-height: 40px">{{ cur.desc }}</span></div>
+<div aria-hidden="true" style="height: 120px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-radius: 22px; background: var(--rail); box-shadow: inset 0 2px 6px var(--sh)">
+<sc-for list="{{ field }}" as="b" hint-placeholder-count="24"><span class="bar" style="width: 5px; height: {{ b.h }}px; opacity: {{ b.o }}"></span></sc-for>
+</div>
+<div class="rail" role="radiogroup" aria-label="Noise control" style="padding: 5px; border-radius: 18px"><div class="puck" style="top: 5px; bottom: 5px; border-radius: 14px; width: calc((100% - 10px) / 4); left: calc(5px + (100% - 10px) / 4 * {{ idx }})"></div><sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="slot" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 52px; font-size: 14px; color: {{ o.ink }}">{{ o.short }}</button></sc-for></div>
+<div style="min-height: 52px; display: flex; flex-direction: column; justify-content: center; padding: 0 4px">
+<sc-if value="{{ hasAmb }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><span style="font-size: 13px; color: var(--f2)">Ambient level</span><span class="mono" style="font-size: 11px; color: var(--f2)">{{ ambLabel }}</span></div><div style="display: flex; gap: 5px"><sc-for list="{{ ambSteps }}" as="s" hint-placeholder-count="5"><button class="step" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="cursor: pointer; {{ s.st }}"></button></sc-for></div></div></sc-if>
+<sc-if value="{{ noAmb }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--f3)">{{ ctxEmpty }}</span></sc-if>
+</div>
+<div class="plate" style="padding: 14px 16px; display: flex; align-items: center; gap: 14px; {{ dimVol }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4h-4zM17 9a4 4 0 0 1 0 6"></path></svg>
+<input class="vol" type="range" min="0" max="255" value="{{ vol }}" onInput="{{ onVol }}" aria-label="Earbud volume">
+<span class="mono" style="font-size: 11px; color: var(--f2); min-width: 34px; text-align: right">{{ volPct }}</span>
+</div>
+</div>
+<div style="height: 84px; flex: none; display: flex; padding: 8px 8px 0; background: var(--tab); border-top: 1px solid var(--ln)"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><div class="tab" style="color: {{ t.c }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg>{{ t.l }}</div></sc-for></div>
+</div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 400px; text-align: center"><span style="font-size: 17px; font-weight: 600">2 · Listening First</span><span style="font-size: 13px; line-height: 1.45; color: #9AA3AB">The mode is the hero, with a calm, illustrative field and a large rail. Battery and product stay visible in a compact strip. It’s the calmest option, with the least density.</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: center">
+<div class="phone"><div class="scr {{ th }}">
+<div style="flex: 1; overflow: hidden; padding: 58px 18px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px"><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Buds4 Pro</span><span class="mono" style="font-size: 11px; color: {{ conn.color }}">{{ conn.label }}</span></div>
+<div class="plate" style="padding: 14px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; {{ dim }}">
+<sc-for list="{{ battH }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="height: 70px; display: flex; align-items: flex-end">
+<sc-if value="{{ b.isL }}" hint-placeholder-val="{{ true }}"><dc-import name="Bud" side="L" finish="{{ finish }}" w="38" hint-size="38,67"></dc-import></sc-if>
+<sc-if value="{{ b.isC }}" hint-placeholder-val="{{ false }}"><div style="padding-bottom: 6px"><dc-import name="Case" view="front" finish="{{ finish }}" buds="{{ true }}" w="84" hint-size="84,47"></dc-import></div></sc-if>
+<sc-if value="{{ b.isR }}" hint-placeholder-val="{{ false }}"><dc-import name="Bud" side="R" finish="{{ finish }}" w="38" hint-size="38,67"></dc-import></sc-if>
+</div>
+<div style="width: 64px; height: 4px; border-radius: 2px; background: var(--rail); overflow: hidden"><div style="height: 100%; width: {{ b.v }}%; background: {{ b.color }}"></div></div>
+<span style="font-size: 17px; font-variant-numeric: tabular-nums; color: {{ b.color }}">{{ b.v }}%</span>
+</div>
+</sc-for>
+</div>
+<span class="mono" style="text-align: center; font-size: 10px; color: var(--f3); margin-top: -6px">{{ prov.batt }}</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; padding: 0 4px"><span style="font-size: 13px; font-weight: 600; color: var(--f2)">NOISE CONTROL</span><span class="mono {{ modePulse }}" style="font-size: 10px; color: var(--f3)">{{ prov.mode }}</span></div>
+<div role="radiogroup" aria-label="Noise control" style="display: flex; gap: 6px"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="key" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="cursor: pointer; {{ o.keySt }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{ o.icon }}"></path></svg><span>{{ o.short }}</span></button></sc-for></div>
+<div style="border-radius: 16px; padding: 10px 14px; min-height: 26px; display: flex; align-items: center; gap: 10px; transition: background .3s; {{ cur.plate }}">
+<sc-if value="{{ hasAmb }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: var(--f2); width: 56px">Ambient</span><div style="flex: 1; display: flex; gap: 4px"><sc-for list="{{ ambSteps }}" as="s" hint-placeholder-count="5"><button class="step" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="height: 14px; {{ s.st }}"></button></sc-for></div></sc-if>
+<sc-if value="{{ noAmb }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--f2)">{{ cur.desc }}</span></sc-if>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="plate" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-radius: 18px"><div style="display: flex; justify-content: space-between"><span style="font-size: 11px; color: var(--f2)">Equalizer</span><span class="mono" style="font-size: 10px; color: var(--f3)">◌</span></div><svg width="100%" height="40" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="20" x2="140" y2="20" stroke="var(--ln)"></line><path d="M0 12 C20 12 30 14 46 19 S90 21 104 19 S130 11 140 9" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 15px; font-weight: 500">Dynamic</span></div>
+<div class="plate" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-radius: 18px; {{ dimVol }}"><div style="display: flex; justify-content: space-between"><span style="font-size: 11px; color: var(--f2)">Volume</span><span class="mono" style="font-size: 10px; color: var(--f3)">{{ prov.volShort }}</span></div><div style="height: 40px; display: flex; align-items: flex-end; gap: 3px"><sc-for list="{{ volBars }}" as="v" hint-placeholder-count="12"><span style="flex: 1; border-radius: 2px; height: {{ v.h }}px; background: {{ v.c }}"></span></sc-for></div><span style="font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums">{{ volPct }}</span></div>
+<button onClick="{{ toggleVd }}" class="plate" style="border: 0; cursor: pointer; text-align: left; color: var(--fg); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-radius: 18px; font: inherit"><div style="display: flex; justify-content: space-between; width: 100%"><span style="font-size: 11px; color: var(--f2)">Voice detect</span><span class="mono" style="font-size: 10px; color: var(--ir)">◆</span></div><span style="font-size: 15px; font-weight: 500">{{ vdLabel }}</span><span style="font-size: 11px; color: var(--f3)">Switches to Ambient when you speak</span></button>
+<div class="plate" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-radius: 18px"><div style="display: flex; justify-content: space-between"><span style="font-size: 11px; color: var(--f2)">Pinch and hold</span><span class="mono" style="font-size: 10px; color: var(--f3)">◌</span></div><span style="font-size: 15px; font-weight: 500">Noise control</span><span style="font-size: 11px; color: var(--f3)">Both buds · cycles ANC ⇄ Ambient</span></div>
+</div>
+</div>
+<div style="height: 84px; flex: none; display: flex; padding: 8px 8px 0; background: var(--tab); border-top: 1px solid var(--ln)"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><div class="tab" style="color: {{ t.c }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg>{{ t.l }}</div></sc-for></div>
+</div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 400px; text-align: center"><span style="font-size: 17px; font-weight: 600">3 · Precision Hybrid <span class="mono" style="font-size: 11px; color: #5BD3E3">RECOMMENDED</span></span><span style="font-size: 13px; line-height: 1.45; color: #9AA3AB">Compact hardware with readings, material keys with a contextual tray, and four instrument tiles that lead to Sound and Controls. It balances character, density and advanced access best.</span></div>
+</div>
+</div>
+
+<div style="display: flex; gap: 28px; padding: 18px 16px 0; border-top: 1px solid #23272C; font-size: 13px; color: #9AA3AB; flex-wrap: wrap">
+<span>● Live: battery (180F) and volume (1844) are read from the earbuds</span><span>◌ Set by Auralis: written, can’t be read back</span><span>○ Last known, with its age</span><span>◆ Experimental</span><span>Product art is illustrative and never reflects whether a bud is in an ear or the case.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'adaptive', dev: 'live', theme: 'dark', finish: 'graphite', amb: 2, vol: 168, vd: true, sending: false, queued: false }; }
+  setMode(m) {
+    if (m === this.state.mode) return;
+    if (this.state.dev === 'off') { this.setState({ mode: m, queued: true }); return; }
+    this.setState({ mode: m, sending: true, queued: false });
+    clearTimeout(this._t); this._t = setTimeout(() => this.setState({ sending: false }), this.state.dev === 'stale' ? 1600 : 700);
+  }
+  renderVals() {
+    const { mode, dev, theme, finish, amb, vol, vd, sending, queued } = this.state;
+    const dark = theme === 'dark';
+    const seg = (on) => on ? 'background: #ECEEF0; color: #0E1012' : 'background: transparent; color: #B4BCC3';
+    const D = { live: { L: 84, R: 81, C: 62 }, stale: { L: 84, R: 81, C: 62, age: '12 min' }, off: { L: 71, R: 69, C: 58, age: '2 h' }, low: { L: 12, R: 9, C: 31 } }[dev];
+    const off = dev === 'off';
+    const lowC = (v) => v <= 15 ? 'var(--er)' : (v <= 25 ? 'var(--am)' : 'var(--fg)');
+    const M = [
+      { id: 'off', short: 'Off', name: 'Off', desc: 'No processing. Passive seal only.', icon: 'M6 12h12', plate: 'background: var(--pl2)', keyOn: dark ? 'background: linear-gradient(180deg,#3A3F45,#2A2E33); color: #ECEEF0' : 'background: linear-gradient(180deg,#FFFFFF,#DADFE3); color: #121417' },
+      { id: 'ambient', short: 'Ambient', name: 'Ambient sound', desc: 'Outside sound passes through.', icon: 'M4 12c3-6 5-6 8 0s5 6 8 0', plate: dark ? 'background: linear-gradient(180deg,#2A241B,#1E1A15)' : 'background: linear-gradient(180deg,#F5EBDD,#EADCC6)', keyOn: 'background: linear-gradient(180deg,#F1E4CF,#C9B89C); color: #1A1611' },
+      { id: 'adaptive', short: 'Adaptive', name: 'Adaptive', desc: 'Balances cancellation and ambient sound to your surroundings.', icon: 'M4 12h4l2-5 4 10 2-5h4', plate: 'background: var(--pl2)', keyOn: 'background: linear-gradient(180deg,#F4F6F7,#C2C8CE); color: #0C0D0F' },
+      { id: 'anc', short: 'ANC', name: 'Noise cancelling', desc: 'Reduces steady outside noise.', icon: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M9 12h6', plate: dark ? 'background: linear-gradient(180deg,#13232A,#10191E)' : 'background: linear-gradient(180deg,#DDF0F3,#CBE6EA)', keyOn: 'background: linear-gradient(180deg,#9EE7F0,#4FB8C7); color: #06181B' }
+    ];
+    const idx = M.findIndex((m) => m.id === mode);
+    const cur = M[idx];
+    const opts = M.map((m, i) => ({ ...m, on: i === idx ? 'true' : 'false', pick: () => this.setMode(m.id), ink: i === idx ? '#0C0D0F' : 'var(--f2)',
+      keySt: i === idx ? m.keyOn + '; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 10px var(--sh)' : 'background: var(--rail); color: var(--f2); box-shadow: inset 0 1px 3px var(--sh)' }));
+    const field = Array.from({ length: 24 }, (_, i) => {
+      const w = Math.sin(i * 1.7) * 0.5 + Math.sin(i * 0.6 + 1) * 0.5;
+      const h = { off: 26 + w * 8, ambient: 50 + w * 40, adaptive: 30 + w * 20 + (i % 5 === 0 ? 16 : 0), anc: 6 + Math.abs(w) * 4 }[mode];
+      return { h: Math.max(4, Math.round(h)), o: { off: 0.25, ambient: 0.85, adaptive: 0.6, anc: 0.5 }[mode] };
+    });
+    const hasAmb = mode === 'ambient' || mode === 'adaptive';
+    const ambSteps = [0, 1, 2, 3, 4].map((n) => ({ aria: 'Ambient level ' + (n + 1) + ' of 5', pick: () => this.setState({ amb: n }),
+      st: n <= amb ? 'background: var(--am)' : 'background: var(--rail); box-shadow: inset 0 1px 2px var(--sh)' }));
+    const age = D.age ? ' · ' + D.age + ' ago' : '';
+    const prov = {
+      batt: off ? '○ Last known' + age : (dev === 'stale' ? '○ Last known' + age + ' · refreshing' : '● Live · Battery Service'),
+      mode: queued ? '◌ Queued · sends on reconnect' : (sending ? '◌ Sending…' : (off ? '○ Last set by Auralis' : '◌ Set by Auralis')),
+      vol: off ? '○ last known' : '● live', volShort: off ? '○' : '●'
+    };
+    const conn = { live: { label: '● CONNECTED', color: 'var(--ac)' }, stale: { label: '○ RECONNECTING', color: 'var(--am)' }, off: { label: '⊘ NOT CONNECTED', color: 'var(--f2)' }, low: { label: '● CONNECTED · LOW', color: 'var(--er)' } }[dev];
+    const batt = [{ k: 'Left', s: 'L', v: D.L }, { k: 'Case', s: 'Case', v: D.C }, { k: 'Right', s: 'R', v: D.R }].map((b) => ({ ...b, color: lowC(b.v) }));
+    const battH = [{ isL: true, v: D.L }, { isC: true, v: D.C }, { isR: true, v: D.R }].map((b) => ({ isL: !!b.isL, isC: !!b.isC, isR: !!b.isR, v: b.v, color: lowC(b.v) }));
+    const tabsDef = [['Home', 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'], ['Sound', 'M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4'], ['Controls', 'M9 3h6a3 3 0 0 1 3 3v6a6 6 0 0 1 -12 0v-6a3 3 0 0 1 3 -3zM12 7v4'], ['Battery', 'M4 8h13a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-13a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1zM21 11v2M6 11v2M9 11v2'], ['Settings', 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4']];
+    const tabs = tabsDef.map(([l, d], i) => ({ l, d, c: i === 0 ? 'var(--ac)' : 'var(--f3)' }));
+    const pct = Math.round(vol / 255 * 100);
+    return {
+      th: dark ? 'sd' : 'sl', finish, idx, cur, opts, field, hasAmb, noAmb: !hasAmb, ambSteps, ambLabel: (amb + 1) + ' / 5',
+      ctxEmpty: mode === 'anc' ? 'ANC strength ◆ appears here when the capability check passes.' : 'Off has no extra settings.',
+      prov, conn, batt, battH, tabs, vol, volPct: pct + '%', onVol: (e) => this.setState({ vol: +e.target.value }),
+      volBars: Array.from({ length: 12 }, (_, i) => ({ h: 8 + i * 2.6, c: (i + 0.5) / 12 <= vol / 255 ? 'var(--ac)' : 'var(--rail)' })),
+      vdLabel: vd ? 'On · 10 s' : 'Off', toggleVd: () => this.setState({ vd: !vd }),
+      modePulse: sending ? 'pulse' : '',
+      dim: off ? 'opacity: 0.6' : 'opacity: 1', dimVol: off ? 'opacity: 0.45; pointer-events: none' : 'opacity: 1',
+      quick: [{ k: 'Equalizer', v: 'Dynamic' }, { k: 'Voice detect ◆', v: vd ? 'On · 10 s' : 'Off' }, { k: 'Pinch and hold', v: 'Noise control' }, { k: 'Find my earbuds', v: off ? 'Unavailable' : 'Ready' }],
+      devs: [['live', 'Live'], ['stale', 'Stale'], ['off', 'Disconnected'], ['low', 'Low']].map(([id, label]) => ({ label, pick: () => this.setState({ dev: id, queued: false }), st: seg(dev === id) })),
+      themes: [['dark', 'Dark'], ['light', 'Light']].map(([id, label]) => ({ label, pick: () => this.setState({ theme: id }), st: seg(theme === id) })),
+      finishes: [['graphite', 'Graphite'], ['silver', 'Silver']].map(([id, label]) => ({ label, pick: () => this.setState({ finish: id }), st: seg(finish === id) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

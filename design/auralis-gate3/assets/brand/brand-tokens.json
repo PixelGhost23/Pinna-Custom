@@ -1,0 +1,64 @@
+{
+  "geometry": {
+    "grid": 100,
+    "centre": [
+      50.0,
+      50.0
+    ],
+    "outerRadius": 34.0,
+    "innerRadius": 19.0,
+    "openingDegrees": 100.0,
+    "outerOpensTo": "right",
+    "innerOpensTo": "left",
+    "stroke": 7.5,
+    "caps": "round",
+    "bead": {
+      "cx": 49.5,
+      "cy": 50.0,
+      "r": 6.2
+    },
+    "visibleBounds": {
+      "x": 12.25,
+      "y": 12.25,
+      "w": 63.355,
+      "h": 75.5
+    },
+    "appIcon": {
+      "canvas": 1024,
+      "pxPerUnit": 8.0,
+      "opticalOffsetX": 12
+    }
+  },
+  "lockup": {
+    "gap": 22.5,
+    "lHeight": 42.0,
+    "baseline": 71.0,
+    "font": "Inter Tight Regular, outlined, tracking +10",
+    "aspectRatio": 3.2454
+  },
+  "clearSpace": 15.0,
+  "minimumSize": {
+    "symbolHeightPx": 16,
+    "symbolHeightMm": 5,
+    "lockupHeightPx": 24,
+    "lockupHeightMm": 7
+  },
+  "colour": {
+    "graphite900": "#121417",
+    "graphite700": "#2C3136",
+    "graphite500": "#5C656D",
+    "aluminium50": "#F4F6F7",
+    "aluminium200": "#E8EAEC",
+    "aluminium400": "#C2C8CE",
+    "ink": "#ECEEF0",
+    "cyan": "#5BD3E3",
+    "cyanDeep": "#087482"
+  },
+  "contrast": {
+    "Graphite 900 on Aluminium 200": 15.3,
+    "Ink on Graphite 900": 15.86,
+    "Signal Cyan on Graphite 900": 10.43,
+    "Cyan Deep on Aluminium 50": 5.06,
+    "Signal Cyan on Aluminium 50": 1.63
+  }
+}

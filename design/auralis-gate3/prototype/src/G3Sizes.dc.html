@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gate 3 — iPhone sizes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.g3w{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box;padding:72px 64px 96px;display:flex;flex-direction:column;gap:48px;background:#0E1012;color:#ECEEF0}
+.g3row{display:flex;align-items:flex-end;gap:48px}
+.g3cell{display:flex;flex-direction:column;gap:12px}
+.g3cap{display:flex;align-items:baseline;gap:10px;padding:0 8px;font-size:17px;font-weight:600}
+.g3cap span{font-size:15px;font-weight:400;color:#9AA3AB}
+.g3rules{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g3rule{background:#16181B;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.g3rule b{font-size:17px;font-weight:600}
+.g3rule p{margin:0;font-size:15px;line-height:1.5;color:#9AA3AB}
+</style>
+</helmet>
+<div class="g3w" style="width: 1504px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px 28px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<span style="font-size: 15px; font-weight: 600; color: #5BD3E3">Gate 3 · Auralis · Responsive</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.025em">Modern iPhone sizes</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #9AA3AB; max-width: 1100px">375 pt (iPhone 13 mini class and SE-width layouts), 393 pt (iPhone 16 and 17, the design size) and 440 pt (Pro Max). The same source at each width. Text keeps its size; spacing, the hardware plate and the chart grow with the width.</p>
+</div>
+<div class="g3rules">
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="6"><div class="g3rule"><b>{{ r.t }}</b><p>{{ r.d }}</p></div></sc-for>
+</div>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 0 8px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">{{ row.title }}</div>
+<div class="g3row">
+<sc-for list="{{ row.items }}" as="it" hint-placeholder-count="3">
+<div class="g3cell">
+<div class="g3cap">{{ it.w }} pt<span>{{ it.device }}</span></div>
+<dc-import name="App" screen="{{ row.screen }}" theme="{{ row.theme }}" size="{{ it.w }}" chrome="{{ false }}" still="{{ true }}" hint-size="{{ it.hint }}"></dc-import>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1504,"height":4040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [{ w: 375, device: 'compact', hint: '399,836' }, { w: 393, device: 'standard', hint: '417,876' }, { w: 440, device: 'Pro Max', hint: '464,980' }];
+    const rows = [
+      { title: 'Home · dark', screen: 'home', theme: 'dark' },
+      { title: 'Sound · light', screen: 'sound', theme: 'light' },
+      { title: 'Custom EQ · dark', screen: 'eqEditor', theme: 'dark' }
+    ].map((r) => Object.assign({ items: S }, r));
+    const rules = [
+      { t: 'Margins', d: '16 pt side margins at every width. Grouped lists use the system inset style, so they follow iOS automatically.' },
+      { t: 'Hardware plate', d: 'Three equal columns. The case art scales with the column width; the buds keep their height so the percentages never wrap.' },
+      { t: 'Tiles', d: 'Two columns at every width. At 375 pt the volume tile drops its secondary caption before anything truncates.' },
+      { t: 'Material Keys', d: 'Four keys always fit in one row. Labels are one word, so they never truncate at 375 pt.' },
+      { t: 'Dynamic Type', d: 'Body text uses text styles. Rows grow taller at large sizes; at accessibility sizes, tiles stack into one column and keys become a list.' },
+      { t: 'Landscape and iPad', d: 'Portrait only on iPhone, as today. iPad runs the iPhone layout; a split view is out of scope for this gate.' }
+    ];
+    return { rows, rules };
+  }
+}
+</script>
+</body>
+</html>

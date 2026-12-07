@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept C — Adaptive Atmosphere</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Inter+Tight:wght@200;300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5BD3E3}a:hover{color:#9BE6F0}
+.dk{--bg:#0B0E14;--fg:#F3F5F7;--f2:rgba(243,245,247,0.66);--gl:rgba(255,255,255,0.07);--gb:rgba(255,255,255,0.13);--s2:rgba(255,255,255,0.10);--ln:rgba(255,255,255,0.12);--ac:#8FE3EE;--am:#F2C27A;--ir:#C3B9FF;--er:#FF9A8A}
+.lt{--bg:#EEF1F4;--fg:#0F1722;--f2:rgba(15,23,34,0.66);--gl:rgba(255,255,255,0.55);--gb:rgba(255,255,255,0.85);--s2:rgba(15,23,34,0.07);--ln:rgba(15,23,34,0.10);--ac:#0A6E7C;--am:#8F5400;--ir:#5B4BD1;--er:#B3261E}
+.gl{background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);transition:background 1.4s ease}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.08);opacity:.85}}.br{animation:breathe 6s ease-in-out infinite;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}.pulse{animation:pulse 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.br,.pulse{animation:none}}
+.b{border:0;background:none;cursor:pointer;font:inherit;color:inherit;padding:0;text-align:left}
+.scr::-webkit-scrollbar{display:none}
+.pb{border:0;cursor:pointer;font:500 13px Inter,sans-serif;padding:0 14px;min-height:40px;border-radius:999px}
+</style>
+</helmet>
+<div style="width: 1240px; height: 1040px; box-sizing: border-box; padding: 48px 56px; background: #0B0C0E; font-family: Inter, system-ui, sans-serif; display: flex; gap: 64px; align-items: flex-start">
+
+<div style="width: 410px; height: 864px; flex: none; border-radius: 64px; background: linear-gradient(160deg,#3A3F45,#16191C); padding: 10px; box-sizing: border-box; box-shadow: 0 40px 80px rgba(0,0,0,0.5)">
+<div class="{{ theme }}" style="width: 390px; height: 844px; border-radius: 54px; overflow: hidden; position: relative; background: var(--bg); color: var(--fg)">
+<div class="blob" style="width: 460px; height: 460px; left: -120px; top: -140px; {{ blobA }}"></div>
+<div class="blob" style="width: 420px; height: 420px; right: -160px; top: 300px; {{ blobB }}"></div>
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 58px 20px 120px; display: flex; flex-direction: column; gap: 16px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 15px; font-weight: 500">Galaxy Buds4 Pro</span>
+<span class="gl" style="display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 12px; font-size: 12px"><span class="{{ battChip.cls }}" style="width: 7px; height: 7px; border-radius: 50%; {{ battChip.dot }}"></span>{{ connLabel }}</span>
+</div>
+<div style="position: relative; height: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<svg class="br" width="240" height="240" viewBox="0 0 240 240" aria-hidden="true" style="position: absolute; left: 50%; top: 15px; margin-left: -120px"><circle cx="120" cy="120" r="110" fill="none" style="stroke: var(--ac)" stroke-width="0.8" opacity="0.5"></circle><circle cx="120" cy="120" r="84" fill="none" style="stroke: var(--ac)" stroke-width="0.8" opacity="0.35"></circle><circle cx="120" cy="120" r="58" fill="none" style="stroke: var(--ac)" stroke-width="0.8" opacity="0.2"></circle></svg>
+<span style="position: relative; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 200; font-size: 72px; letter-spacing: -0.03em; line-height: 1">{{ heroWord }}</span>
+<span style="position: relative; font-size: 15px; color: var(--f2)">{{ heroSub }}</span>
+<span style="position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 6px; {{ modeChip.color }}"><span class="{{ modeChip.cls }}" style="width: 7px; height: 7px; border-radius: 50%; {{ modeChip.dot }}"></span>{{ modeChip.label }}</span>
+</div>
+<sc-if value="{{ isOff }}" hint-placeholder-val="{{ false }}"><div class="gl" style="border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex: 1; font-size: 13px; line-height: 1.45; color: var(--f2)">Your earbuds aren’t connected. Everything here is how they were 2 hours ago.</span><button class="b" onClick="{{ reconnect }}" style="font-size: 14px; font-weight: 600; color: var(--ac); min-height: 44px">Reconnect</button></div></sc-if>
+<sc-if value="{{ isLow }}" hint-placeholder-val="{{ false }}"><div class="gl" style="border-radius: 22px; padding: 14px 16px; font-size: 13px; line-height: 1.45; color: var(--am)">Running low: about 25 minutes left. The case can refill them almost once.</div></sc-if>
+<div role="group" aria-label="Noise control" class="gl" style="border-radius: 999px; padding: 5px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="4"><button class="b" onClick="{{ m.pick }}" style="min-height: 44px; border-radius: 999px; font-size: 13px; font-weight: 500; text-align: center; transition: background 0.4s; {{ m.segC }}">{{ m.short }}</button></sc-for>
+</div>
+<div class="gl" style="border-radius: 26px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between">
+<sc-for list="{{ rings }}" as="r" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; {{ dimStyle }}"><div style="position: relative; width: 64px; height: 64px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" style="stroke: var(--s2)" stroke-width="5"></circle><circle cx="32" cy="32" r="26" fill="none" style="{{ r.stroke }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ r.dash }}" transform="rotate(-90 32 32)"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums">{{ r.v }}</span></div><span style="font-size: 12px; color: var(--f2)">{{ r.k }}</span></div></sc-for>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 0 6px; margin-top: -6px; {{ battChip.color }}"><span style="width: 7px; height: 7px; border-radius: 50%; {{ battChip.dot }}"></span>Battery · {{ battChip.label }}</span>
+<div class="gl" style="border-radius: 26px; padding: 14px 18px; display: flex; align-items: center; gap: 12px">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" style="stroke: var(--f2)" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6"></path></svg>
+<input type="range" min="0" max="100" value="{{ vol }}" onChange="{{ setVol }}" aria-label="iPhone media volume" style="flex: 1; accent-color: var(--ac)">
+<span style="font-size: 11px; color: var(--f2)">iPhone</span>
+</div>
+<span style="font-size: 17px; font-weight: 600; padding: 6px 4px 0">Moments</span>
+<div class="scr" style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px">
+<sc-for list="{{ profiles }}" as="p" hint-placeholder-count="4"><button class="b gl" onClick="{{ p.pick }}" style="flex: none; width: 150px; min-height: 110px; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; {{ p.cardC }}"><span style="font-size: 17px; font-weight: 500">{{ p.label }}</span><span style="font-size: 12px; line-height: 1.4; color: var(--f2)">{{ p.desc }}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSound }}" hint-placeholder-val="{{ false }}">
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: -0.02em">Sound</span>
+<div class="gl" style="border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 600">Tone</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; {{ eqChip.color }}"><span style="width: 7px; height: 7px; border-radius: 50%; {{ eqChip.dot }}"></span>{{ eqChip.label }}</span></div>
+<svg width="312" height="100" viewBox="0 0 310 100" aria-hidden="true"><defs><linearGradient id="cfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--ac)" stop-opacity="0.45"></stop><stop offset="1" style="stop-color: var(--ac)" stop-opacity="0"></stop></linearGradient></defs><path d="{{ eqArea }}" fill="url(#cfill)"></path><polyline points="{{ eqPts }}" fill="none" style="stroke: var(--ac)" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ presets }}" as="p" hint-placeholder-count="6"><button class="b" onClick="{{ p.pick }}" style="border-radius: 16px; padding: 10px 12px; min-height: 44px; font-size: 13px; font-weight: 500; text-align: center; {{ p.chipC }}">{{ p.label }}</button></sc-for>
+</div>
+</div>
+<div class="gl" style="border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 17px; font-weight: 600">How much world</span><span style="font-size: 13px; color: var(--f2)">{{ ambWord }}</span></div>
+<input type="range" min="1" max="5" step="1" value="{{ amb }}" onChange="{{ setAmb }}" aria-label="Ambient level" style="accent-color: var(--ac)">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--f2)"><span>A little</span><span>A lot</span></div>
+</div>
+<sc-for list="{{ soundSecs }}" as="sec" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--f2); padding: 6px 6px 0">{{ sec.title }}</span>
+<div class="gl" style="border-radius: 26px; padding: 0 18px">
+<sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ln); {{ r.rowStyle }}"><div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 15px; font-weight: 500">{{ r.t }}</span><span style="font-size: 12.5px; line-height: 1.4; color: var(--f2)">{{ r.s }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; {{ r.chip.color }}"><span style="width: 7px; height: 7px; border-radius: 50%; {{ r.chip.dot }}"></span>{{ r.chip.label }}</span></div><sc-if value="{{ r.hasToggle }}" hint-placeholder-val="{{ true }}"><button class="b" role="switch" aria-checked="{{ r.on }}" aria-label="{{ r.t }}" onClick="{{ r.toggle }}" style="width: 51px; height: 31px; border-radius: 999px; position: relative; flex: none; transition: background 0.3s; {{ r.track }}"><span style="position: absolute; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: left 0.3s; {{ r.knob }}"></span></button></sc-if><sc-if value="{{ r.hasValue }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; flex: none; {{ r.valStyle }}">{{ r.value }}</span></sc-if></div></sc-for>
+</div>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ isControls }}" hint-placeholder-val="{{ false }}">
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: -0.02em">Touch</span>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div role="group" aria-label="Earbud" class="gl" style="border-radius: 999px; padding: 4px; display: flex; gap: 4px">
+<sc-for list="{{ buds }}" as="b" hint-placeholder-count="2"><button class="b" onClick="{{ b.pick }}" style="min-height: 40px; min-width: 96px; border-radius: 999px; font-size: 13px; font-weight: 500; text-align: center; {{ b.segC }}">{{ b.label }}</button></sc-for>
+</div>
+<div style="position: relative; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center">
+<svg class="br" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="100" cy="100" r="92" fill="none" style="stroke: var(--ac)" stroke-width="0.8" opacity="0.45"></circle><circle cx="100" cy="100" r="66" fill="none" style="stroke: var(--ac)" stroke-width="0.8" opacity="0.3"></circle></svg>
+<svg width="110" height="160" viewBox="0 0 70 100" aria-hidden="true" style="position: relative"><g transform="{{ budTilt }}"><rect x="27" y="36" width="16" height="58" rx="8" style="fill: var(--gl); stroke: var(--fg)" stroke-width="0.8"></rect><rect x="30" y="52" width="10" height="30" rx="5" style="fill: var(--ac)" opacity="0.55"></rect><circle cx="35" cy="28" r="22" style="fill: var(--gl); stroke: var(--fg)" stroke-width="0.8"></circle><circle cx="35" cy="28" r="9" style="fill: var(--s2)"></circle></g></svg>
+</div>
+<span style="font-size: 13px; color: var(--f2); text-align: center; max-width: 260px; line-height: 1.45">The glowing face of the stem listens for pinches and swipes.</span>
+</div>
+<sc-for list="{{ gestures }}" as="g" hint-placeholder-count="5"><div class="gl" style="border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; gap: 12px"><div style="width: 40px; height: 40px; border-radius: 50%; background: var(--s2); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">{{ g.n }}</div><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">{{ g.t }}</span><span style="font-size: 13px; color: var(--f2)">{{ g.v }}</span></div><sc-if value="{{ g.canChange }}" hint-placeholder-val="{{ false }}"><button class="b" onClick="{{ g.change }}" style="font-size: 14px; font-weight: 500; color: var(--ac); min-height: 44px">Change</button></sc-if></div></sc-for>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 0 6px; {{ devChip.color }}"><span style="width: 7px; height: 7px; border-radius: 50%; {{ devChip.dot }}"></span>Touch settings · {{ devChip.label }}</span>
+</sc-if>
+
+<sc-if value="{{ isBattery }}" hint-placeholder-val="{{ false }}">
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: -0.02em">Battery</span>
+<div class="gl" style="border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 6px; {{ dimStyle }}">
+<span style="font-size: 13px; color: var(--f2)">About</span>
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 200; font-size: 52px; letter-spacing: -0.02em; line-height: 1">{{ timeLeft }}</span>
+<span style="font-size: 13px; color: var(--f2)">of listening left in {{ heroSub }}</span>
+</div>
+<div class="gl" style="border-radius: 26px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between">
+<sc-for list="{{ rings }}" as="r" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; {{ dimStyle }}"><div style="position: relative; width: 64px; height: 64px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" style="stroke: var(--s2)" stroke-width="5"></circle><circle cx="32" cy="32" r="26" fill="none" style="{{ r.stroke }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ r.dash }}" transform="rotate(-90 32 32)"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500">{{ r.v }}</span></div><span style="font-size: 12px; color: var(--f2)">{{ r.k }}</span></div></sc-for>
+</div>
+<div class="gl" style="border-radius: 999px; padding: 10px 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; {{ battChip.color }}"><span class="{{ battChip.cls }}" style="width: 8px; height: 8px; border-radius: 50%; flex: none; {{ battChip.dot }}"></span><span style="flex: 1">{{ freshText }}</span></div>
+<div class="gl" style="border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 600">Today</span>
+<svg width="312" height="110" viewBox="0 0 310 130" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--ac)" stop-opacity="0.35"></stop><stop offset="1" style="stop-color: var(--ac)" stop-opacity="0"></stop></linearGradient></defs><path d="{{ histArea }}" fill="url(#hfill)"></path><polyline points="{{ histL }}" fill="none" style="stroke: var(--ac)" stroke-width="2"></polyline></svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--f2)"><span>Midnight</span><span>Morning</span><span>Noon</span><span>Now</span></div>
+</div>
+<sc-for list="{{ battSecs }}" as="sec" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--f2); padding: 6px 6px 0">{{ sec.title }}</span>
+<div class="gl" style="border-radius: 26px; padding: 0 18px">
+<sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ln)"><div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 15px; font-weight: 500">{{ r.t }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; {{ r.chip.color }}"><span style="width: 7px; height: 7px; border-radius: 50%; {{ r.chip.dot }}"></span>{{ r.chip.label }}</span></div><sc-if value="{{ r.hasToggle }}" hint-placeholder-val="{{ false }}"><button class="b" role="switch" aria-checked="{{ r.on }}" aria-label="{{ r.t }}" onClick="{{ r.toggle }}" style="width: 51px; height: 31px; border-radius: 999px; position: relative; flex: none; transition: background 0.3s; {{ r.track }}"><span style="position: absolute; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: left 0.3s; {{ r.knob }}"></span></button></sc-if><sc-if value="{{ r.hasValue }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; flex: none; {{ r.valStyle }}">{{ r.value }}</span></sc-if></div></sc-for>
+</div>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: -0.02em">Settings</span>
+<sc-for list="{{ setSecs }}" as="sec" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--f2); padding: 6px 6px 0">{{ sec.title }}</span>
+<div class="gl" style="border-radius: 26px; padding: 0 18px">
+<sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ln)"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 500; {{ r.tStyle }}">{{ r.t }}</span><span style="font-size: 12.5px; line-height: 1.4; color: var(--f2)">{{ r.s }}</span></div><sc-if value="{{ r.hasToggle }}" hint-placeholder-val="{{ false }}"><button class="b" role="switch" aria-checked="{{ r.on }}" aria-label="{{ r.t }}" onClick="{{ r.toggle }}" style="width: 51px; height: 31px; border-radius: 999px; position: relative; flex: none; transition: background 0.3s; {{ r.track }}"><span style="position: absolute; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: left 0.3s; {{ r.knob }}"></span></button></sc-if><sc-if value="{{ r.hasValue }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; flex: none; {{ r.valStyle }}">{{ r.value }}</span></sc-if></div></sc-for>
+</div>
+</div>
+</sc-for>
+<span style="font-size: 12px; line-height: 1.5; color: var(--f2); text-align: center; padding: 8px 12px">Auralis 2.0 · Independent app, not affiliated with Samsung.</span>
+</sc-if>
+</div>
+
+<nav aria-label="Tabs" class="gl" style="position: absolute; left: 20px; right: 20px; bottom: 26px; height: 62px; border-radius: 999px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button class="b" onClick="{{ t.pick }}" aria-label="{{ t.label }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; {{ t.tabC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg><span style="font-size: 9.5px; font-weight: 600; {{ t.lblC }}">{{ t.label }}</span></button></sc-for>
+</nav>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; color: #ECEEF0; display: flex; flex-direction: column; gap: 20px; padding-top: 0">
+<nav aria-label="Concepts" style="display: flex; gap: 8px">
+<a href="ConceptA.dc.html" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #2B3036; color: #B4BCC3; font-size: 13px; font-weight: 500; text-decoration: none">A · Industrial Precision</a>
+<a href="ConceptB.dc.html" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #2B3036; color: #B4BCC3; font-size: 13px; font-weight: 500; text-decoration: none">B · Acoustic Studio</a>
+<a href="ConceptC.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #ECEEF0; color: #0E1012; font-size: 13px; font-weight: 600; text-decoration: none">C · Adaptive Atmosphere</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #8FE3EE">CONCEPT C</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 300; font-size: 48px; letter-spacing: -0.02em; line-height: 1.05">Adaptive Atmosphere</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B4BCC3">The app feels like the sound you’re in. Each noise mode has its own atmosphere: night indigo for Quiet, teal mist for Aware, warm haze for Open. Glass surfaces float over it, and the hero is a single word. Fewer numbers, more feeling, with the honesty markers still there in plain language.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA3AB">SCREEN</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button class="pb" onClick="{{ t.pick }}" style="min-width: 60px; {{ t.panel }}">{{ t.label }}</button></sc-for></div>
+</div>
+<div style="display: flex; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA3AB">APPEARANCE</span>
+<div style="display: flex; gap: 6px"><sc-for list="{{ themes }}" as="t" hint-placeholder-count="2"><button class="pb" onClick="{{ t.pick }}" style="min-width: 60px; {{ t.panel }}">{{ t.label }}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA3AB">SIMULATE DEVICE STATE</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ devs }}" as="t" hint-placeholder-count="4"><button class="pb" onClick="{{ t.pick }}" style="min-width: 60px; {{ t.panel }}">{{ t.label }}</button></sc-for></div>
+</div>
+</div>
+
+<div style="border-top: 1px solid #2B3036; padding-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; font-size: 13px; line-height: 1.5; color: #B4BCC3">
+<span><b style="color: #ECEEF0; font-weight: 600">Try it.</b> Switch between Off, Ambient, Adaptive and ANC and watch the atmosphere shift over 1.4 s. Try it in light mode too: the same moods, as paper-light washes.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Plain-language truth.</b> “Everything here is how they were 2 hours ago.” Rings dim when stale, and the freshness pill says how the app knows.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Motion.</b> The rings breathe slowly and stop under Reduce Motion. In SwiftUI the backdrop is a MeshGradient behind .glassEffect / material cards.</span>
+<span><b style="color: #ECEEF0; font-weight: 600">Strengths / risks.</b> The most emotional and the most screenshot-worthy. But it’s weaker for power users, glass legibility needs care, and it risks the “wellness app” drift.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA3AB">PROVENANCE MARKERS (C uses plain language)</span>
+<div class="dk" style="display: flex; flex-wrap: wrap; gap: 8px 18px">
+<sc-for list="{{ legend }}" as="c" hint-placeholder-count="6"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; {{ c.color }}"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; {{ c.dot }}"></span>{{ c.label }}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'home', dark: true, dev: 'live', mode: 'adaptive', modeSt: 'confirmed', vol: 52, profile: 'everyday', preset: 'balanced', amb: 3, bud: 'L', hold: { L: 0, R: 1 }, thr: 20,
+      tog: { voice: true, boost: false, amp: false, one: true, swipe: true, lock: false, auto: true, live: true, caseAl: true, exp: false } };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  setMode(m) {
+    const d = this.state.dev; clearTimeout(this.t);
+    if (d === 'off') { this.setState({ mode: m, modeSt: 'queued' }); return; }
+    this.setState({ mode: m, modeSt: 'requested' });
+    this.t = setTimeout(() => this.setState({ modeSt: this.state.dev === 'stale' ? 'unconfirmed' : 'confirmed' }), d === 'stale' ? 1800 : 900);
+  }
+  setDev(d) { clearTimeout(this.t); this.setState({ dev: d, modeSt: (d === 'live' || d === 'low') ? 'confirmed' : 'last' }); }
+  chip(k, age) {
+    const M = { confirmed: ['Your earbuds confirmed this', 'solid', 'ac', 0], live: ['Live from your earbuds', 'solid', 'ac', 0], requested: ['Asking your earbuds…', 'ring', 'ac', 1], unconfirmed: ['Sent, but no reply yet', 'ring', 'f2', 0], queued: ['Will apply when they reconnect', 'ring', 'f2', 0], last: ['As of ' + (age || 'earlier') + ' ago', 'hollow', 'f2', 0], exp: ['Experimental', 'diamond', 'ir', 0], na: ['Not available on iPhone', 'slash', 'f2', 0], est: ['Estimated', 'hollow', 'f2', 0], system: ['Set by iPhone', 'hollow', 'f2', 0], app: ['Saved in Auralis', 'hollow', 'f2', 0] };
+    const [label, shape, col, pulse] = M[k]; const c = 'var(--' + col + ')';
+    const dot = shape === 'solid' ? 'background: ' + c : shape === 'ring' ? 'border: 2px solid ' + c + '; box-sizing: border-box' : shape === 'hollow' ? 'border: 1.5px solid ' + c + '; box-sizing: border-box' : shape === 'diamond' ? 'background: ' + c + '; transform: rotate(45deg) scale(0.85); border-radius: 1px' : 'border: 1.5px solid ' + c + '; box-sizing: border-box; background: linear-gradient(135deg, transparent 42%, ' + c + ' 42%, ' + c + ' 58%, transparent 58%)';
+    return { label, dot, color: 'color: ' + c, cls: pulse ? 'pulse' : '' };
+  }
+  renderVals() {
+    const s = this.state, dev = s.dev;
+    const D = { live: { L: 84, R: 81, C: 62, bp: 'live', age: '' }, stale: { L: 84, R: 81, C: 62, bp: 'last', age: '12 min' }, off: { L: 71, R: 69, C: 58, bp: 'last', age: '2 h' }, low: { L: 12, R: 9, C: 31, bp: 'live', age: '' } }[dev];
+    const ok = dev === 'live' || dev === 'low';
+    const devChip = ok ? this.chip('confirmed') : this.chip('last', D.age);
+    const pOn = 'background: #ECEEF0; color: #0E1012', pOff = 'background: transparent; color: #B4BCC3; box-shadow: inset 0 0 0 1px #2B3036';
+    const selC = 'background: var(--fg); color: var(--bg)', offC = 'color: var(--f2)';
+    const tg = (k) => () => this.setState({ tog: Object.assign({}, this.state.tog, { [k]: !this.state.tog[k] }) });
+    const row = (t, sub, chip, o) => { o = o || {}; const on = o.tog ? !!s.tog[o.tog] : false; return { t, s: sub, chip: chip || this.chip('app'), hasToggle: !!o.tog, on, toggle: o.tog ? tg(o.tog) : null, track: on ? 'background: var(--ac)' : 'background: var(--s2)', knob: on ? 'left: 22px' : 'left: 2px', hasValue: o.value != null, value: o.value, valStyle: o.danger ? 'color: var(--er)' : 'color: var(--f2)', tStyle: o.danger ? 'color: var(--er)' : '', rowStyle: o.dim ? 'opacity: 0.5' : '' }; };
+    const MODES = [{ id: 'off', short: 'Off', word: 'Natural.', sub: 'No processing' }, { id: 'ambient', short: 'Ambient', word: 'Open.', sub: 'Ambient sound' }, { id: 'adaptive', short: 'Adaptive', word: 'Aware.', sub: 'Adaptive' }, { id: 'anc', short: 'ANC', word: 'Quiet.', sub: 'Noise cancelling' }];
+    const cur = MODES.find((m) => m.id === s.mode);
+    const ATM = s.dark ? { off: ['#2B3036', '#1A1D21'], ambient: ['#8A5A3A', '#3E3A5C'], adaptive: ['#1F6F78', '#1E3550'], anc: ['#2A3A8C', '#1A1F4F'] } : { off: ['#D3D8DD', '#E4E7EA'], ambient: ['#F2CFAE', '#E2D6F0'], adaptive: ['#A9DDE2', '#C9DCEE'], anc: ['#B9C4F2', '#D6DBF5'] };
+    const atm = ATM[s.mode], op = s.dark ? '0.75' : '0.95';
+    const modes = MODES.map((m) => ({ ...m, pick: () => this.setMode(m.id), segC: s.mode === m.id ? selC : offC }));
+    const P = { balanced: [0, 0, 0, 0, 0, 0, 0, 0, 0], bass: [5, 4, 3, 1, 0, 0, 0, 0, 0], soft: [-1, -1, 0, 0, 0, -1, -2, -3, -3], dynamic: [3, 2, 0, -1, -1, 0, 1, 2, 3], clear: [-1, 0, 0, 1, 2, 3, 3, 2, 1], treble: [0, 0, 0, 0, 0, 1, 2, 4, 5] };
+    const vals = P[s.preset];
+    const xs = vals.map((v, i) => [8 + i * 36.75, 55 - v * 7]);
+    const eqPts = xs.map((p) => p[0].toFixed(1) + ',' + p[1]).join(' ');
+    const eqArea = 'M' + xs.map((p) => p[0].toFixed(1) + ',' + p[1]).join(' L') + ' L302,100 L8,100 Z';
+    const presets = [['balanced', 'Natural'], ['bass', 'Warm'], ['soft', 'Soft'], ['dynamic', 'Vivid'], ['clear', 'Voice'], ['treble', 'Bright']].map(([id, label]) => ({ label, pick: () => this.setState({ preset: id }), chipC: s.preset === id ? selC : 'background: var(--s2)' }));
+    const NAMES = { everyday: ['Everyday', 'adaptive', 'balanced', 'Aware, natural tone'], focus: ['Focus', 'anc', 'soft', 'Quiet, softened highs'], commute: ['Commute', 'anc', 'bass', 'Quiet, a warmer low end'], outdoors: ['Outdoors', 'ambient', 'clear', 'Open, clearer voices'] };
+    const profiles = Object.keys(NAMES).map((id) => ({ label: NAMES[id][0], desc: NAMES[id][3], pick: () => { this.setState({ profile: id, preset: NAMES[id][2] }); this.setMode(NAMES[id][1]); }, cardC: s.profile === id ? 'box-shadow: inset 0 0 0 1.5px var(--ac)' : '' }));
+    const C = 163.4, ring = (k, v) => ({ k, v, dash: (v / 100 * C).toFixed(1) + ' 200', stroke: 'stroke: ' + (v < 20 ? 'var(--am)' : 'var(--ac)') });
+    const LH = [100, 97, 93, 90, 90, 90, 86, 81, 76, 72, 100, 100, 96, 90, 84];
+    const lp = LH.map((v, i) => [4 + i * 21.6, 125 - v * 1.15]);
+    const TABS = [['home', 'Home', 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'], ['sound', 'Sound', 'M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4'], ['controls', 'Touch', 'M9 3h6a3 3 0 0 1 3 3v6a6 6 0 0 1 -12 0v-6a3 3 0 0 1 3 -3zM12 7v4'], ['battery', 'Battery', 'M4 8h13a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-13a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1zM21 11v2M6 11v2M9 11v2'], ['settings', 'Settings', 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4']];
+    const tabs = TABS.map(([id, label, d]) => ({ label, d, pick: () => this.setState({ tab: id }), tabC: s.tab === id ? 'color: var(--fg)' : 'color: var(--f2)', lblC: s.tab === id ? 'opacity: 1' : 'opacity: 0', panel: s.tab === id ? pOn : pOff }));
+    const HOLD = ['Switch noise mode', 'Voice assistant', 'Volume down', 'Nothing'];
+    const gestures = [{ n: '1', t: 'Pinch', v: 'Play or pause' }, { n: '2', t: 'Pinch twice', v: 'Next track, or answer a call' }, { n: '3', t: 'Pinch three times', v: 'Previous track' }, { n: '··', t: 'Pinch and hold', v: HOLD[s.hold[s.bud]], canChange: true, change: () => this.setState({ hold: Object.assign({}, s.hold, { [s.bud]: (s.hold[s.bud] + 1) % 4 }) }) }, { n: '↕', t: 'Swipe', v: s.tog.swipe ? 'Change volume' : 'Nothing', canChange: true, change: tg('swipe') }];
+    const AMBW = ['', 'A hint', 'Some', 'Balanced', 'Plenty', 'Everything'];
+    return {
+      theme: s.dark ? 'dk' : 'lt', isOff: dev === 'off', isLow: dev === 'low',
+      isHome: s.tab === 'home', isSound: s.tab === 'sound', isControls: s.tab === 'controls', isBattery: s.tab === 'battery', isSettings: s.tab === 'settings',
+      blobA: 'background: ' + atm[0] + '; opacity: ' + op, blobB: 'background: ' + atm[1] + '; opacity: ' + op,
+      connLabel: dev === 'off' ? 'Not connected' : dev === 'stale' ? 'Connected · quiet' : 'Connected',
+      heroWord: cur.word, heroSub: cur.sub, dimStyle: ok ? '' : 'opacity: 0.5',
+      battChip: this.chip(D.bp, D.age), modeChip: this.chip(s.modeSt, D.age), devChip,
+      eqChip: devChip, modes, presets, eqPts, eqArea, profiles,
+      rings: [ring('Left', D.L), ring('Case', D.C), ring('Right', D.R)],
+      vol: s.vol, setVol: (e) => this.setState({ vol: +e.target.value }), amb: s.amb, setAmb: (e) => this.setState({ amb: +e.target.value }), ambWord: AMBW[s.amb],
+      reconnect: () => this.setDev('live'),
+      timeLeft: dev === 'low' ? '25 min' : dev === 'off' ? '—' : '4 h 50 min',
+      freshText: dev === 'live' || dev === 'low' ? 'Live from your earbuds · updated just now' : dev === 'stale' ? 'No update for 12 min · open the case to refresh' : 'Last reading 2 h ago · reconnect to refresh',
+      histL: lp.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), histArea: 'M' + lp.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + ' L306.4,130 L4,130 Z',
+      soundSecs: [
+        { title: 'Intelligent', rows: [row('Voice detect', 'Opens up when you start talking.', devChip, { tog: 'voice' }), row('Conversation boost', 'Brings voices in front of you forward.', this.chip('exp'), { tog: 'boost' }), row('360 Audio', 'Needs a Galaxy phone.', this.chip('na'), { value: '—', dim: true })] },
+        { title: 'Hearing & accessibility', rows: [row('Ambient amplify', 'Extra gain for the outside world.', this.chip('exp'), { tog: 'amp' }), row('ANC with one earbud', 'Stay quiet with a single bud in.', devChip, { tog: 'one' })] }
+      ],
+      buds: [['L', 'Left'], ['R', 'Right']].map(([id, label]) => ({ label, pick: () => this.setState({ bud: id }), segC: s.bud === id ? selC : offC })),
+      budTilt: s.bud === 'L' ? 'rotate(-8 35 50)' : 'rotate(8 35 50)', gestures,
+      battSecs: [
+        { title: 'Insights', rows: [row('Noise cancelling uses', null, this.chip('est'), { value: '~14% an hour' }), row('Refills left in case', null, this.chip('est'), { value: dev === 'low' ? 'About 1' : 'About 2' })] },
+        { title: 'When it’s low', rows: [row('Show a Live Activity', null, this.chip('app'), { tog: 'live' }), row('Remind me about the case', null, this.chip('app'), { tog: 'caseAl' })] }
+      ],
+      setSecs: [
+        { title: 'Your earbuds', rows: [row('Galaxy Buds4 Pro', ok ? 'Connected' : (dev === 'off' ? 'Last seen 2 h ago' : 'Connected, waiting for an update'), null, { value: '' }), row('Reconnect automatically', null, null, { tog: 'auto' }), row('Forget these earbuds', null, null, { value: '', danger: true })] },
+        { title: 'Look & feel', rows: [row('Atmosphere follows noise mode', 'Colour shifts with what you hear', null, { tog: 'live' }), row('Widgets & Live Activities', null, null, { value: 'Set up' })] },
+        { title: 'Privacy', rows: [row('Nothing leaves this iPhone', 'No accounts, no analytics.', null, { value: '' })] },
+        { title: 'For the curious', rows: [row('Try experimental features', 'Marked ◆ wherever they appear', null, { tog: 'exp' }), row('Check my earbuds', 'A guided self-test', null, { value: 'Start' })] }
+      ],
+      themes: [['light', 'Light'], ['dark', 'Dark']].map(([id, label]) => ({ label, pick: () => this.setState({ dark: id === 'dark' }), panel: (id === 'dark') === s.dark ? pOn : pOff })),
+      devs: [['live', 'Live'], ['stale', 'Stale'], ['off', 'Disconnected'], ['low', 'Low battery']].map(([id, label]) => ({ label, pick: () => this.setDev(id), panel: dev === id ? pOn : pOff })),
+      legend: ['confirmed', 'requested', 'unconfirmed', 'exp', 'na', 'est'].map((k) => this.chip(k))
+    };
+  }
+}
+</script>
+</body>
+</html>

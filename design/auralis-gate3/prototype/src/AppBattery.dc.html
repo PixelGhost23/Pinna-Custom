@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auralis Battery screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display: contents">
+
+<sc-if value="{{ r.battery }}" hint-placeholder-val="{{ true }}">
+<div class="sc fade">
+<h1 class="lt">Battery</h1>
+<sc-if value="{{ cb.show }}" hint-placeholder-val="{{ false }}"><div class="grp row" role="status"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.warn }}" fill="none" stroke="var(--am)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg><span class="rl"><span style="font-size: 15px; font-weight: 600">{{ cb.title }}</span><span class="rs">Showing the last reading.</span></span></div></sc-if>
+
+<div class="plate" style="padding: 22px 12px 14px; display: flex; flex-direction: column; gap: 14px" role="group" aria-label="Battery levels">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" role="img" aria-label="{{ bL.a11y }}"><dc-import name="G3Bud" side="L" w="58" finish="{{ fin }}" hint-size="58px,97px"></dc-import><span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em; color: {{ bL.fg }}; font-variant-numeric: tabular-nums">{{ bL.num }}<span style="font-size: 17px; color: var(--f2)">{{ bL.pct }}</span></span><div class="bar" style="width: 70%; height: 6px; border-radius: 3px"><span style="width: {{ bL.w }}%; background: {{ bL.barColor }}"></span></div><span class="rs" style="font-size: 15px">{{ bL.sub }}</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" role="img" aria-label="{{ bCase.a11y }}"><dc-import name="G3Case" w="112" finish="{{ fin }}" dim="{{ caseDim }}" hint-size="112px,92px"></dc-import><span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em; color: {{ bCase.fg }}; font-variant-numeric: tabular-nums">{{ bCase.num }}<span style="font-size: 17px; color: var(--f2)">{{ bCase.pct }}</span></span><div class="bar" style="width: 70%; height: 6px; border-radius: 3px"><span style="width: {{ bCase.w }}%; background: {{ bCase.barColor }}"></span></div><span class="rs" style="font-size: 15px">{{ bCase.sub }}</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" role="img" aria-label="{{ bR.a11y }}"><dc-import name="G3Bud" side="R" w="58" finish="{{ fin }}" hint-size="58px,97px"></dc-import><span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em; color: {{ bR.fg }}; font-variant-numeric: tabular-nums">{{ bR.num }}<span style="font-size: 17px; color: var(--f2)">{{ bR.pct }}</span></span><div class="bar" style="width: 70%; height: 6px; border-radius: 3px"><span style="width: {{ bR.w }}%; background: {{ bR.barColor }}"></span></div><span class="rs" style="font-size: 15px">{{ bR.sub }}</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px 6px 0; box-shadow: inset 0 1px 0 var(--sep)"><span class="rs">{{ batCap }}</span><sc-if value="{{ dev }}" hint-placeholder-val="{{ false }}"><span class="tag">ADV 06 · 180F · fresh ≤ 120 s</span></sc-if></div>
+</div>
+
+<div class="grp">
+<div class="row"><span class="rl"><span>Listening time left</span><span class="rs">For the lower earbud, based on your last 7 days</span></span><span class="rv" style="color: var(--fg); font-weight: 600">{{ estTxt }}</span></div>
+<div class="row"><span class="rl"><span>Case</span><span class="rs">{{ bh.caseTxt }}</span></span></div>
+</div>
+
+<div class="sec">
+<div class="sh"><span>Last 24 hours</span><button class="lk" onClick="{{ goHistory }}">History</button></div>
+<button class="grp" onClick="{{ goHistory }}" style="border: 0; padding: 12px 12px 8px; cursor: pointer; display: block; width: 100%" aria-label="Battery history chart. Opens battery history.">
+<sc-if value="{{ hasHist }}" hint-placeholder-val="{{ true }}"><svg width="100%" height="96" viewBox="0 0 340 160" preserveAspectRatio="none" aria-hidden="true"><line x1="10" y1="85" x2="330" y2="85" stroke="var(--sep)"></line><line x1="10" y1="150" x2="330" y2="150" stroke="var(--sep)"></line><path d="{{ bh.area }}" fill="var(--ac)" opacity="0.10"></path><path d="{{ bh.L }}" fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ histEmpty }}" hint-placeholder-val="{{ false }}"><span class="rs" style="display: block; padding: 24px 4px; text-align: center; font-size: 15px">No history yet. It builds up while the earbuds are connected.</span></sc-if>
+</button>
+</div>
+
+<div class="sec">
+<div class="sh"><span>Alerts</span></div>
+<div class="grp">
+<div class="row"><span class="rl"><span>Low battery alert</span><span class="rs">When either earbud reaches 15%</span></span><button class="{{ sw.lowAlert.cls }}" onClick="{{ sw.lowAlert.flip }}" role="switch" aria-checked="{{ sw.lowAlert.aria }}" aria-label="Low battery alert"><span></span></button></div>
+<div class="row"><span class="rl"><span>Live Activity</span><span class="rs">Battery on the Lock Screen and in the Dynamic Island while connected</span></span><button class="{{ sw.liveAct.cls }}" onClick="{{ sw.liveAct.flip }}" role="switch" aria-checked="{{ sw.liveAct.aria }}" aria-label="Live Activity"><span></span></button></div>
+<button class="row" onClick="{{ goNotif }}"><span class="rl">Notification settings</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.chev }}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<span class="ft">Battery comes from the earbuds’ own broadcasts. The case reports only while it’s open nearby. Charging status isn’t available on iPhone.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.batteryHistory }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="seg" role="tablist" aria-label="Range"><sc-for list="{{ bh.ranges }}" as="t" hint-placeholder-count="2"><button class="{{ t.cls }}" onClick="{{ t.pick }}" role="tab">{{ t.name }}</button></sc-for></div>
+<sc-if value="{{ hasHist }}" hint-placeholder-val="{{ true }}">
+<div class="grp" style="padding: 14px 10px 10px">
+<svg width="100%" height="190" viewBox="0 0 340 172" role="img" aria-label="Battery levels over time for left, right and case">
+<line x1="10" y1="20" x2="330" y2="20" stroke="var(--sep)"></line><line x1="10" y1="85" x2="330" y2="85" stroke="var(--sep)"></line><line x1="10" y1="150" x2="330" y2="150" stroke="var(--sep)"></line>
+<text x="330" y="15" font-size="10" text-anchor="end" fill="var(--f3)" font-family="-apple-system, Inter, sans-serif">100%</text><text x="330" y="80" font-size="10" text-anchor="end" fill="var(--f3)" font-family="-apple-system, Inter, sans-serif">50%</text>
+<path d="{{ bh.C }}" fill="none" stroke="var(--f3)" stroke-width="1.5" stroke-dasharray="4 4"></path>
+<path d="{{ bh.R }}" fill="none" stroke="var(--fg)" stroke-width="1.6" opacity="0.7" stroke-linejoin="round"></path>
+<path d="{{ bh.L }}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linejoin="round"></path>
+<sc-for list="{{ bh.ticks }}" as="t" hint-placeholder-count="5"><text x="{{ t.x }}" y="168" font-size="11" text-anchor="{{ t.a }}" fill="var(--f2)" font-family="-apple-system, Inter, sans-serif">{{ t.t }}</text></sc-for>
+</svg>
+<div style="display: flex; gap: 16px; padding: 6px 6px 0; font-size: 13px; color: var(--f2)"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; border-radius: 2px; background: var(--ac)"></span>Left</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; border-radius: 2px; background: var(--fg); opacity: 0.7"></span>Right</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 0; border-top: 2px dashed var(--f3)"></span>Case</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="tile" style="cursor: default; min-height: 84px"><span class="tl">Average drain</span><span class="tv">{{ bh.drain }}</span></div>
+<div class="tile" style="cursor: default; min-height: 84px"><span class="tl">Listening sessions</span><span class="tv">{{ bh.sessions }}</span></div>
+<div class="tile" style="cursor: default; min-height: 84px"><span class="tl">Longest session</span><span class="tv">{{ bh.longest }}</span></div>
+<div class="tile" style="cursor: default; min-height: 84px"><span class="tl">Case charges</span><span class="tv">{{ bh.charges }}</span></div>
+</div>
+<div class="grp"><div class="row"><span class="rl"><span>Listening time left</span><span class="rs">At your usual drain</span></span><span class="rv" style="color: var(--fg); font-weight: 600">{{ estTxt }}</span></div></div>
+<span class="ft">Auralis keeps 14 days of readings on this iPhone. Gaps, when the earbuds were out of range, are drawn as straight lines.</span>
+</sc-if>
+<sc-if value="{{ histEmpty }}" hint-placeholder-val="{{ false }}">
+<div class="grp" style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.bat }}" fill="none" stroke="var(--f3)" stroke-width="1.5"></path></svg>
+<span style="font-size: 20px; font-weight: 700">No history yet</span>
+<span style="font-size: 15px; line-height: 21px; color: var(--f2)">Auralis records battery while your earbuds are connected. Check back after you’ve listened for a while.</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.notifications }}" hint-placeholder-val="{{ false }}">
+<div class="sc sub push">
+<div class="grp"><div class="row"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ic.bell }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span><span class="rl"><span>Notifications</span><span class="rs">Allowed in iOS Settings</span></span><span class="rv">Allowed</span></div></div>
+<div class="sec">
+<div class="sh"><span>Alerts</span></div>
+<div class="grp"><div class="row"><span class="rl"><span>Low battery</span><span class="rs">When either earbud reaches 15%. Once per charge.</span></span><button class="{{ sw.lowAlert.cls }}" onClick="{{ sw.lowAlert.flip }}" role="switch" aria-checked="{{ sw.lowAlert.aria }}" aria-label="Low battery alert"><span></span></button></div></div>
+</div>
+<div class="sec">
+<div class="sh"><span>Live Activity</span></div>
+<div class="grp"><div class="row"><span class="rl"><span>Show while connected</span><span class="rs">Lock Screen and Dynamic Island</span></span><button class="{{ sw.liveAct.cls }}" onClick="{{ sw.liveAct.flip }}" role="switch" aria-checked="{{ sw.liveAct.aria }}" aria-label="Live Activity"><span></span></button></div></div>
+<div style="border-radius: 24px; padding: 14px 16px; background: #1C1F23; color: #F2F4F5; display: flex; align-items: center; gap: 14px" aria-label="Live Activity preview">
+<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" style="border-radius: 9px; flex: none"><rect width="100" height="100" fill="#2A2F34"></rect><g transform="translate(18 18) scale(0.64)"><path d="M71.855 23.954 A34 34 0 1 0 71.855 76.046" fill="none" stroke="#E9ECEE" stroke-width="7.5" stroke-linecap="round"></path><path d="M37.787 35.445 A19 19 0 1 1 37.787 64.555" fill="none" stroke="#E9ECEE" stroke-width="7.5" stroke-linecap="round"></path><circle cx="49.5" cy="50" r="6.2" fill="#5BD3E3"></circle></g></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #A2AAB1">Buds4 Pro · {{ nmLong }}</span>
+<div style="display: flex; gap: 14px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums"><span>L {{ bL.num }}%</span><span>R {{ bR.num }}%</span><span style="color: #A2AAB1">Case {{ bCase.num }}</span></div></div>
+</div>
+<span class="ft">Preview. The Live Activity updates while Auralis receives battery broadcasts and ends when the earbuds disconnect.</span>
+</div>
+<span class="ft">All notifications are created on this iPhone. Auralis has no server and sends nothing off your phone.</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  renderVals() { return this.props.a || {}; }
+}
+</script>
+</body>
+</html>
