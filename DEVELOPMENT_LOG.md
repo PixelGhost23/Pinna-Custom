@@ -155,3 +155,28 @@ Branch `claude/phase4-buds4pro-features` from the checkpoint `66bf8dd`. Not merg
 - **Not done:** any hardware test, any Xcode build by Claude, a visual redesign (only the plan
   in PHASE_4_ROADMAP.md §4), widget freshness, App Intents for profiles.
 
+## 2026-12-07 — Session 4: Gate 4, Auralis native implementation
+
+Branch `claude/auralis-native-implementation` from `design/auralis-gate3` @ `b7c1515`, which is
+the Phase 4 app @ `89eb094` plus the Gate 3 design package. A local tag `auralis-impl-start`
+marks the start. Nothing was merged, and no protected branch was touched.
+
+- **Approach.** A thin SwiftUI presentation layer in `Sources/UI/Auralis/` over the existing
+  controller and stores. `AuralisModel` forwards them. `AuralisCore.swift` holds the pure
+  display logic, which is unit-tested.
+- **Replaced views.** The Pinna views were deleted and their logic was ported unchanged to the new
+  screens: device picker, lab, diagnostics, history, profiles and presets.
+- **Untouched.** No file in `Sources/Protocol`, `Sources/Bluetooth`, the shared widget state,
+  intents or `Config/` changed (see AURALIS_FEATURE_PRESERVATION.md).
+- **Assets.** The SVG hardware art uses blur filters that asset catalogs can't render, so it was
+  rasterised to @2x/@3x PNG with headless Chromium. The noise glyphs stay as vector templates.
+- **Developer gating.** The hardware lab sits behind Developer Mode. Experimental and lab-only
+  tests also need *Allow unverified commands*, and each still asks before sending.
+- **Localisation.** New strings are not added to the 12 tables, because CI requires identical key
+  sets and there are no translations yet. They show in English.
+- **Verification.** No Swift toolchain in the cloud container: swift.org downloads and container
+  registries were blocked. Neither test binary was run locally; CI `Verify` on macOS 26 is the
+  only compiler. See AURALIS_IMPLEMENTATION_STATUS.md for its result.
+- **Not done.** Any hardware test, translations of the new strings, Liquid Glass (iOS 26)
+  styling and App Intents for profiles.
+

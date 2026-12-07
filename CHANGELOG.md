@@ -1,5 +1,31 @@
 # Changelog
 
+## Auralis — native redesign (branch `claude/auralis-native-implementation`, unreleased)
+
+Not tested on hardware. "Auralis" is a provisional name for an independent Galaxy Buds4 Pro
+companion based on Pinna (MIT, © 2026 ZASAonSK).
+
+- **New look and name.** The app is now called Auralis, with a new icon (light, dark and tinted)
+  and the Gate 3 "Sculptural Precision" design in light and dark mode.
+- **Five tabs:** Home, Sound, Controls, Battery and Settings. Each tab keeps its own place when
+  you switch.
+- **Home:** an earbud-and-case battery plate, noise-control keys, profiles and quick tiles. You
+  can reorder or hide sections in Settings › Appearance.
+- **Sound:** a 9-band EQ editor with a draggable curve. It sends only when you tap *Send this
+  curve*. Also presets with A/B comparison, import/export, profiles and ambient sound.
+- **Battery:** a history chart, listening-time estimates, low-battery alert and Live Activity
+  settings. Readings the earbuds haven't confirmed in 2 minutes still show as *Last known*.
+- **Settings:** Devices, Appearance, Notifications, Widgets & Shortcuts, Diagnostics, About and
+  Licences. *Developer Mode* reveals the hardware lab and the raw values.
+- **Honest status wording.** Changes show as *Sent* and *Set by Auralis*, because the earbuds
+  never confirm a setting over Bluetooth LE.
+- **Widgets and Control Center** are restyled and keep their existing kinds. Tapping a widget opens
+  the matching tab (`auralis://`).
+- **Nothing changed underneath.** Bluetooth, protocol, commands, saved data, bundle ID and App
+  Group are the same. Existing settings, profiles, presets and history carry over.
+- New text appears in English in every language for now. Existing translations are reused where
+  the wording matches.
+
 ## Pinna Custom — Phase 4 (branch `claude/phase4-buds4pro-features`, unreleased)
 
 Not tested on hardware. Items marked *Experimental* are new for Galaxy Buds4 Pro and unconfirmed.

@@ -20,11 +20,12 @@ see `LICENSE`, kept unchanged) aimed at **Samsung Galaxy Buds4 Pro (SM-R640)** o
 | Local build preparation (Phase 2) | Done — xcconfig identity, docs, verify CI |
 | Diagnostics + regression tests (Phase 3, part 1) | Implemented on the branch |
 | Battery fix for both earbuds (Phase 3, part 2) | **Implemented** on the branch from the developer's Buds4 Pro captures (experimental `06` decoder) — see [Phase 3 — implemented](#phase-3--implemented-session-2) |
-| Display name | *Pinna Custom* (bundle ID unchanged) |
+| Display name | *Pinna Custom* up to Phase 4; *Auralis* on the Gate 4 branch (bundle ID unchanged) |
 | Compiled with Xcode | **Developer-reported:** on the developer's Mac the Swift test binary passed, `xcodegen generate` succeeded and the app built and installed on the iPhone (Phase 3, `66bf8dd`). GitHub Actions `Verify` never got a runner for that commit |
 | Tested on iPhone + Buds4 Pro | **Developer-reported:** the battery compatibility fix works on SM-R640 (Phase 3). Not independently verified: the exact left/right mapping (offset 34 = left), association timing, phone-connected adoption — see below |
 | Recoverable checkpoint | Branch `claude/phase3-checkpoint` @ `66bf8dd` (pushed). Local tag `phase3/hardware-verified` (tag pushes are refused from the cloud session; push it from the Mac) |
 | Phase 4 | **Implemented, not tested on hardware** on `claude/phase4-buds4pro-features` (from `66bf8dd`, not merged) — see [Phase 4](#phase-4--implemented-session-3) and [PHASE_4_ROADMAP.md](PHASE_4_ROADMAP.md) |
+| Auralis (Gate 4) | **Native SwiftUI redesign on `claude/auralis-native-implementation`** (from `design/auralis-gate3` @ `b7c1515`, not merged). Display name *Auralis*, same bundle ID and data. See [AURALIS_IMPLEMENTATION_STATUS.md](AURALIS_IMPLEMENTATION_STATUS.md), [AURALIS_FEATURE_PRESERVATION.md](AURALIS_FEATURE_PRESERVATION.md) |
 
 ## Architecture
 
@@ -253,6 +254,20 @@ ambient, adaptive EQ/volume, ANC strength range, custom preset index 6 vs 7, and
 gestures. Run the lab session in PHASE_4_ROADMAP.md §2. The left/right battery mapping is still
 unverified. Nothing in Phase 4 has been compiled in Xcode by Claude; only the GitHub `Verify`
 workflow has built it.
+
+## Auralis — Gate 4 (session 4)
+
+The approved Gate 3 design implemented natively. Plan: [AURALIS_IMPLEMENTATION_PLAN.md](AURALIS_IMPLEMENTATION_PLAN.md).
+
+- **Code.** Screens live in `Sources/UI/Auralis/Screens`, components in `Design/`, and pure
+  display logic in `Core/AuralisCore.swift`, tested by `Tests/Auralis/main.swift`. Colour tokens
+  are in `Sources/Shared/AuralisTokens.swift` and shared with the widget.
+- **Entry points.** `PinnaApp` → `RootView`, which shows `OnboardingScreen` once (`pinna.onboarded`)
+  and then `AuralisTabView`. Deep links use `auralis://<tab>/<screen>`.
+- **Unchanged.** BLE, protocol, stores and identity: see
+  [AURALIS_FEATURE_PRESERVATION.md](AURALIS_FEATURE_PRESERVATION.md).
+- **Diagnostics** are now under **Settings → Diagnostics**. The hardware lab is under
+  **Settings → Developer Mode → Hardware lab**.
 
 ## How to capture diagnostics
 

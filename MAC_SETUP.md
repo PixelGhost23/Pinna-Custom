@@ -42,7 +42,7 @@ cd Pinna-Custom
 ```
 
 ```bash
-git checkout claude/busy-dijkstra-5pgz4p
+git checkout claude/auralis-native-implementation
 ```
 
 ## 4. Tell the build your Apple team
@@ -77,6 +77,14 @@ swiftc Sources/Protocol/*.swift Sources/App/Localization.swift Tests/main.swift 
 
 Expected last line: `Pinna protocol, model and advertisement tests passed`.
 
+The Auralis presentation tests (tokens, navigation, freshness, gating, saved data, assets):
+
+```bash
+swiftc Sources/Protocol/*.swift Sources/App/Localization.swift Sources/Shared/AuralisTokens.swift Sources/UI/Auralis/Core/*.swift Tests/Auralis/main.swift -o /tmp/auralis-tests && /tmp/auralis-tests
+```
+
+Expected last line: `Auralis presentation tests passed (… checks)`.
+
 ## 6. Generate and open the Xcode project
 
 ```bash
@@ -97,10 +105,13 @@ removes files. Your team setting survives because it lives in `Config/Local.xcco
 3. In Xcode select the **Pinna** scheme and your iPhone as the destination, then **Run** (⌘R).
 4. With a free Apple ID, the first launch is blocked until you trust the developer:
    **Settings → General → VPN & Device Management → (your Apple ID) → Trust**.
-5. Allow Bluetooth when Pinna asks.
+5. Allow Bluetooth when Auralis asks.
 
-The app installs as **Pinna** with bundle ID `io.github.pixelghost23.pinnacustom`, so it sits
-next to an upstream Pinna install without replacing it.
+On the `claude/auralis-native-implementation` branch the app installs as **Auralis** (the
+Xcode scheme and target are still called *Pinna*) with the same bundle ID
+`io.github.pixelghost23.pinnacustom`, so it replaces an earlier Pinna Custom build in place and
+keeps its settings, profiles, presets and battery history. It still sits next to an upstream
+Pinna install without replacing it.
 
 ### Command-line build check (no signing, no iPhone)
 
@@ -121,7 +132,7 @@ xcodebuild -project Pinna.xcodeproj -scheme Pinna -configuration Debug -destinat
 ## Capturing diagnostics for the Buds4 Pro battery work
 
 See [PROJECT_HANDOFF.md → How to capture diagnostics](PROJECT_HANDOFF.md#how-to-capture-diagnostics-for-p1p3).
-In short: **Device → Diagnostics → Log → Copy/Share** exports the log plus the raw Bluetooth
+In short: **Settings → Diagnostics → Share anonymized / Share** (Auralis; *Device → Diagnostics → Log* in Pinna) exports the log plus the raw Bluetooth
 JSON. Save each scenario to `docs/captures/<date>-<scenario>.txt` and commit it:
 
 ```bash
