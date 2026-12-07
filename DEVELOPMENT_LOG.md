@@ -64,3 +64,54 @@ Work done in a Claude Code cloud session (Linux, no Xcode, no iPhone, no earbuds
 1. Developer: build per MAC_SETUP.md, then capture scenarios A–D (PROJECT_HANDOFF.md).
 2. From the captures, decide P1 (accept the header variant with real-frame tests), P2 (second,
    battery-only GATT link) or P3 (map more `2904` roles).
+
+## 2026-12-07 — Session 2: Buds4 Pro `06` support (Phase 3)
+
+### Input
+
+Developer's hardware captures with 1.12.1 + diagnostics on SM-R640 (fw R640XXU0AZD2): 949
+Easy Setup advertisements, all rejected as `unverifiedHeaderVariant`, 941 complete 39-byte
+frames; GATT on the right earbud only (`180F#0` right = `64`, `180F#1` case = `45`); the
+broadcaster is a separate non-connectable peripheral and keeps sending without the control
+link. Full findings in [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md#phase-3--implemented-session-2).
+Raw captures were **not** committed; the test fixture is sanitized (synthetic token).
+
+### Done (commits on `claude/busy-dijkstra-5pgz4p`)
+
+| Commit | Change |
+| --- | --- |
+| `36bb527` | Experimental `06` decoder: allowlisted variant + Buds4 Pro colour ID + exact 39-byte layout |
+| `87aab90` | `BatteryMerge`: raw bytes per role/source, >100 = unavailable, fresh vs last-known (120 s) |
+| `52709dd` | `TokenAssociation`: learn a weak-signal token only with GATT corroboration or consistent evidence; ambiguous → nothing |
+| `981c301` | `EarbudIdentityPolicy`: adopt / candidate / ignore for the other earbud |
+| `9fef03a` | `DiagnosticsSanitizer` + full test sections |
+| `13bd5f2` | Controller: model-aware gate, association, per-role `setRaw`, `BatteryLevels.fresh` |
+| `32cde5d` | Controller: identity policy, phone-connected earbud as alternate (still one link) — separate from the battery fix |
+| `d72b8e8` | UI: *Share anonymized* (12 languages) |
+| `dba75cc` | Display name *Pinna Custom*, CI assertions |
+
+### Verification status
+
+| Check | Result |
+| --- | --- |
+| Swift tests in the session | **Not run** locally (no Swift toolchain; downloads blocked) |
+| GitHub Actions `Verify` on `dba75cc` | Queued when this was written — run [47860517469](https://github.com/PixelGhost23/Pinna-Custom/actions/runs/47860517469); the result is added in a follow-up entry |
+| Xcode build on the developer's Mac | Not yet |
+| iPhone + Buds4 Pro with this code | **Not yet** — checklist in PROJECT_HANDOFF.md, *Needs physical hardware* |
+
+### Decisions
+
+- `06` stays **experimental**: left = offset 34 is not yet confirmed by the left earbud's GATT.
+- Freshness is computed but not displayed, to keep the interface unchanged; the display keeps
+  last-known values as upstream does.
+- −75 dBm learning rule kept; weaker signals go through `TokenAssociation` instead.
+- No second simultaneous GATT link: the broadcast carries all three values, so there is no
+  evidence it is needed.
+- Display name changed to *Pinna Custom* as requested; bundle ID unchanged. Not merged to `main`.
+
+### Next
+
+1. Developer: build this branch, run the hardware checklist, capture with *Share anonymized*.
+2. If the left earbud's GATT matches offset 34 → drop the experimental label (decoder flag only).
+3. Decide whether to show freshness (e.g. dim stale values) — a UI change, needs approval.
+

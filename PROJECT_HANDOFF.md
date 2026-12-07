@@ -19,9 +19,10 @@ see `LICENSE`, kept unchanged) aimed at **Samsung Galaxy Buds4 Pro (SM-R640)** o
 | Repository audit (Phase 1) | Done — findings below |
 | Local build preparation (Phase 2) | Done — xcconfig identity, docs, verify CI |
 | Diagnostics + regression tests (Phase 3, part 1) | Implemented on the branch |
-| Battery fix for both earbuds (Phase 3, part 2) | **Proposed, not implemented** — waits for a diagnostics capture from real Buds4 Pro |
-| Compiled with Xcode | GitHub Actions `Verify` (macos-26, unsigned) **passed** on `850ffe4`. Not yet built/signed on the developer's Mac |
-| Tested on iPhone + Buds4 Pro | **Not yet** with this branch |
+| Battery fix for both earbuds (Phase 3, part 2) | **Implemented** on the branch from the developer's Buds4 Pro captures (experimental `06` decoder) — see [Phase 3 — implemented](#phase-3--implemented-session-2) |
+| Display name | *Pinna Custom* (bundle ID unchanged) |
+| Compiled with Xcode | GitHub Actions `Verify` (macos-26, unsigned) — result per commit in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md). Not yet built/signed on the developer's Mac |
+| Tested on iPhone + Buds4 Pro | **Not yet** with the Phase 3 code. Captures from 1.12.1 + diagnostics were used to build the fixtures |
 
 ## Architecture
 
@@ -34,11 +35,14 @@ Sources/
                AdvertisementDecoder  Samsung 0x0075 "Easy Setup" advertisement → case / a / b
                AdvertisementGate     accept/reject decision + reason (new)
                BLEDiagnostics        raw capture + JSON export (new)
-               BatteryMerge          per-role merge of advertisement and GATT values
+               BatteryMerge          per-role, per-source merge with fresh / last-known readings
+               TokenAssociation      evidence-based learning of the broadcast token (new)
+               EarbudIdentityPolicy  when a connectable device is the other earbud (new)
+               DiagnosticsSanitizer  pseudonymised export for public sharing (new)
                BudsModel             per-model capabilities (Buds4 Pro = id buds4pro, SM-R640)
                Frame / BudsCommand   FD…DD message framing and settings payloads
   Shared/      App Group snapshot for widgets / Control Center
-  UI/          SwiftUI screens (unchanged except the export source of Copy/Share)
+  UI/          SwiftUI screens (unchanged except Copy/Share export and the new *Share anonymized* row)
 Widgets/       WidgetKit extension (PinnaWidgets)
 Tests/main.swift  precondition-based test executable, run by CI with swiftc
 project.yml    XcodeGen spec  →  Pinna.xcodeproj (generated, git-ignored)
@@ -49,7 +53,8 @@ Config/        Pinna.xcconfig (identity) + optional Local.xcconfig (your team, g
 
 ```
                 ┌─ Samsung advertisement (company 0x0075) ── AdvertisementGate ─┐
-CoreBluetooth ──┤      header must be exactly 42 09 81 02 14 15 03 21 01        ├─ BatteryMerge ─ BatteryLevels ─ UI / widgets
+CoreBluetooth ──┤      header 42 09 81 02 14 15 03 21 01 (verified), or the 06 ├─ BatteryMerge ─ BatteryLevels ─ UI / widgets
+                │      variant + Buds4 Pro colour ID + 39-byte layout (exp.)    │
                 └─ GATT 180F Battery Service on the ONE connected identity ─────┘   (newest change per role wins)
                        role from each instance's 2904 description:
                        0x010D left · 0x010E right · 0x0110 case
@@ -133,41 +138,80 @@ confirm or refute** any advertisement offset. Only captures from your earbuds ca
 - Display name stays `Pinna`, so with upstream Pinna installed there are two icons named
   *Pinna*. Change `INFOPLIST_KEY_CFBundleDisplayName` if that is a problem (UI frozen for now).
 
-## Phase 3 — proposed fixes (evidence-gated)
+## Phase 3 — implemented (session 2)
 
-Nothing below is implemented. Each step names the capture that would justify it.
+Input: the developer's captures on SM-R640, firmware R640XXU0AZD2, Pinna-Custom 1.12.1 with
+diagnostics. The raw captures stay private; only one sanitized frame (synthetic token) is in
+`Tests/main.swift`.
 
-### P1 — Accept the Buds4 Pro header variant (preferred, smallest)
+| Observation (from captures) | Status |
+| --- | --- |
+| 949 Easy Setup advertisements, all rejected as `unverifiedHeaderVariant`; header `42 09 81 02 14 15 06 21 01` | Fact |
+| 941 complete 39-byte frames: 26 status, 27–32 token, 33 case, 34 left (?), 35 right, 36–38 suffix | Layout fact; **left = offset 34 is a strong hypothesis** |
+| Case and right match GATT on the right earbud (`180F#0` `…01 0E 01` = right, `180F#1` `…01 10 01` = case) | Corroborated |
+| `0x65` (101) in a slot = that part unavailable (`45 52 65` right out, `65 50 64` case out) | Observed |
+| Broadcast comes from a separate **non-connectable** peripheral and keeps arriving without the control link (Test 3) | Fact |
+| Only one connectable identity learned; the left earbud alone could not be reached | Fact |
 
-**Needs:** a diagnostics export from Buds4 Pro with at least one `variant 06` advertisement
-whose `unverifiedPreview` matches reality. Real values come from GATT on the connected
-earbud. In the same export, the `batteryValue` events give the authoritative level of the
-connected earbud and of the case.
+### What changed (one commit each)
 
-**Verification:** the preview's `caseLevel` must equal the GATT case value, and one of `a`/`b`
-must equal the connected earbud. Repeat with the *other* earbud connected first: the
-other of `a`/`b` must now match. That proves the layout and the left/right order without
-guessing. Do it once with an earbud out of the case and the lid open, too (expect `FF`).
+1. **`06` decoder** (`36bb527`) — `AdvertisementDecoder.HeaderMatch.buds4ProExperimental`: only
+   variant byte `06` from an explicit allowlist, **and** the model/colour ID at offset 14 must map
+   to Buds4 Pro, **and** the frame must be exactly 39 bytes with the block at 26 validated
+   (status, 6-byte token, 3 levels, strict suffix). No token search for `06`. Other variants stay
+   rejected. `03` path unchanged. Advertising-only (26-byte) `06` frames decode to nothing.
+2. **Battery merge** (`87aab90`) — `BatteryMerge.setRaw`: 0–100 is a level; >100 (`0x65`, `0xFF`)
+   marks **only that role and source** unavailable; never clamped, never copied to another role.
+   Per role/source timestamps; `reading(role)` returns value, source and `isFresh` (observed
+   within 120 s and not marked unavailable since). Newest change wins, so GATT and broadcast
+   complement each other. The UI still shows last-known values like upstream; freshness is
+   published as `BatteryLevels.fresh` but **not displayed yet**.
+3. **Token association** (`52709dd`, controller `13bd5f2`) — the −75 dBm rule is kept for
+   immediate learning. A weaker frame can teach the token only through `TokenAssociation`:
+   (a) its case + one earbud equal the connected earbud's GATT values, or (b) ≥ 8 observations
+   over ≥ 20 s with matching model and mean RSSI ≥ −90 dBm — and in both cases **only one**
+   candidate token in the last 120 s. Two candidates → `ambiguous`, nothing learned. Before a
+   token is learned, a frame of another model than the selected earbuds is rejected
+   (`modelMismatchBeforeTokenLearned`). Decisions are logged as `association` events.
+4. **Identity policy** (`981c301`, controller `32cde5d`) — `EarbudIdentityPolicy`: a same-named
+   connectable device is adopted as the other earbud only with the Samsung data path in its
+   service data (as before) or when iOS lists it as connected to this iPhone with the data path
+   (`retrieveConnectedPeripherals`, checked while the remembered identity does not answer).
+   Anything else is only recorded as `earbudCandidate` in diagnostics. Non-connectable
+   broadcasters never become identities. **Still one GATT control link**; no simultaneous links
+   (no evidence they are needed now that the broadcast carries all three values).
+5. **Sanitized export** (`9fef03a`, UI `d72b8e8`) — *Device → Diagnostics → Log → Share anonymized*:
+   identifiers → `D001…`, names → `Earbuds-N`, tokens → `F0 00 00 00 00 0N`, consistently.
+6. **Display name** *Pinna Custom* (`dba75cc`); build/verify workflows assert it.
 
-**Change:** add `06` to an explicit allowlist of verified header variants in
-`AdvertisementDecoder`. Add the real captured frame(s) to `Tests/main.swift` with their
-expected values. If the length or order differs (F4), extend the decoder's bootstrap rule
-from that capture.
+### Verified by automated tests (`Tests/main.swift`, run by `Verify` on macos-26)
 
-### P2 — Read the other earbud's Battery Service over a second, read-only link
+- `03` frames decode and gate exactly as before (existing fixtures unchanged).
+- Sanitized `06` fixture → case 69, left 80, right 100. `45 52 65` → right unavailable, case and
+  left kept; `65 50 64` → case unavailable; `FF` → unavailable, not clamped; 0 and 100 valid.
+- Rejected: variant bytes `00`/`04`/`05`/`07`/`FF`; `06` with the Buds3 Pro or Buds4 (non-Pro)
+  colour ID; every length below 39 and 40; wrong suffix; a shifted block; 26-byte frames.
+- Gate: other token rejected after learning; weak signal not learned directly; model mismatch
+  before learning rejected (both directions); partial frames accepted for the valid roles.
+- Merge: 101/255 never stored; one role unavailable leaves the others; fresh vs last-known at
+  120 s; GATT/broadcast newest-wins; reconnection clears GATT values only; a new pair starts empty.
+- Association: GATT-corroborated learning, consistent-observation learning, waiting below the
+  thresholds or without model match, ambiguity with two tokens, pruning after 120 s.
+- Identity policy decision matrix; sanitizer consistency (no real identifier, name or token left).
+- Unsigned Xcode build of app and widget; bundle ID, App Group and display name in Info.plists.
 
-**Use if:** P1 is not possible (no advertisement with battery, or one that cannot be decoded),
-and diagnostics show each identity exposes only its own earbud (+ case).
+### Needs physical hardware (not verified)
 
-**Change:** keep the winning control link as today. Hold a second connection to the other
-known identity **only** for `180F` reads/notifications, never writing to it. Merge by `2904`
-role. Needs careful testing: LE Audio stream stability, reconnect races and battery drain.
+1. **Left = offset 34.** Use the **left** earbud as control link and compare its GATT `180F`
+   (`…01 0D 01`) with broadcast offset 34. Until then the left value rests on the hypothesis.
+2. All three values shown; they keep updating with the control link down.
+3. Token association in practice: time to learn at the usual RSSI; no ambiguity at home;
+   other people's buds nearby are not adopted.
+4. Phone-connected adoption of the other earbud (Test 3 scenario).
+5. Reconnection, Forget / choose another pair, widgets and Live Activity with the new values.
+6. Existing settings (ANC, EQ, gestures …) unchanged on Buds4 Pro.
 
-### P3 — Map additional `2904` descriptions
-
-**Use if:** diagnostics show `unmapped 0x…` roles whose values match an earbud or the case.
-
-## How to capture diagnostics (for P1–P3)
+## How to capture diagnostics
 
 1. Build and run this branch on the iPhone ([MAC_SETUP.md](MAC_SETUP.md)).
 2. In iOS Settings → Bluetooth, make sure the Buds4 Pro are connected.
@@ -179,16 +223,17 @@ role. Needs careful testing: LE Audio stream stability, reconnect races and batt
    - B: same, right connected first (*Reconnect* or close/open the case);
    - C: both in ears, playing audio;
    - D: one earbud in the case, one in the ear.
-5. Commit the exports under `docs/captures/` (they contain the earbud name and iOS-local
-   identifiers, nothing else). They are the test fixtures for P1.
+5. Use **Share anonymized** for anything that goes into the repository or an issue. **Never
+   commit unredacted exports**; only reduced, sanitized frames belong in `Tests/main.swift`.
 
 Diagnostics are kept in memory since app launch only. Make an export before closing the app.
 
 ## Constraints kept
 
-- Original interface unchanged. Only the text exported by *Copy*/*Share* grew.
+- Original interface unchanged apart from one *Share anonymized* row in the Log section.
 - No private iOS APIs. CoreBluetooth only, as before.
-- No battery value is shown that did not come from a verified path. The `06` preview is
-  diagnostics-only and is never displayed.
+- No invented values: a broadcast value is shown only from a frame that passes the `06`
+  structure, model, token and range checks; values >100 are unavailable, never clamped.
+  The `06` path is marked experimental until the left offset is confirmed on hardware.
 - MIT license and upstream attribution preserved. Fork-derived ideas keep their credits in
   `CHANGELOG.md`.

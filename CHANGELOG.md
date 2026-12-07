@@ -1,5 +1,21 @@
 # Changelog
 
+## Pinna Custom — unreleased (branch `claude/busy-dijkstra-5pgz4p`)
+
+- **Galaxy Buds4 Pro: battery of both earbuds and the case** from the Samsung broadcast
+  (experimental). Only the exact layout seen on SM-R640 firmware R640XXU0AZD2 is accepted; a
+  part reported as unavailable is left out instead of showing a wrong value.
+- The broadcast key can also be learned at a weaker signal, but only when the connected
+  earbud's own battery readings or many consistent broadcasts single it out; if several
+  earbuds are nearby and it is unclear which are yours, nothing is learned.
+- The other earbud is found when iOS shows it connected to the iPhone. Pinna still keeps one
+  connection.
+- **Share anonymized** under *Device → Diagnostics → Log*: the log with identifiers, names and
+  keys replaced, for public bug reports.
+- The app is called **Pinna Custom** on the home screen.
+
+Fork of Pinna 1.12.1 by ZASAonSK (MIT). Not tested on hardware yet.
+
 ## 1.12.1
 
 - **Forget earbuds really disconnects.** Pinna used to pick up the earbuds connected to the iPhone straight away, so it looked as if nothing happened. Now it stays at *Earbuds are not connected* until you choose earbuds, tap *Reconnect* or restart the app.
