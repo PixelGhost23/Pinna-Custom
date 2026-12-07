@@ -68,6 +68,8 @@ final class BudsController: NSObject, ObservableObject {
     static let volumeService = CBUUID(string: "1844")
     static let volumeState = CBUUID(string: "2B7D")        // [volume 0…255, mute, change counter]
     static let volumeControlPoint = CBUUID(string: "2B7E") // [opcode, change counter, (volume)]
+    /// LE Audio: ASCS, BASS, PACS, CSIS, VCS (diagnostics evidence only).
+    static let leAudioServices: Set<CBUUID> = Set(["184E", "184F", "1850", "1846", "1844"].map { CBUUID(string: $0) })
 
     @Published private(set) var state: LinkState = .searching {
         didSet {
@@ -115,6 +117,8 @@ final class BudsController: NSObject, ObservableObject {
     /// Learns the broadcast token from weak-signal frames when evidence allows (Buds4 Pro broadcaster).
     private var association = TokenAssociation()
     private var lastAssociationNote: String?
+    /// Identities already recorded as "possible other earbud" in diagnostics.
+    private var candidateIdentitiesNoted: Set<UUID> = []
     private var merge = BatteryMerge()
     private var advUpdated: Date?
     private var lowBattery = LowBatteryWatch()
@@ -227,7 +231,7 @@ final class BudsController: NSObject, ObservableObject {
         for key in ["pinna.adv.token", "pinna.peripheral", "pinna.name", "pinna.model"] { UserDefaults.standard.removeObject(forKey: key) }
         deviceName = nil; modelNumber = nil; model = .unknown; firmware = nil; volume = nil
         battery = BatteryLevels(); merge = BatteryMerge(); advUpdated = nil
-        association.reset(); lastAssociationNote = nil
+        association.reset(); lastAssociationNote = nil; candidateIdentitiesNoted = []
         BatteryHistoryStore.shared.clear()  // the history belongs to the forgotten pair
         autoConnect = false
         note("Forgot the earbuds; staying disconnected until earbuds are picked")
@@ -260,7 +264,7 @@ final class BudsController: NSObject, ObservableObject {
         deviceName = name; modelNumber = nil; firmware = nil; model = .unknown
         detectModelByName()
         battery = BatteryLevels(); merge = BatteryMerge(); advUpdated = nil; lowBattery = LowBatteryWatch()
-        association.reset(); lastAssociationNote = nil
+        association.reset(); lastAssociationNote = nil; candidateIdentitiesNoted = []
         BatteryHistoryStore.shared.clear()
         note("New earbuds picked: \(name ?? "?")")
     }
@@ -304,19 +308,24 @@ final class BudsController: NSObject, ObservableObject {
     private func resume() {
         guard central.state == .poweredOn else { return }
         startScan()
-        if peripheral == nil { findConnectedBuds() }
+        if peripheral == nil { findConnectedBuds() } else { adoptPhoneConnectedEarbuds() }
         retryTimer?.invalidate()
         retryTimer = Timer.scheduledTimer(withTimeInterval: 8, repeats: true) { [weak self] _ in
             guard let self = self, self.central.state == .poweredOn,
                   UIApplication.shared.applicationState == .active else { return }
             if self.peripheral == nil {
                 self.findConnectedBuds()
-            } else if let p = self.peripheral, self.restartAfterCancellation == p.identifier, p.state == .disconnected,
+            } else if self.state != .ready {
+                // The remembered earbud may be away while the other one is connected
+                // to the iPhone (Buds4 Pro Test 3): offer it as an alternate.
+                self.adoptPhoneConnectedEarbuds()
+            }
+            if let p = self.peripheral, self.restartAfterCancellation == p.identifier, p.state == .disconnected,
                       let issued = self.connectIssued, Date().timeIntervalSince(issued) > 10 {
                 // The disconnect callback never came: connect without it.
                 self.restartAfterCancellation = nil
                 self.connect(p)
-            } else if self.state == .connecting, self.peripheral?.state != .connected,
+            } else if self.peripheral != nil, self.state == .connecting, self.peripheral?.state != .connected,
                       let issued = self.connectIssued, Date().timeIntervalSince(issued) > 150 {
                 // After Bluetooth is toggled or the case is reopened a pending
                 // connect can go stale; issue a fresh one.
@@ -338,6 +347,44 @@ final class BudsController: NSObject, ObservableObject {
         for s in p.services ?? [] where s.uuid == Self.batteryService {
             for c in s.characteristics ?? [] where c.uuid == Self.batteryLevel { p.readValue(for: c) }
         }
+    }
+
+    /// While the remembered identity does not answer, look at the earbuds iOS has
+    /// connected to the phone with the Samsung data path. One with our name is the
+    /// other earbud (`EarbudIdentityPolicy`): remember it and wait for it next to the
+    /// main attempt. The single control link stays: the first to answer wins.
+    private func adoptPhoneConnectedEarbuds() {
+        guard central.state == .poweredOn, autoConnect, state != .ready, let current = peripheral else { return }
+        for p in central.retrieveConnectedPeripherals(withServices: [Self.dataPathService]) where p.identifier != current.identifier {
+            let known = knownIDs.contains(p.identifier) || p.identifier == knownID
+            if !known {
+                switch EarbudIdentityPolicy.evaluate(name: p.name, ourName: deviceName, isKnown: false, connectable: true,
+                                                     evidence: [.connectedToPhoneWithDataPath]) {
+                case .adopt(let reason):
+                    note("Found the other earbud \(tag(p)) (connected to the iPhone)")
+                    diagnostics.record(.otherEarbudFound, peripheral: p.identifier, name: p.name, detail: reason)
+                    rememberIdentity(p.identifier)
+                case .candidate(let reason):
+                    noteCandidate(p, name: p.name, reason: reason, services: [])
+                    continue
+                case .ignore:
+                    noteCandidate(p, name: p.name, reason: "connected to the iPhone with the Samsung data path, but its name is not ours", services: [])
+                    continue
+                }
+            }
+            guard !alternates.contains(where: { $0.identifier == p.identifier }) else { continue }
+            p.delegate = self
+            alternates.append(p)
+            central.connect(p, options: connectOptions)
+            note("Also waiting for \(tag(p))")
+        }
+    }
+
+    /// Records a possible other earbud once per identity (diagnostics only).
+    private func noteCandidate(_ p: CBPeripheral, name: String?, reason: String, services: [String]) {
+        guard candidateIdentitiesNoted.insert(p.identifier).inserted else { return }
+        diagnostics.record(.earbudCandidate, peripheral: p.identifier, name: name,
+                           detail: reason + (services.isEmpty ? "" : "; services: " + services.sorted().joined(separator: ", ")))
     }
 
     /// iOS reports when the buds connect to the phone (e.g. audio after the
@@ -608,11 +655,23 @@ extension BudsController: CBCentralManagerDelegate {
             // but the same name; the other earbud advertises the Samsung data
             // path in its service data (measured: [8E49] next to [9FD1]).
             let serviceData = (a[CBAdvertisementDataServiceDataKey] as? [CBUUID: Data]) ?? [:]
-            if serviceData[Self.dataPathService] != nil, !knownIDs.contains(p.identifier),
-               let ours = deviceName, name == ours {
+            let advertised = (a[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID]) ?? []
+            var evidence: Set<EarbudIdentityPolicy.Evidence> = []
+            if serviceData[Self.dataPathService] != nil { evidence.insert(.dataPathServiceData) }
+            if !Set(advertised + Array(serviceData.keys)).isDisjoint(with: Self.leAudioServices) { evidence.insert(.leAudioServices) }
+            switch EarbudIdentityPolicy.evaluate(name: name, ourName: deviceName,
+                                                 isKnown: knownIDs.contains(p.identifier) || p.identifier == knownID,
+                                                 connectable: true, evidence: evidence) {
+            case .adopt(let reason):
                 note("Found the other earbud \(tag(p))")
-                diagnostics.record(.otherEarbudFound, peripheral: p.identifier, name: name, bytes: serviceData[Self.dataPathService])
+                diagnostics.record(.otherEarbudFound, peripheral: p.identifier, name: name,
+                                   bytes: serviceData[Self.dataPathService], detail: reason)
                 rememberIdentity(p.identifier)
+            case .candidate(let reason):
+                noteCandidate(p, name: name, reason: reason,
+                              services: advertised.map(\.uuidString) + serviceData.keys.map { "data:" + $0.uuidString })
+            case .ignore:
+                break
             }
             if knownIDs.contains(p.identifier) || p.identifier == knownID {
                 if peripheral == nil {
