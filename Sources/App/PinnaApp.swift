@@ -2,12 +2,17 @@ import SwiftUI
 
 @main
 struct PinnaApp: App {
+    // The same shared instances as before; Auralis adds no second controller or store.
     @StateObject private var controller: BudsController
     @StateObject private var store: SettingsStore
+    @StateObject private var model: AuralisModel
+    @StateObject private var router: AuralisRouter
 
     init() {
         _controller = StateObject(wrappedValue: BudsController.shared)
         _store = StateObject(wrappedValue: SettingsStore.shared)
+        _model = StateObject(wrappedValue: AuralisModel.shared)
+        _router = StateObject(wrappedValue: AuralisRouter.shared)
     }
 
     var body: some Scene {
@@ -15,19 +20,23 @@ struct PinnaApp: App {
             RootView()
                 .environmentObject(controller)
                 .environmentObject(store)
-                .tint(Palette.accent)
+                .environmentObject(model)
+                .environmentObject(router)
+                .tint(AuralisColor.accent)
+                .preferredColorScheme(model.appearance.colorScheme)
         }
     }
 }
 
 struct RootView: View {
+    /// Unchanged key: people who finished onboarding in Pinna don't see it again.
     @AppStorage("pinna.onboarded") private var onboarded = false
 
     var body: some View {
         if onboarded {
-            HomeView()
+            AuralisTabView()
         } else {
-            OnboardingView { withAnimation(Motion.smooth) { onboarded = true } }
+            OnboardingScreen { withAnimation(Motion.smooth) { onboarded = true } }
         }
     }
 }
