@@ -21,8 +21,10 @@ see `LICENSE`, kept unchanged) aimed at **Samsung Galaxy Buds4 Pro (SM-R640)** o
 | Diagnostics + regression tests (Phase 3, part 1) | Implemented on the branch |
 | Battery fix for both earbuds (Phase 3, part 2) | **Implemented** on the branch from the developer's Buds4 Pro captures (experimental `06` decoder) — see [Phase 3 — implemented](#phase-3--implemented-session-2) |
 | Display name | *Pinna Custom* (bundle ID unchanged) |
-| Compiled with Xcode | GitHub Actions `Verify` (macos-26, unsigned) — result per commit in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md). Not yet built/signed on the developer's Mac |
-| Tested on iPhone + Buds4 Pro | **Not yet** with the Phase 3 code. Captures from 1.12.1 + diagnostics were used to build the fixtures |
+| Compiled with Xcode | **Developer-reported:** on the developer's Mac the Swift test binary passed, `xcodegen generate` succeeded and the app built and installed on the iPhone (Phase 3, `66bf8dd`). GitHub Actions `Verify` never got a runner for that commit |
+| Tested on iPhone + Buds4 Pro | **Developer-reported:** the battery compatibility fix works on SM-R640 (Phase 3). Not independently verified: the exact left/right mapping (offset 34 = left), association timing, phone-connected adoption — see below |
+| Recoverable checkpoint | Branch `claude/phase3-checkpoint` @ `66bf8dd` (pushed). Local tag `phase3/hardware-verified` (tag pushes are refused from the cloud session; push it from the Mac) |
+| Phase 4 | Branch `claude/phase4-buds4pro-features` from `66bf8dd` — see [PHASE_4_ROADMAP.md](PHASE_4_ROADMAP.md) |
 
 ## Architecture
 
@@ -201,6 +203,10 @@ diagnostics. The raw captures stay private; only one sanitized frame (synthetic 
 - Unsigned Xcode build of app and widget; bundle ID, App Group and display name in Info.plists.
 
 ### Needs physical hardware (not verified)
+
+Developer report after Phase 3: tests passed on the Mac, the app installed, and *the battery
+compatibility fix works*. That confirms the overall result (more than one earbud plus case
+shown). It does not by itself confirm the items below, which stay open until checked one by one.
 
 1. **Left = offset 34.** Use the **left** earbud as control link and compare its GATT `180F`
    (`…01 0D 01`) with broadcast offset 34. Until then the left value rests on the hypothesis.

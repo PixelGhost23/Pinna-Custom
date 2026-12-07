@@ -115,3 +115,20 @@ Raw captures were **not** committed; the test fixture is sanitized (synthetic to
 2. If the left earbud's GATT matches offset 34 → drop the experimental label (decoder flag only).
 3. Decide whether to show freshness (e.g. dim stale values) — a UI change, needs approval.
 
+## Phase 3 hardware result (developer-reported)
+
+Reported by the developer after pulling `claude/busy-dijkstra-5pgz4p` (`66bf8dd`) to the Mac:
+
+- All Swift protocol, model and advertisement regression tests passed (local `swiftc` run).
+- `xcodegen generate` succeeded; the app compiled and installed on the physical iPhone.
+- **The battery compatibility fix works** on Galaxy Buds4 Pro (SM-R640).
+
+Not covered by this report, still open: the precise left/right mapping (offset 34 = left is a
+hypothesis until the left earbud's GATT is compared), association timing, phone-connected
+adoption, reconnection and widgets. The GitHub Actions `Verify` run for this commit never got a
+macOS runner, so the developer's local run is the only test execution.
+
+Checkpoint: branch `claude/phase3-checkpoint` @ `66bf8dd` (pushed); tag `phase3/hardware-verified`
+created locally (the cloud session cannot push tags). Phase 4 continues on
+`claude/phase4-buds4pro-features`.
+
