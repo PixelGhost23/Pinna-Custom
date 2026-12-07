@@ -132,3 +132,26 @@ Checkpoint: branch `claude/phase3-checkpoint` @ `66bf8dd` (pushed); tag `phase3/
 created locally (the cloud session cannot push tags). Phase 4 continues on
 `claude/phase4-buds4pro-features`.
 
+## 2026-12-07 — Session 3: Phase 4 (Buds4 Pro feature expansion)
+
+Branch `claude/phase4-buds4pro-features` from the checkpoint `66bf8dd`. Not merged.
+
+- **Research.** Sources: the Samsung Buds4 Pro page, GalaxyBudsClient @ `591e724` (Buds4 Pro spec,
+  encoders, tests) and Pinna 1.12.1. Recorded in PROTOCOL_EVIDENCE.md with every ID's source; the
+  conflicts (custom EQ index 6 vs 7, 7- vs 12-byte `0x90`) are left open for the lab.
+  Samsung lists Gaming Mode, head gestures, 360 Audio and voice wake-up as Galaxy-only on iOS.
+- **Safety first.** Every send now goes through `CommandSafety`. Reset, FOTA and debug IDs can't be
+  sent even by the lab.
+- **Implemented as experimental (priorities 1, 2, 4):** siren detect, voice detect timeout,
+  customize ambient. **Blocked (3):** Buds4 Pro pinch/swipe in production, because the 12-byte
+  layout echoes bytes that LE can't read; it's a lab probe instead.
+- **App-native (5–7):** listening profiles, named EQ presets with import/export and A/B, and
+  battery freshness on Home.
+- **Lab.** Results are persisted per model/firmware; writes are kept apart from observations;
+  frames are shown; the export is anonymized.
+- **CI.** No Swift toolchain in the cloud container. The first `Verify` run on this branch found
+  two duplicate top-level names in `Tests/main.swift` (fixed in `077a6ec`); the Protocol
+  sources compiled.
+- **Not done:** any hardware test, any Xcode build by Claude, a visual redesign (only the plan
+  in PHASE_4_ROADMAP.md §4), widget freshness, App Intents for profiles.
+

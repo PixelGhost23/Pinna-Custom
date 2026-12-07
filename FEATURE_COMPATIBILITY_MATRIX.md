@@ -105,3 +105,4 @@ works"; left = offset 34 still unconfirmed).
 | Listening profiles | No | Local storage | Applied with writes only; state unverifiable | **Implemented** (model, store, UI) |
 | Last connected location | No | Core Location | Location permission; background needs "Always" | Roadmap (opt-in) |
 | Improved reconnection | Alternates, state restoration (Phase 3) | CoreBluetooth `bluetooth-central` | iOS decides background scheduling | Roadmap |
+| Compatibility lab | Guided test (results lost on close) | Local storage, Files | Writes only; behaviour judged by ear | **Implemented**: per model + firmware, frames, outcomes, anonymized export ([PHASE_4_ROADMAP.md](PHASE_4_ROADMAP.md) §2) |

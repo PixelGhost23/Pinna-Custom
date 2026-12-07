@@ -24,7 +24,7 @@ see `LICENSE`, kept unchanged) aimed at **Samsung Galaxy Buds4 Pro (SM-R640)** o
 | Compiled with Xcode | **Developer-reported:** on the developer's Mac the Swift test binary passed, `xcodegen generate` succeeded and the app built and installed on the iPhone (Phase 3, `66bf8dd`). GitHub Actions `Verify` never got a runner for that commit |
 | Tested on iPhone + Buds4 Pro | **Developer-reported:** the battery compatibility fix works on SM-R640 (Phase 3). Not independently verified: the exact left/right mapping (offset 34 = left), association timing, phone-connected adoption — see below |
 | Recoverable checkpoint | Branch `claude/phase3-checkpoint` @ `66bf8dd` (pushed). Local tag `phase3/hardware-verified` (tag pushes are refused from the cloud session; push it from the Mac) |
-| Phase 4 | Branch `claude/phase4-buds4pro-features` from `66bf8dd` — see [PHASE_4_ROADMAP.md](PHASE_4_ROADMAP.md) |
+| Phase 4 | **Implemented, not tested on hardware** on `claude/phase4-buds4pro-features` (from `66bf8dd`, not merged) — see [Phase 4](#phase-4--implemented-session-3) and [PHASE_4_ROADMAP.md](PHASE_4_ROADMAP.md) |
 
 ## Architecture
 
@@ -216,6 +216,43 @@ shown). It does not by itself confirm the items below, which stay open until che
 4. Phone-connected adoption of the other earbud (Test 3 scenario).
 5. Reconnection, Forget / choose another pair, widgets and Live Activity with the new values.
 6. Existing settings (ANC, EQ, gestures …) unchanged on Buds4 Pro.
+
+## Phase 4 — implemented (session 3)
+
+Branch `claude/phase4-buds4pro-features`, started from the Phase 3 checkpoint `66bf8dd`. Phase 3
+behaviour is unchanged: the battery decoder, the identity gate and the production Buds4 Pro
+gesture layout (7 bytes) are untouched. Plan, architecture and limits:
+[PHASE_4_ROADMAP.md](PHASE_4_ROADMAP.md). Evidence: [PROTOCOL_EVIDENCE.md](PROTOCOL_EVIDENCE.md).
+Status per feature: [FEATURE_COMPATIBILITY_MATRIX.md](FEATURE_COMPATIBILITY_MATRIX.md).
+
+### What changed (one commit each)
+
+| Commit | Change |
+| --- | --- |
+| `57b81c9` | Records the developer-reported Phase 3 result and the checkpoint |
+| `ab9201e` | PROTOCOL_EVIDENCE.md, FEATURE_COMPATIBILITY_MATRIX.md |
+| `bd54180` | New IDs `0xDE` `0x7B` `0x82` `0xDA` `0xD9` (GalaxyBudsClient evidence); `CommandSafety` allowlist enforced in `BudsController.send` |
+| `e806df4` | Settings UI for siren detect, voice detect timeout, customize ambient on Buds4 Pro, all marked *Experimental*; `BudsSettings` moved to Protocol with optional new fields (old settings still decode); custom EQ resent after the app's own noise switch on Buds4 Pro |
+| `8327aff`, `b821a77` | Named EQ presets (import/export, A/B) and listening profiles: model, store, pages |
+| `8738249` | "Last known" battery values on Home; a timer re-publishes so values age even when the earbuds go silent |
+| `615771e`, `216f3a4` | Compatibility lab: outcomes, frames, notes, per model + firmware, anonymized export, confirmation for risky probes, restore |
+| `077a6ec` | Test-binary fix (duplicate top-level names, found by CI) |
+
+### Verified by automated tests only
+
+Command payloads for every new builder, including the 12-byte layout that matches GalaxyBudsClient's
+Buds4 Pro test. The allowlist refuses reset/FOTA/debug IDs and accepts every builder and lab
+step. Also covered: legacy settings decoding, presets (validation, all-or-nothing import, name
+clashes, A/B), profiles (step order, partial failures), freshness display, lab outcomes, export
+anonymization and per-firmware persistence.
+
+### Needs physical hardware (not verified)
+
+Every Phase 4 protocol feature is experimental: siren detect, voice detect timeout, customize
+ambient, adaptive EQ/volume, ANC strength range, custom preset index 6 vs 7, and the 12-byte
+gestures. Run the lab session in PHASE_4_ROADMAP.md §2. The left/right battery mapping is still
+unverified. Nothing in Phase 4 has been compiled in Xcode by Claude; only the GitHub `Verify`
+workflow has built it.
 
 ## How to capture diagnostics
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## Pinna Custom — Phase 4 (branch `claude/phase4-buds4pro-features`, unreleased)
+
+Not tested on hardware. Items marked *Experimental* are new for Galaxy Buds4 Pro and unconfirmed.
+
+- **Siren detect**, **voice detect timeout** (5/10/15 s) and **customize ambient sound**
+  (left/right, tone) for Galaxy Buds4 Pro – *Experimental*.
+- **Listening profiles:** save noise control and sound settings and apply them in one tap.
+- **EQ presets:** any number of named custom curves, export/import as JSON, and A/B comparison.
+- **Battery:** values the earbuds haven't confirmed in the last 2 minutes are dimmed and labelled
+  *Last known*.
+- **Test earbuds** is now a compatibility lab. It shows the exact bytes of each step, records
+  *write sent* separately from what you heard, keeps notes and results per model and firmware,
+  and exports anonymized results.
+- Only known settings messages can be sent; reset, firmware-update and debug messages are refused.
+- After switching noise control on Buds4 Pro, the app resends the custom EQ curve.
+
 ## Pinna Custom — unreleased (branch `claude/busy-dijkstra-5pgz4p`)
 
 - **Galaxy Buds4 Pro: battery of both earbuds and the case** from the Samsung broadcast
