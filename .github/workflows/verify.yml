@@ -1,0 +1,68 @@
+name: Verify (branches and pull requests)
+# Tests and an unsigned build for development branches. Publishes nothing:
+# releases stay in build.yml, which runs only on main.
+on:
+  push:
+    branches-ignore: [main]
+    paths-ignore: ['**.md', 'LICENSE', 'docs/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test protocol, models, decoder, gate and diagnostics
+        run: |
+          set -euo pipefail
+          swiftc --version
+          swiftc Sources/Protocol/*.swift Sources/App/Localization.swift Tests/main.swift -o /tmp/pinna-tests
+          /tmp/pinna-tests
+      - name: Check translations
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, re, sys
+          def entries(path):
+              return dict(re.findall(r'^"((?:[^"\\]|\\.)*)" = "((?:[^"\\]|\\.)*)";$', open(path, encoding="utf-8").read(), re.M))
+          base = entries("Sources/Resources/en.lproj/Localizable.strings")
+          ok = True
+          for path in sorted(glob.glob("Sources/Resources/*.lproj/Localizable.strings")):
+              if set(entries(path)) != set(base):
+                  ok = False; print(f"::error::{path}: keys differ from English")
+          sys.exit(0 if ok else 1)
+          PY
+      - name: Install XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build unsigned (Debug, device SDK)
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project Pinna.xcodeproj -scheme Pinna -configuration Debug -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee build.log
+          APP=build/Build/Products/Debug-iphoneos/Pinna.app
+          # Identity comes from Config/Pinna.xcconfig and must be fully expanded.
+          plutil -p "$APP/Info.plist" | grep -E 'CFBundleIdentifier|PinnaAppGroup|UIBackgroundModes' || true
+          ID=$(plutil -extract CFBundleIdentifier raw -o - "$APP/Info.plist")
+          GROUP=$(plutil -extract PinnaAppGroup raw -o - "$APP/Info.plist")
+          [ "$ID" = "io.github.pixelghost23.pinnacustom" ]
+          [ "$GROUP" = "group.io.github.pixelghost23.pinnacustom" ]
+          [ "$(plutil -extract PinnaAppGroup raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "$GROUP" ]
+          [ "$(plutil -extract CFBundleIdentifier raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "$ID.widgets" ]
+          plutil -extract UIBackgroundModes json -o - "$APP/Info.plist" | grep -q bluetooth-central
+          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/Info.plist")" = "Pinna" ]
+      - name: Build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-build-log
+          path: build.log
+          if-no-files-found: ignore
