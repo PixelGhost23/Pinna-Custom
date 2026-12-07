@@ -58,7 +58,8 @@ jobs:
           [ "$(plutil -extract PinnaAppGroup raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "$GROUP" ]
           [ "$(plutil -extract CFBundleIdentifier raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "$ID.widgets" ]
           plutil -extract UIBackgroundModes json -o - "$APP/Info.plist" | grep -q bluetooth-central
-          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/Info.plist")" = "Pinna" ]
+          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/Info.plist")" = "Pinna Custom" ]
+          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "Pinna Custom" ]
       - name: Build log
         if: always()
         uses: actions/upload-artifact@v4

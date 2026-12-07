@@ -75,7 +75,7 @@ jobs:
           plutil -p "$PLIST" | grep -E 'UIBackgroundModes|bluetooth-central|NSBluetoothAlwaysUsageDescription|CFBundleDisplayName' || true
           plutil -extract UIBackgroundModes json -o - "$PLIST" | grep -q bluetooth-central
           plutil -extract NSBluetoothAlwaysUsageDescription raw -o - "$PLIST" > /dev/null
-          [ "$(plutil -extract CFBundleDisplayName raw -o - "$PLIST")" = "Pinna" ]
+          [ "$(plutil -extract CFBundleDisplayName raw -o - "$PLIST")" = "Pinna Custom" ]
           rm -rf Payload
           mkdir -p Payload artifact
           cp -R build/Build/Products/Release-iphoneos/Pinna.app Payload/
