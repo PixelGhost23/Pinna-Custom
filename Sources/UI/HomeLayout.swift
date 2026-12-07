@@ -1,8 +1,11 @@
 import SwiftUI
 
-/// Cards the Home screen can show, in the user's order.
+/// Cards the Home screen can show, in the user's order. Raw values are stored in
+/// `pinna.home.cards`; keep them unchanged so saved layouts stay valid.
 enum HomeCard: String, CaseIterable, Identifiable {
     case battery, volume, noise, equalizer, tiles, menu
+    /// Added in Auralis. Older builds skip unknown raw values when they read the layout.
+    case profiles
 
     var id: String { rawValue }
 
@@ -12,32 +15,27 @@ enum HomeCard: String, CaseIterable, Identifiable {
         case .volume: return L("Earbud volume")
         case .noise: return L("Noise control")
         case .equalizer: return L("Equalizer")
-        case .tiles: return L("Quick toggles")
+        case .tiles: return L("Quick tiles")
         case .menu: return L("Settings")
+        case .profiles: return L("Profiles")
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .battery: return "battery.75percent"
-        case .volume: return "speaker.wave.2"
-        case .noise: return "waveform"
-        case .equalizer: return "slider.vertical.3"
-        case .tiles: return "square.grid.2x2"
-        case .menu: return "list.bullet"
-        }
-    }
-
-    /// The settings menu is the only way to the other screens, so it always stays.
+    /// The Phase 4 settings menu card stays in the stored layout for older builds.
     var canHide: Bool { self != .menu }
 
-    static let defaultOrder: [HomeCard] = [.battery, .volume, .noise, .tiles, .menu]
+    static let defaultOrder: [HomeCard] = [.battery, .volume, .noise, .profiles, .tiles, .menu]
+
+    /// The sections Auralis Home shows and Settings › Appearance › Home layout edits.
+    static let auralisSections: [HomeCard] = HomeSectionOrder.sections.compactMap(HomeCard.init(rawValue:))
 }
 
-/// Visible cards and their order, stored locally.
+/// Visible cards and their order, stored locally (`pinna.home.cards`, unchanged format).
 final class HomeLayout: ObservableObject {
     static let shared = HomeLayout()
     private static let key = "pinna.home.cards"
+    /// Set once the Profiles section has been introduced into an existing layout.
+    private static let profilesIntroducedKey = "auralis.home.profilesIntroduced"
 
     @Published var visible: [HomeCard] {
         didSet { UserDefaults.standard.set(visible.map(\.rawValue), forKey: Self.key) }
@@ -46,11 +44,38 @@ final class HomeLayout: ObservableObject {
     var hidden: [HomeCard] { HomeCard.allCases.filter { !visible.contains($0) } }
 
     private init() {
-        let saved = (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).compactMap(HomeCard.init(rawValue:))
-        var cards = saved.isEmpty ? HomeCard.defaultOrder : saved
+        let defaults = UserDefaults.standard
+        var raw = defaults.stringArray(forKey: Self.key) ?? []
+        if !raw.isEmpty, !defaults.bool(forKey: Self.profilesIntroducedKey) {
+            raw = HomeSectionOrder.introducingProfiles(raw)
+        }
+        defaults.set(true, forKey: Self.profilesIntroducedKey)
+        var cards = raw.compactMap(HomeCard.init(rawValue:))
+        if cards.isEmpty { cards = HomeCard.defaultOrder }
         if !cards.contains(.menu) { cards.append(.menu) }
         visible = cards
     }
+
+    // MARK: Auralis sections
+
+    /// Auralis Home sections in the user's order.
+    var sections: [HomeCard] { HomeSectionOrder.visible(visible.map(\.rawValue)).compactMap(HomeCard.init(rawValue:)) }
+    func isShown(_ card: HomeCard) -> Bool { visible.contains(card) }
+
+    func move(_ card: HomeCard, up: Bool) {
+        apply(HomeSectionOrder.move(card.rawValue, up: up, in: visible.map(\.rawValue)))
+    }
+
+    func setShown(_ card: HomeCard, _ on: Bool) {
+        apply(HomeSectionOrder.setVisible(card.rawValue, on, in: visible.map(\.rawValue)))
+    }
+
+    private func apply(_ raw: [String]) {
+        let cards = raw.compactMap(HomeCard.init(rawValue:))
+        if cards != visible { visible = cards }
+    }
+
+    // MARK: Phase 4 API (kept)
 
     func show(_ card: HomeCard) {
         guard !visible.contains(card) else { return }
@@ -63,76 +88,4 @@ final class HomeLayout: ObservableObject {
     }
 
     func reset() { visible = HomeCard.defaultOrder }
-}
-
-struct HomeEditorView: View {
-    @ObservedObject private var layout = HomeLayout.shared
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(layout.visible) { card in
-                        CardRow(card: card)
-                            .deleteDisabled(!card.canHide)
-                    }
-                    .onMove { layout.visible.move(fromOffsets: $0, toOffset: $1) }
-                    .onDelete { offsets in
-                        offsets.map { layout.visible[$0] }.forEach(layout.hide)
-                    }
-                } header: {
-                    Text(L("On Home"))
-                } footer: {
-                    Text(L("Drag to reorder, tap – to hide. Cards for features your earbuds don't have are not shown."))
-                }
-
-                if !layout.hidden.isEmpty {
-                    Section(L("More cards")) {
-                        ForEach(layout.hidden) { card in
-                            Button { withAnimation { layout.show(card) } } label: {
-                                HStack(spacing: 12) {
-                                    Image(systemName: "plus.circle.fill")
-                                        .font(.title3)
-                                        .symbolRenderingMode(.palette)
-                                        .foregroundStyle(.white, .green)
-                                    CardRow(card: card)
-                                }
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.borderless)
-                            .foregroundStyle(.primary)
-                        }
-                    }
-                }
-
-                Section {
-                    Button(L("Reset"), role: .destructive) { withAnimation { layout.reset() } }
-                }
-            }
-            .environment(\.editMode, .constant(.active))
-            .navigationTitle(L("Edit Home"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(L("Done")) { dismiss() }
-                }
-            }
-        }
-    }
-}
-
-private struct CardRow: View {
-    let card: HomeCard
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: card.symbol)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Palette.gradient))
-            Text(card.title)
-        }
-    }
 }
