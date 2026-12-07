@@ -95,7 +95,7 @@ Raw captures were **not** committed; the test fixture is sanitized (synthetic to
 | Check | Result |
 | --- | --- |
 | Swift tests in the session | **Not run** locally (no Swift toolchain; downloads blocked) |
-| GitHub Actions `Verify` on `dba75cc` | Queued when this was written — run [47860517469](https://github.com/PixelGhost23/Pinna-Custom/actions/runs/47860517469); the result is added in a follow-up entry |
+| GitHub Actions `Verify` on `dba75cc` | **Not run** — run [47860517469](https://github.com/PixelGhost23/Pinna-Custom/actions/runs/47860517469) was cancelled twice by GitHub before starting (*job was not acquired by Runner … capacity constraints* on macos-26). No test or build step executed; re-run it from the Actions page |
 | Xcode build on the developer's Mac | Not yet |
 | iPhone + Buds4 Pro with this code | **Not yet** — checklist in PROJECT_HANDOFF.md, *Needs physical hardware* |
 
