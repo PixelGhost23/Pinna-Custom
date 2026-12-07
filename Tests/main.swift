@@ -530,6 +530,58 @@ precondition(frameHex(BudsCommand.customEqualizer([1, -1, 0, 0, 0, 0, 0, 0, 14])
 precondition(BudsCommand.equalizer(6).payload == data("06"))
 precondition(BudsModel.detect(modelNumber: "SM-R630").has(.customEqualizer))
 
+// MARK: - Phase 4: Buds4 Pro commands (GalaxyBudsClient @591e724, PROTOCOL_EVIDENCE.md)
+
+precondition(BudsCommand.sirenDetect(true).id == 0xDE && BudsCommand.sirenDetect(true).payload == data("01"))
+precondition(BudsCommand.sirenDetect(false).payload == data("00"))
+precondition(BudsCommand.voiceDetectTimeout(.seconds5).id == 0x7B && BudsCommand.voiceDetectTimeout(.seconds5).payload == data("00"))
+precondition(BudsCommand.voiceDetectTimeout(.seconds10).payload == data("01"))
+precondition(BudsCommand.voiceDetectTimeout(.seconds15).payload == data("02"))
+precondition(VoiceDetectTimeout.allCases.map(\.seconds) == [5, 10, 15])
+precondition(BudsCommand.customizeAmbient(AmbientCustomization()).id == 0x82)
+precondition(BudsCommand.customizeAmbient(AmbientCustomization()).payload == data("00 01 01 02"))   // GBC-T capture values
+precondition(BudsCommand.customizeAmbient(AmbientCustomization(enabled: true, left: 9, right: -1, tone: 7)).payload == data("01 02 00 04"))
+precondition(BudsCommand.adaptiveEqualizer(true).id == 0xDA && BudsCommand.adaptiveVolume(true).id == 0xD9)
+precondition(BudsCommand.equalizerRaw(7).payload == data("07") && BudsCommand.equalizerRaw(7).id == 0x86)
+// 12-byte Buds4 layout, same case as GalaxyBudsClient's LockTouchpadTests.Encoder_UsesOfficialBuds4Layout.
+var b4Touch = TouchSettings()
+b4Touch.tap = true; b4Touch.doubleTap = false; b4Touch.tripleTap = true; b4Touch.hold = false
+b4Touch.callsDoubleTap = true; b4Touch.callsHold = false; b4Touch.swipe = true
+precondition(BudsCommand.earbudsControl(b4Touch, lighting: 2, quickLaunch: 3).payload == data("00 01 01 00 01 00 01 00 01 01 02 03"))
+precondition(BudsCommand.earbudsControl(TouchSettings(), lighting: 0, quickLaunch: 0).payload.count == 12)
+// Production gestures for Buds4 Pro stay on the 7-byte layout (the 12-byte one is lab only).
+let buds4pro = BudsModel.detect(modelNumber: "SM-R640")
+precondition(buds4pro.id == "buds4pro" && buds4pro.touchLayout == .advanced)
+precondition(BudsCommand.touch(TouchSettings(), layout: buds4pro.touchLayout).payload.count == 7)
+precondition(buds4pro.has(.sirenDetect) && buds4pro.has(.voiceDetectTimeout) && buds4pro.has(.ambientCustomize))
+precondition(buds4pro.isExperimental(.sirenDetect) && !buds4pro.isExperimental(.voiceDetect))
+precondition(buds4pro.refreshesCustomEqualizerAfterNoiseChange && !BudsModel.detect(modelNumber: "SM-R630").refreshesCustomEqualizerAfterNoiseChange)
+// No other model gains the Phase 4 features (Buds3 Pro stays exactly as verified).
+for m in BudsModel.all where m.id != "buds4pro" {
+    precondition(!m.has(.sirenDetect) && !m.has(.voiceDetectTimeout) && !m.has(.ambientCustomize) && m.experimentalFeatures.isEmpty)
+}
+
+// MARK: - Command safety
+
+for id in CommandSafety.forbidden { precondition(!CommandSafety.isAllowed(id)) }
+precondition(CommandSafety.allowed.isDisjoint(with: CommandSafety.forbidden))
+for id: UInt8 in [0x50, 0xB4, 0xBE, 0x15, 0x20, 0x2A, 0xCF, 0x60, 0x61, 0x88, 0x9D, 0x7C, 0x97, 0x64] {
+    precondition(!CommandSafety.isAllowed(id))                       // reset, FOTA, debug, status, fit test, spatial, voice
+}
+// Everything the app and the lab can send is on the allowlist.
+let everyCommand: [BudsCommand] = [
+    .noise(.anc), .ancLevel(1, levels: 5), .ambientLevel(1, levels: 5), .voiceDetect(true), .ancOneEarbud(true, padded: true),
+    .equalizer(1), .customEqualizer([0]), .balance(16), .sidetone(true), .gamingMode(true), .pauseMediaOnRemove(true),
+    .inEarCalls(true), .seamless(true), .neckStretch(true), .edgeVolume(true), .touchHold(left: 2, right: 2),
+    .touchHoldNoiseModes(left: [.anc], right: [.anc]), .find(true), .find(false), .touch(TouchSettings(), layout: .advanced),
+    .sirenDetect(true), .voiceDetectTimeout(.seconds10), .customizeAmbient(AmbientCustomization()),
+    .adaptiveEqualizer(true), .adaptiveVolume(true), .equalizerRaw(7), .earbudsControl(TouchSettings(), lighting: 0, quickLaunch: 0),
+]
+for c in everyCommand { precondition(CommandSafety.isAllowed(c), c.name) }
+for m in BudsModel.all + [.unknown] {
+    for t in FeatureTest.all(for: m) { for step in t.steps { for c in step.commands { precondition(CommandSafety.isAllowed(c), c.name) } } }
+}
+
 // Model detection.
 precondition(BudsModel.detect(modelNumber: "SM-R630").id == "buds3pro")
 precondition(BudsModel.detect(modelNumber: "SM-R530").id == "buds3")

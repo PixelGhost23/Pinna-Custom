@@ -33,6 +33,8 @@ enum Feature: String, CaseIterable, Codable {
     case ancLevel, ambientLevel, voiceDetect, ancOneEarbud, equalizer, balance, sidetone
     case gamingMode, inEarDetection, touchLock, touchHold, findMyBuds, seamless
     case neckStretch, lighting, edgeVolume, customEqualizer
+    // Phase 4 (Buds4 Pro, from GalaxyBudsClient evidence; see PROTOCOL_EVIDENCE.md)
+    case sirenDetect, voiceDetectTimeout, ambientCustomize
 }
 
 /// Layout of LOCK_TOUCHPAD (0x90), which differs per generation.
@@ -126,9 +128,21 @@ struct BudsModel: Equatable, Identifiable {
                   touchLayout: .advanced, paddedAncOneEarbud: false, verified: false, symbol: "earbuds"),
         BudsModel(id: "buds4pro", name: "Galaxy Buds4 Pro", modelNumbers: ["SM-R640"], names: ["Buds4 Pro"],
                   colorIDs: [359, 360, 361], legacyFrame: false, noiseModes: [.off, .anc, .ambient, .adaptive], ancLevels: 0, ambientLevels: 5,
-                  features: [.ambientLevel, .voiceDetect, .equalizer, .customEqualizer, .touchLock, .touchHold, .sidetone, .seamless, .gamingMode, .balance, .ancOneEarbud, .findMyBuds, .inEarDetection],
+                  features: [.ambientLevel, .voiceDetect, .equalizer, .customEqualizer, .touchLock, .touchHold, .sidetone, .seamless, .gamingMode, .balance, .ancOneEarbud, .findMyBuds, .inEarDetection,
+                             .sirenDetect, .voiceDetectTimeout, .ambientCustomize],
                   touchLayout: .advanced, paddedAncOneEarbud: false, verified: false, symbol: "earbuds"),
     ]
+
+    /// Features offered in settings but not yet confirmed by ear on this model: shown with an
+    /// "Experimental" label. Phase 4 additions for Buds4 Pro (FEATURE_COMPATIBILITY_MATRIX.md).
+    var experimentalFeatures: Set<Feature> {
+        id == "buds4pro" ? [.sirenDetect, .voiceDetectTimeout, .ambientCustomize] : []
+    }
+    func isExperimental(_ f: Feature) -> Bool { experimentalFeatures.contains(f) }
+
+    /// GalaxyBudsClient: the Buds4 Pro firmware drops the custom EQ table on every noise-control
+    /// switch, so the curve is sent again after Pinna changes the noise mode (experimental).
+    var refreshesCustomEqualizerAfterNoiseChange: Bool { id == "buds4pro" }
 
     /// Most specific name first ("Buds3 Pro" before "Buds3").
     private static var byNameLength: [BudsModel] {

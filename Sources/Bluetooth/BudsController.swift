@@ -182,6 +182,11 @@ final class BudsController: NSObject, ObservableObject {
             lastError = L("Earbuds are not connected")
             return false
         }
+        // Only known settings messages; never reset, firmware, debug or status IDs (CommandSafety).
+        guard CommandSafety.isAllowed(command) else {
+            note(String(format: "Refused to send message 0x%02X (%@): not an allowed settings message", command.id, command.name))
+            return false
+        }
         let frame = FrameCodec.encode(id: command.id, payload: command.payload, legacy: model.legacyFrame)
         let type: CBCharacteristicWriteType = rx.properties.contains(.write) ? .withResponse : .withoutResponse
         p.writeValue(frame, for: rx, type: type)
