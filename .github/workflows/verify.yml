@@ -24,6 +24,12 @@ jobs:
           swiftc --version
           swiftc Sources/Protocol/*.swift Sources/App/Localization.swift Tests/main.swift -o /tmp/pinna-tests
           /tmp/pinna-tests
+      - name: Test Auralis presentation (navigation, freshness, gating, tokens, saved data, assets)
+        run: |
+          set -euo pipefail
+          swiftc Sources/Protocol/*.swift Sources/App/Localization.swift Sources/Shared/AuralisTokens.swift \
+            Sources/UI/Auralis/Core/*.swift Tests/Auralis/main.swift -o /tmp/auralis-tests
+          /tmp/auralis-tests
       - name: Check translations
         run: |
           set -euo pipefail
@@ -58,8 +64,8 @@ jobs:
           [ "$(plutil -extract PinnaAppGroup raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "$GROUP" ]
           [ "$(plutil -extract CFBundleIdentifier raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "$ID.widgets" ]
           plutil -extract UIBackgroundModes json -o - "$APP/Info.plist" | grep -q bluetooth-central
-          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/Info.plist")" = "Pinna Custom" ]
-          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "Pinna Custom" ]
+          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/Info.plist")" = "Auralis" ]
+          [ "$(plutil -extract CFBundleDisplayName raw -o - "$APP/PlugIns/PinnaWidgets.appex/Info.plist")" = "Auralis" ]
       - name: Build log
         if: always()
         uses: actions/upload-artifact@v4
