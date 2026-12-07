@@ -110,6 +110,139 @@ precondition(AdvertisementDecoder.decode(data("75 00 42 09 81 02 14 15 03 21 02 
 precondition(!AdvertisementDecoder.isBudsFrame(data("4C 00 42 09 81 02 14 15 03 21 01")))
 precondition(!AdvertisementDecoder.isBudsFrame(Data()))
 
+// MARK: - Header variants (Buds4 Pro investigation)
+
+// The Buds3 Pro capture is the verified header.
+precondition(AdvertisementDecoder.headerMatch(frame) == .verified)
+// Reported on Galaxy Buds4 Pro: `42 09 81 02 14 15 06 21 01`. Only the header bytes
+// are from that report; the rest of this frame is the Buds3 Pro capture (synthetic).
+var variantBytes = [UInt8](frame); variantBytes[8] = 0x06
+let variantFrame = Data(variantBytes)
+precondition(AdvertisementDecoder.headerMatch(variantFrame) == .variant(0x06))
+// The unverified header is not decoded for the displayed battery: no invented values.
+precondition(!AdvertisementDecoder.isBudsFrame(variantFrame))
+precondition(AdvertisementDecoder.decode(variantFrame) == nil)
+precondition(AdvertisementDecoder.decode(variantFrame, tokens: [token]) == nil)
+precondition(AdvertisementDecoder.modelColorID(variantFrame) == nil)
+// Diagnostics-only preview applies the Buds3 Pro layout so a capture can be checked.
+let preview = AdvertisementDecoder.unverifiedVariantPreview(variantFrame)!
+precondition(preview.caseLevel == 44 && preview.a == 88 && preview.b == 88)
+precondition(AdvertisementDecoder.unverifiedVariantPreview(frame) == nil)   // verified frames get no preview
+// Any other differing byte is not the variant.
+var otherHeader = [UInt8](frame); otherHeader[5] = 0x00
+precondition(AdvertisementDecoder.headerMatch(Data(otherHeader)) == .otherSamsung)
+var twoDiffs = variantBytes; twoDiffs[10] = 0x02
+precondition(AdvertisementDecoder.headerMatch(Data(twoDiffs)) == .otherSamsung)
+precondition(AdvertisementDecoder.headerMatch(data("75 00 42")) == .otherSamsung)
+precondition(AdvertisementDecoder.headerMatch(data("4C 00 42 09 81 02 14 15 03 21 01")) == .notSamsung)
+precondition(AdvertisementDecoder.headerMatch(Data()) == .notSamsung)
+
+// MARK: - Advertisement gate (same decisions as 1.12.1, with reasons)
+
+func gate(_ d: Data?, selected: Bool = true, learned: Data? = nil, rssi: Int = -50) -> AdvertisementGate.Verdict {
+    AdvertisementGate.evaluate(manufacturer: d, hasSelection: selected, learnedToken: learned, rssi: rssi)
+}
+let otherToken = data("01 02 03 04 05 06")
+// Accepted with the learned token, nothing new to learn.
+var v = gate(frame, learned: token)
+precondition(v.rejection == nil && v.accepted?.a == 88 && v.learnToken == nil)
+// First strong frame teaches the token, exactly at the old -75 dBm threshold.
+v = gate(frame, rssi: -74)
+precondition(v.rejection == nil && v.learnToken == token)
+v = gate(frame, rssi: -75)
+precondition(v.accepted == nil && v.rejection == .weakSignalBeforeTokenLearned && v.decoded?.a == 88)
+// Another pair's block (different token) is refused once a token is learned.
+v = gate(frame, learned: otherToken)
+precondition(v.accepted == nil && v.rejection == .tokenMismatch)
+precondition(gate(frame, selected: false).rejection == .noSelectedEarbuds)
+precondition(gate(nil).rejection == .noManufacturerData)
+precondition(gate(data("4C 00 02 15")).rejection == .notSamsung)
+precondition(gate(Data(otherHeader)).rejection == .otherSamsungHeader)
+precondition(gate(variantFrame, learned: token).rejection == .unverifiedHeaderVariant)
+precondition(gate(variantFrame, learned: token).accepted == nil)
+precondition(gate(advertisingOnly).rejection == .noBatteryBlock)
+var allUnavailable = [UInt8](frame); allUnavailable[33] = 255; allUnavailable[34] = 255; allUnavailable[35] = 255
+precondition(gate(Data(allUnavailable), learned: token).rejection == .noValidBatteryValues)
+// Parity with the 1.12.1 inline logic on every single-byte change of the capture.
+for i in 0..<frame.count {
+    for value: UInt8 in [0x00, 0x06, 0x64, 0xFF] {
+        var m = [UInt8](frame); m[i] = value
+        let d = Data(m)
+        for learned in [nil, token] {
+            for rssi in [-50, -90] {
+                // 1.12.1: guard isBudsFrame, decode, hasBatteryValues; learn if rssi > -75; token check.
+                var legacyToken = learned
+                var legacyAccepted = false
+                if AdvertisementDecoder.isBudsFrame(d),
+                   let dec = AdvertisementDecoder.decode(d, tokens: learned.map { [$0] } ?? []), dec.hasBatteryValues {
+                    if legacyToken == nil, let t = dec.token, rssi > -75 { legacyToken = t }
+                    legacyAccepted = dec.token == nil || dec.token == legacyToken
+                }
+                let g = gate(d, learned: learned, rssi: rssi)
+                precondition((g.accepted != nil) == legacyAccepted, "gate parity at byte \(i) = \(value)")
+                precondition((g.accepted != nil) == (g.rejection == nil))
+            }
+        }
+    }
+}
+
+// MARK: - Bluetooth LE diagnostics
+
+let t1 = Date(timeIntervalSince1970: 1_767_225_600.5)   // 2026-01-01T00:00:00.500Z (exact in binary)
+let budsID = UUID(uuidString: "00000000-0000-0000-0000-0000000000B4")!
+var diag = BLEDiagnostics()
+for n in 0..<3 {
+    diag.recordAdvertisement(peripheral: budsID, name: "Buds4 Pro", rssi: -50 - n, connectable: true, manufacturer: variantFrame,
+                             serviceData: [:], serviceUUIDs: [], verdict: gate(variantFrame, learned: token), learnedToken: token,
+                             now: t1 + Double(n))
+}
+diag.recordAdvertisement(peripheral: budsID, name: "Buds4 Pro", rssi: -50, connectable: true, manufacturer: frame,
+                         serviceData: ["A7A473E9-19C6-491B-AEA6-7EA92B8F043A": data("01 54")], serviceUUIDs: ["184E"],
+                         verdict: gate(frame, learned: token), learnedToken: token, now: t1)
+precondition(diag.advertisements.count == 2)                               // repeats are counted, not stored
+precondition(diag.advertisements[0].count == 3 && diag.advertisements[0].rssi == -52)
+precondition(diag.advertisements[0].lastSeen == t1 + 2 && diag.advertisements[0].firstSeen == t1)
+precondition(diag.advertisements[0].verdict == "unverifiedHeaderVariant" && diag.advertisements[0].header == "variant 06")
+precondition(diag.advertisements[0].decoded == nil && diag.advertisements[0].unverifiedPreview?.a == 88)
+precondition(diag.advertisements[1].verdict == "accepted" && diag.advertisements[1].unverifiedPreview == nil)
+precondition(diag.advertisements[1].decoded?.rawValuesHex == "2C 58 58" && diag.advertisements[1].decoded?.tokenHex == "5A 1E 77 C3 08 00")
+precondition(diag.advertisements[0].manufacturerHex.hasPrefix("75 00 42 09 81 02 14 15 06 21 01"))
+
+// 2904 Presentation Format: uint8, exp 0, unit % (0x27AD), namespace SIG, description.
+let left2904 = BLEDiagnostics.presentationFormat(data("04 00 AD 27 01 0D 01"))!
+precondition(left2904.namespace == 0x01 && left2904.description == BatteryMerge.left)
+precondition(BLEDiagnostics.presentationFormat(data("04 00 AD 27 01 0D")) == nil)
+precondition(BLEDiagnostics.roleName(0x010D) == "left" && BLEDiagnostics.roleName(0x010E) == "right")
+precondition(BLEDiagnostics.roleName(0x0110) == "case" && BLEDiagnostics.roleName(nil) == "unlabelled")
+precondition(BLEDiagnostics.roleName(0x0111) == "unmapped 0x0111")
+
+diag.record(.presentationFormat, peripheral: budsID, name: "Buds4 Pro", instance: "180F#0", role: "left",
+            bytes: data("04 00 AD 27 01 0D 01"), now: t1)
+diag.record(.batteryValue, peripheral: budsID, name: "Buds4 Pro", instance: "180F#0", role: "left",
+            bytes: data("57"), detail: "applied", now: t1)
+let json = diag.json(context: BLEDiagnostics.Context(app: "Pinna test", model: "Galaxy Buds4 Pro", modelNumber: "SM-R640",
+                                                     firmware: nil, learnedTokenHex: "5A 1E 77 C3 08 00",
+                                                     knownIdentities: [budsID.uuidString], currentPeripheral: budsID.uuidString),
+                     now: t1)
+for needle in ["\"format\" : \"pinna-ble-diagnostics/1\"", "\"generatedAt\" : \"2026-01-01T00:00:00.500Z\"",
+               "\"verdict\" : \"unverifiedHeaderVariant\"", "\"unverifiedPreview\"", "\"role\" : \"left\"",
+               "\"hex\" : \"04 00 AD 27 01 0D 01\"", "\"kind\" : \"batteryValue\"", "\"modelNumber\" : \"SM-R640\""] {
+    precondition(json.contains(needle), "diagnostics JSON is missing \(needle)")
+}
+let parsed = try! JSONSerialization.jsonObject(with: Data(json.utf8)) as! [String: Any]
+precondition((parsed["advertisements"] as! [Any]).count == 2 && (parsed["events"] as! [Any]).count == 2)
+
+// Bounded memory: events are a ring, distinct advertisements are capped.
+var bounded = BLEDiagnostics()
+for n in 0..<(BLEDiagnostics.maxEvents + 5) { bounded.record(.batteryValue, peripheral: budsID, name: nil, detail: "\(n)") }
+precondition(bounded.events.count == BLEDiagnostics.maxEvents && bounded.events.first?.detail == "5")
+for n in 0..<(BLEDiagnostics.maxAdvertisements + 2) {
+    var m = [UInt8](frame); m[20] = UInt8(n % 256); m[21] = UInt8(n / 256)
+    bounded.recordAdvertisement(peripheral: budsID, name: nil, rssi: -50, connectable: nil, manufacturer: Data(m),
+                                serviceData: [:], serviceUUIDs: [], verdict: gate(Data(m)), learnedToken: nil)
+}
+precondition(bounded.advertisements.count == BLEDiagnostics.maxAdvertisements && bounded.droppedAdvertisements == 2)
+
 // MARK: - Protocol (Pinna 1.0)
 
 func frameHex(_ d: Data) -> String { hex(d) }

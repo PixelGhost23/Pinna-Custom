@@ -74,6 +74,45 @@ enum AdvertisementDecoder {
         return Array(b[0..<2]) == companyID && Array(b[2..<(2 + easySetupPrefix.count)]) == easySetupPrefix
     }
 
+    /// Index inside `easySetupPrefix` of the byte that differs between the
+    /// verified Buds3 Pro header (`03`) and a header reported on Galaxy Buds4 Pro
+    /// (`06`). Its meaning is unknown.
+    static let headerVariantIndex = 6
+
+    /// How a manufacturer-data blob relates to the verified Easy Setup header.
+    enum HeaderMatch: Equatable {
+        /// Company ID and all nine prefix bytes match (`isBudsFrame`).
+        case verified
+        /// Company ID and the prefix match except at `headerVariantIndex`, whose
+        /// value is carried here. **Unverified:** never decoded for battery.
+        case variant(UInt8)
+        /// Samsung company ID, but not this header.
+        case otherSamsung
+        /// Not Samsung manufacturer data, or too short to tell.
+        case notSamsung
+    }
+
+    static func headerMatch(_ data: Data) -> HeaderMatch {
+        let b = [UInt8](data)
+        guard b.count >= 2, Array(b[0..<2]) == companyID else { return .notSamsung }
+        guard b.count >= 2 + easySetupPrefix.count + 1 else { return .otherSamsung }
+        if isBudsFrame(data) { return .verified }
+        let prefix = Array(b[2..<(2 + easySetupPrefix.count)])
+        let othersMatch = prefix.indices.allSatisfy { $0 == headerVariantIndex || prefix[$0] == easySetupPrefix[$0] }
+        return othersMatch ? .variant(prefix[headerVariantIndex]) : .otherSamsung
+    }
+
+    /// Diagnostics only. Decodes a `.variant` frame *as if* it had the verified
+    /// header, so a capture can be compared with the real battery levels. The
+    /// result must never reach the displayed battery: whether the Buds3 Pro
+    /// layout applies to this header is exactly what is not known yet.
+    static func unverifiedVariantPreview(_ data: Data, tokens: [Data] = []) -> AdvertisedBattery? {
+        guard case .variant = headerMatch(data) else { return nil }
+        var b = [UInt8](data)
+        b[2 + headerVariantIndex] = easySetupPrefix[headerVariantIndex]
+        return decode(Data(b), tokens: tokens)
+    }
+
     /// Token learned from a complete, unmodified 39-byte frame or from a bare
     /// 13-byte scan-response block. Returns nil for advertising-only frames.
     static func learnedToken(from data: Data) -> Data? {
