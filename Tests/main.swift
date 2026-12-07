@@ -319,6 +319,49 @@ precondition(!AdvertisementGate.modelConsistent(b4, "buds3pro") && Advertisement
 // Diagnostics label.
 precondition(BLEDiagnostics.describe(.buds4ProExperimental) == "buds4pro 06 (experimental)")
 
+// MARK: - Battery merge: independent channels, fresh vs last-known
+
+let f0 = Date(timeIntervalSince1970: 1_800_000_000)
+var m4 = BatteryMerge()
+m4.setRaw(.adv, BatteryMerge.caseRole, 0x45, now: f0)
+m4.setRaw(.adv, BatteryMerge.left, 0x50, now: f0)
+m4.setRaw(.adv, BatteryMerge.right, 0x64, now: f0)
+precondition(m4.value(BatteryMerge.caseRole) == 69 && m4.value(BatteryMerge.left) == 80 && m4.value(BatteryMerge.right) == 100)
+precondition(m4.reading(BatteryMerge.left, now: f0 + 60)!.isFresh)
+precondition(m4.reading(BatteryMerge.left, now: f0 + 60)!.source == .adv)
+// Right reported unavailable (0x65): right keeps its last-known value but is no longer fresh; others untouched.
+m4.setRaw(.adv, BatteryMerge.right, 0x65, now: f0 + 10)
+m4.setRaw(.adv, BatteryMerge.left, 0x52, now: f0 + 10)
+m4.setRaw(.adv, BatteryMerge.caseRole, 0x45, now: f0 + 10)
+precondition(m4.value(BatteryMerge.right) == 100 && !m4.reading(BatteryMerge.right, now: f0 + 11)!.isFresh)
+precondition(m4.value(BatteryMerge.left) == 82 && m4.reading(BatteryMerge.left, now: f0 + 11)!.isFresh)
+precondition(m4.reading(BatteryMerge.caseRole, now: f0 + 11)!.changedAt == f0)        // unchanged value keeps its change time
+precondition(m4.reading(BatteryMerge.caseRole, now: f0 + 11)!.observedAt == f0 + 10)  // but counts as observed
+// 101 and 255 are never stored or clamped; nil (absent byte) changes nothing.
+m4.setRaw(.adv, BatteryMerge.left, 101, now: f0 + 12)
+m4.setRaw(.adv, BatteryMerge.left, 255, now: f0 + 12)
+m4.setRaw(.adv, BatteryMerge.left, nil, now: f0 + 12)
+precondition(m4.value(BatteryMerge.left) == 82 && !m4.reading(BatteryMerge.left, now: f0 + 13)!.isFresh)
+// Old readings become last-known after `freshInterval`.
+precondition(!m4.reading(BatteryMerge.caseRole, now: f0 + 10 + BatteryMerge.freshInterval + 1)!.isFresh)
+precondition(m4.reading(BatteryMerge.caseRole, now: f0 + 10 + BatteryMerge.freshInterval + 1)!.value == 69)
+// GATT stays authoritative where it is current, and a broadcast "unavailable" does not make it stale.
+m4.setRaw(.gatt, BatteryMerge.right, 0x64, now: f0 + 20)
+precondition(m4.reading(BatteryMerge.right, now: f0 + 21)!.isFresh && m4.value(BatteryMerge.right) == 100)
+m4.setRaw(.adv, BatteryMerge.right, 0xFF, now: f0 + 22)
+precondition(m4.reading(BatteryMerge.right, now: f0 + 23)!.isFresh && m4.value(BatteryMerge.right) == 100)
+// ...without blocking a newer broadcast change.
+m4.setRaw(.gatt, BatteryMerge.caseRole, 0x45, now: f0 + 30)
+m4.setRaw(.adv, BatteryMerge.caseRole, 0x46, now: f0 + 40)
+precondition(m4.value(BatteryMerge.caseRole) == 70 && m4.reading(BatteryMerge.caseRole, now: f0 + 41)!.source == .adv)
+m4.setRaw(.gatt, BatteryMerge.caseRole, 0x47, now: f0 + 50)
+precondition(m4.value(BatteryMerge.caseRole) == 71 && m4.reading(BatteryMerge.caseRole, now: f0 + 51)!.source == .gatt)
+precondition(m4.value(.gatt, BatteryMerge.caseRole) == 71 && m4.value(.adv, BatteryMerge.caseRole) == 70)
+// Reconnection: GATT values go, broadcast values stay; switching pairs starts empty.
+m4.clear(.gatt)
+precondition(m4.value(.gatt, BatteryMerge.right) == nil && m4.value(BatteryMerge.right) == 100 && m4.value(BatteryMerge.caseRole) == 70)
+precondition(BatteryMerge().reading(BatteryMerge.left) == nil && BatteryMerge().value(BatteryMerge.left) == nil)
+
 // MARK: - Protocol (Pinna 1.0)
 
 func frameHex(_ d: Data) -> String { hex(d) }
