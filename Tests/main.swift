@@ -643,8 +643,8 @@ let result = profile4.apply(for: buds4pro, to: &applied) { c in sentIDs.append(c
 precondition(result.sent == 6 && result.failed == 1)
 precondition(applied.noiseMode == .anc && applied.sirenDetect == nil && applied.equalizer == BudsCommand.customPreset && applied.balance == 14)
 var nothing = BudsSettings()
-let none = profile4.apply(for: buds4pro, to: &nothing) { _ in false }
-precondition(none.sent == 0 && none.failed == 7 && nothing == BudsSettings())
+let noneSent = profile4.apply(for: buds4pro, to: &nothing) { _ in false }
+precondition(noneSent.sent == 0 && noneSent.failed == 7 && nothing == BudsSettings())
 // Fields left nil are untouched; out-of-range presets are not sent.
 precondition(ListeningProfile(name: "Quiet", noiseMode: .anc).steps(for: buds4pro).map(\.command.id) == [0x78])
 precondition(ListeningProfile(name: "Bad", equalizer: 9).steps(for: buds4pro).isEmpty)
@@ -773,9 +773,9 @@ let testReport = coreLab.report(tests: FeatureTest.all(for: core), modelName: co
 precondition(testReport.contains("✅ ANC (anc)") && testReport.contains("❌ Find earbuds (find)") && testReport.contains("▫️ Ambient (ambient)"))
 
 // Compatibility lab: Buds4 Pro probes are experimental, allowlisted and only on Buds4 Pro.
-let b4 = BudsModel.detect(modelNumber: "SM-R640", name: nil)
-precondition(b4.id == "buds4pro")
-let b4Tests = FeatureTest.all(for: b4)
+let b4Model = BudsModel.detect(modelNumber: "SM-R640", name: nil)
+precondition(b4Model.id == "buds4pro")
+let b4Tests = FeatureTest.all(for: b4Model)
 let labKinds: Set<FeatureTest.Kind> = [.sirenDetect, .voiceDetectTimeout, .ambientCustomize, .adaptiveEqualizer, .adaptiveVolume,
                                        .ancStrengthRaw, .customPresetIndex, .gestures12]
 precondition(Set(b4Tests.filter(\.experimental).map(\.kind)) == labKinds)
@@ -795,7 +795,7 @@ precondition(indexSteps.map { $0.commands[1].payload } == [Data([6]), Data([7])]
 // Restore: what the app shows, the Samsung default where documented, nil where unknown.
 let shown = BudsSettings()
 func restore(_ k: FeatureTest.Kind, _ v: BudsSettings = shown) -> [BudsCommand]? {
-    FeatureTest.restoreCommands(k, model: b4, values: v, customBands: [0, 0, 0, 0, 0, 0, 0, 0, 0], holdModes: ([.anc, .ambient], [.anc, .ambient]))
+    FeatureTest.restoreCommands(k, model: b4Model, values: v, customBands: [0, 0, 0, 0, 0, 0, 0, 0, 0], holdModes: ([.anc, .ambient], [.anc, .ambient]))
 }
 precondition(restore(.sirenDetect)!.map(\.payload) == [Data([0])])
 var sirenOn = shown; sirenOn.sirenDetect = true
@@ -804,21 +804,21 @@ precondition(restore(.adaptiveEqualizer) == nil && restore(.adaptiveVolume) == n
 precondition(restore(.voiceDetectTimeout)!.map(\.id) == [BudsCommand.voiceDetect(false).id])
 var timeout = shown; timeout.voiceDetectTimeout = .seconds15
 precondition(restore(.voiceDetectTimeout, timeout)!.last!.payload == Data([2]))
-precondition(restore(.gestures12)!.map(\.id) == [BudsCommand.touch(TouchSettings(), layout: b4.touchLayout).id])
+precondition(restore(.gestures12)!.map(\.id) == [BudsCommand.touch(TouchSettings(), layout: b4Model.touchLayout).id])
 for t in b4Tests { _ = restore(t.kind) }   // every kind is handled
 
 // Lab session: a write is not an observation; a new write clears the old observation.
-var lab = LabSession(key: LabDeviceKey(modelID: b4.id, modelNumber: "SM-R640", firmware: "R640XXU0AYK1"))
+var lab = LabSession(key: LabDeviceKey(modelID: b4Model.id, modelNumber: "SM-R640", firmware: "R640XXU0AYK1"))
 let siren = b4Tests.first { $0.kind == .sirenDetect }!
 precondition(lab.outcome(siren.id) == .notTested && lab.testedCount == 0)
-lab.recordWrite(siren.id, step: "On", commands: siren.steps[0].commands, results: [true], model: b4, now: Date(timeIntervalSince1970: 0))
-precondition(lab.outcome(siren.id) == .writeSent && lab.record(siren.id)!.frames == [LabSession.frameHex(.sirenDetect(true), model: b4)])
-precondition(LabSession.frameHex(.sirenDetect(true), model: b4).hasPrefix("FD ") && LabSession.frameHex(.sirenDetect(true), model: b4).hasSuffix(" DD"))
+lab.recordWrite(siren.id, step: "On", commands: siren.steps[0].commands, results: [true], model: b4Model, now: Date(timeIntervalSince1970: 0))
+precondition(lab.outcome(siren.id) == .writeSent && lab.record(siren.id)!.frames == [LabSession.frameHex(.sirenDetect(true), model: b4Model)])
+precondition(LabSession.frameHex(.sirenDetect(true), model: b4Model).hasPrefix("FD ") && LabSession.frameHex(.sirenDetect(true), model: b4Model).hasSuffix(" DD"))
 lab.observe(siren.id, .partial)
 precondition(lab.outcome(siren.id) == .partial && lab.testedCount == 1)
-lab.recordWrite(siren.id, step: "Off", commands: siren.steps[1].commands, results: [false], model: b4)
+lab.recordWrite(siren.id, step: "Off", commands: siren.steps[1].commands, results: [false], model: b4Model)
 precondition(lab.outcome(siren.id) == .writeFailed && lab.record(siren.id)!.observation == nil)
-lab.recordWrite(siren.id, step: "Off", commands: siren.steps[1].commands, results: [], model: b4)
+lab.recordWrite(siren.id, step: "Off", commands: siren.steps[1].commands, results: [], model: b4Model)
 precondition(lab.outcome(siren.id) == .writeFailed)
 lab.observe(siren.id, .uncertain)
 lab.setNote(siren.id, "  Galaxy Buds4 Pro (A1B2) beeped  ")
@@ -827,7 +827,7 @@ lab.observe("anc", .confirmed); lab.observe("anc", nil)
 precondition(lab.record("anc") == nil)       // nothing left: no empty record
 // Export: model, number and firmware; notes sanitized; experimental marked; JSON parses.
 let san = DiagnosticsSanitizer(identifiers: [], names: ["Galaxy Buds4 Pro (A1B2)"], tokenHexes: [])
-let labReport = lab.report(tests: b4Tests, modelName: b4.name, sanitize: san.apply)
+let labReport = lab.report(tests: b4Tests, modelName: b4Model.name, sanitize: san.apply)
 precondition(labReport.contains("SM-R640 fw R640XXU0AYK1") && labReport.contains("❔ 🧪 Siren detect (sirenDetect)"))
 precondition(labReport.contains("note: Earbuds-1 beeped") && !labReport.contains("A1B2"))
 let labJSON = try! JSONSerialization.jsonObject(with: lab.exportJSON(tests: b4Tests, sanitize: san.apply)) as! [String: Any]
@@ -838,7 +838,7 @@ let labDefaults = UserDefaults(suiteName: "pinna.tests.lab")!
 labDefaults.removePersistentDomain(forName: "pinna.tests.lab")
 lab.save(to: labDefaults)
 precondition(LabSession.load(lab.key, from: labDefaults) == lab)
-precondition(LabSession.load(LabDeviceKey(modelID: b4.id, modelNumber: "SM-R640", firmware: "OTHER"), from: labDefaults).testedCount == 0)
+precondition(LabSession.load(LabDeviceKey(modelID: b4Model.id, modelNumber: "SM-R640", firmware: "OTHER"), from: labDefaults).testedCount == 0)
 precondition(lab.key.storageKey == "pinna.lab.buds4pro.SM-R640.R640XXU0AYK1")
 lab.clear(); lab.save(to: labDefaults)
 precondition(labDefaults.data(forKey: lab.key.storageKey) == nil)
