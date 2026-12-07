@@ -243,3 +243,10 @@
 "Stop" = "Parar";
 "Off + ANC" = "Não + ANC";
 "Off + Ambient" = "Não + ambiente";
+"Experimental settings are new for these earbuds and not yet confirmed. The earbuds don't report their settings, so check by ear." = "As configurações experimentais são novas para estes fones e ainda não foram confirmadas. Os fones não informam suas configurações, então confira ouvindo.";
+"Siren detect" = "Detecção de sirenes";
+"Switches to ambient sound when a siren is detected" = "Muda para som ambiente quando uma sirene é detectada";
+"Voice detect ends after" = "A detecção de voz termina após";
+"Customize ambient sound" = "Personalizar som ambiente";
+"Applies in ambient mode. Changes are sent as you make them." = "Vale no modo ambiente. As alterações são enviadas na hora.";
+"Tone" = "Tom";

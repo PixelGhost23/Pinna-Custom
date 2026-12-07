@@ -1,32 +1,7 @@
 import Foundation
 import Combine
 
-/// Last values *sent* to the buds, per model. The buds never report their
-/// state over BLE, so this is the only state the app can show.
-struct BudsSettings: Codable, Equatable {
-    var noiseMode: NoiseMode?
-    var ancLevel = 2
-    var ambientLevel = 1
-    var voiceDetect = false
-    var ancOneEarbud = false
-    var equalizer = 0
-    /// Custom equalizer curve, 9 bands −10…+10; nil = flat.
-    var customEqualizer: [Int]?
-    var balance = 16
-    var sidetone = false
-    var gamingMode = false
-    var pauseMediaOnRemove = true
-    var inEarCalls = true
-    var seamless = true
-    var neckStretch = false
-    var edgeVolume = false
-    var holdLeft = 2
-    var holdRight = 2
-    /// Noise modes pinch-and-hold switches between; nil = default (ANC, ambient).
-    var holdModesLeft: Set<NoiseMode>?
-    var holdModesRight: Set<NoiseMode>?
-    var touch = TouchSettings()
-}
+// `BudsSettings` (the requested settings) lives in Sources/Protocol/BudsSettings.swift.
 
 final class SettingsStore: ObservableObject {
     @Published private(set) var values = BudsSettings()
@@ -76,11 +51,26 @@ final class SettingsStore: ObservableObject {
 
     func setNoise(_ mode: NoiseMode) {
         apply(.noise(mode)) { $0.noiseMode = mode }
-        if values.noiseMode == mode { WidgetSync.shared.update { $0.noiseMode = mode.rawValue } }
+        if values.noiseMode == mode {
+            WidgetSync.shared.update { $0.noiseMode = mode.rawValue }
+            refreshCustomEqualizerIfNeeded()
+        }
+    }
+    /// Buds4 Pro drops the custom EQ table on a noise-control switch (GalaxyBudsClient), so the
+    /// curve is sent again after Pinna's own switch. Switches made on the earbuds are not
+    /// visible over Bluetooth LE. Experimental (PROTOCOL_EVIDENCE.md).
+    private func refreshCustomEqualizerIfNeeded() {
+        guard model.refreshesCustomEqualizerAfterNoiseChange, model.has(.customEqualizer),
+              values.equalizer == BudsCommand.customPreset, values.customEqualizer != nil else { return }
+        if controller.send(.customEqualizer(customBands)) { controller.send(.equalizer(BudsCommand.customPreset)) }
     }
     func setAncLevel(_ v: Int) { apply(.ancLevel(v, levels: model.ancLevels)) { $0.ancLevel = v } }
     func setAmbientLevel(_ v: Int) { apply(.ambientLevel(v, levels: model.ambientLevels)) { $0.ambientLevel = v } }
     func setVoiceDetect(_ on: Bool) { apply(.voiceDetect(on)) { $0.voiceDetect = on } }
+    func setVoiceDetectTimeout(_ t: VoiceDetectTimeout) { apply(.voiceDetectTimeout(t)) { $0.voiceDetectTimeout = t } }
+    func setSirenDetect(_ on: Bool) { apply(.sirenDetect(on)) { $0.sirenDetect = on } }
+    var ambientCustomization: AmbientCustomization { values.ambientCustomization ?? AmbientCustomization() }
+    func setAmbientCustomization(_ a: AmbientCustomization) { apply(.customizeAmbient(a)) { $0.ambientCustomization = a } }
     func setAncOneEarbud(_ on: Bool) { apply(.ancOneEarbud(on, padded: model.paddedAncOneEarbud)) { $0.ancOneEarbud = on } }
     func setEqualizer(_ v: Int) {
         if v == BudsCommand.customPreset { setCustomEqualizer(customBands); return }

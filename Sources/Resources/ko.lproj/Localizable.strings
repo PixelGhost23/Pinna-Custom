@@ -243,3 +243,10 @@
 "Stop" = "중지";
 "Off + ANC" = "끔 + ANC";
 "Off + Ambient" = "끔 + 주변음";
+"Experimental settings are new for these earbuds and not yet confirmed. The earbuds don't report their settings, so check by ear." = "실험적 설정은 이 이어버드에서 새로 추가되었으며 아직 확인되지 않았습니다. 이어버드는 설정을 알려 주지 않으므로 귀로 확인하세요.";
+"Siren detect" = "사이렌 감지";
+"Switches to ambient sound when a siren is detected" = "사이렌이 감지되면 주변 소리로 전환합니다";
+"Voice detect ends after" = "음성 감지 종료 시간";
+"Customize ambient sound" = "주변 소리 사용자 설정";
+"Applies in ambient mode. Changes are sent as you make them." = "주변 소리 모드에서 적용됩니다. 변경 사항은 바로 전송됩니다.";
+"Tone" = "음색";

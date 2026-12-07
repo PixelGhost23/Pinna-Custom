@@ -302,6 +302,73 @@ private struct HoldModesRow: View {
     }
 }
 
+/// Voice detect timeout (Buds4 Pro, experimental). Shows no selection until one was sent from
+/// the app, because the earbuds' current value cannot be read over Bluetooth LE.
+private struct VoiceDetectTimeoutRow: View {
+    let experimental: Bool
+    @EnvironmentObject private var buds: BudsController
+    @EnvironmentObject private var store: SettingsStore
+
+    var body: some View {
+        HStack {
+            Image(systemName: "timer").foregroundStyle(Palette.accent).frame(width: 26)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L("Voice detect ends after"))
+                if experimental { Text(L("Experimental")).font(.caption).foregroundStyle(.secondary) }
+            }
+            Spacer()
+            Picker(L("Voice detect ends after"), selection: Binding<VoiceDetectTimeout?>(
+                get: { store.values.voiceDetectTimeout },
+                set: { if let t = $0 { store.setVoiceDetectTimeout(t) } })) {
+                if store.values.voiceDetectTimeout == nil { Text("–").tag(VoiceDetectTimeout?.none) }
+                ForEach(VoiceDetectTimeout.allCases) { t in
+                    Text(Duration.seconds(t.seconds).formatted(.units(allowed: [.seconds], width: .abbreviated)))
+                        .tag(VoiceDetectTimeout?.some(t))
+                }
+            }
+            .pickerStyle(.menu)
+            .disabled(!buds.canControl)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+}
+
+/// Customize ambient sound: amplification per earbud and tone (Buds4 Pro, experimental).
+private struct AmbientCustomizationSection: View {
+    let experimental: Bool
+    @EnvironmentObject private var buds: BudsController
+    @EnvironmentObject private var store: SettingsStore
+
+    var body: some View {
+        let a = store.ambientCustomization
+        GlassSection(title: L("Customize ambient sound") + (experimental ? " · " + L("Experimental") : ""),
+                     symbol: "ear.and.waveform",
+                     footer: L("Applies in ambient mode. Changes are sent as you make them.")) {
+            ToggleRow(title: L("Customize ambient sound"), symbol: "slider.horizontal.3", isOn: a.enabled) { on in
+                var n = a; n.enabled = on; store.setAmbientCustomization(n)
+            }
+            if a.enabled {
+                RowDivider()
+                stepper(L("Left"), a.left, AmbientCustomization.maxSide) { var n = a; n.left = $0; store.setAmbientCustomization(n) }
+                RowDivider()
+                stepper(L("Right"), a.right, AmbientCustomization.maxSide) { var n = a; n.right = $0; store.setAmbientCustomization(n) }
+                RowDivider()
+                stepper(L("Tone"), a.tone, AmbientCustomization.maxTone) { var n = a; n.tone = $0; store.setAmbientCustomization(n) }
+            }
+        }
+    }
+
+    private func stepper(_ title: String, _ value: Int, _ max: Int, set: @escaping (Int) -> Void) -> some View {
+        Stepper(value: Binding(get: { value }, set: set), in: 0...max) {
+            HStack { Text(title); Spacer(); Text("\(value) / \(max)").monospacedDigit().foregroundStyle(.secondary) }
+        }
+        .disabled(!buds.canControl)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+}
+
 private struct HoldPicker: View {
     let title: String
     let value: Int
@@ -336,11 +403,22 @@ struct MoreView: View {
     var body: some View {
         let m = buds.model
         SettingsPage(title: L("More features")) {
-            if m.has(.ancOneEarbud) || m.has(.voiceDetect) {
-                GlassSection(title: L("Noise control"), symbol: "waveform") {
+            if m.has(.ancOneEarbud) || m.has(.voiceDetect) || m.has(.sirenDetect) {
+                GlassSection(title: L("Noise control"), symbol: "waveform",
+                             footer: m.experimentalFeatures.isEmpty ? nil : L("Experimental settings are new for these earbuds and not yet confirmed. The earbuds don't report their settings, so check by ear.")) {
                     if m.has(.voiceDetect) {
                         ToggleRow(title: L("Voice detect"), subtitle: L("Switches to ambient sound when you start talking"),
                                   symbol: "waveform.badge.mic", isOn: store.values.voiceDetect) { store.setVoiceDetect($0) }
+                    }
+                    if m.has(.voiceDetect) && m.has(.voiceDetectTimeout) {
+                        RowDivider()
+                        VoiceDetectTimeoutRow(experimental: m.isExperimental(.voiceDetectTimeout))
+                    }
+                    if m.has(.sirenDetect) {
+                        RowDivider()
+                        ToggleRow(title: L("Siren detect") + (m.isExperimental(.sirenDetect) ? " · " + L("Experimental") : ""),
+                                  subtitle: L("Switches to ambient sound when a siren is detected"),
+                                  symbol: "light.beacon.max", isOn: store.values.sirenDetect ?? false) { store.setSirenDetect($0) }
                     }
                     if m.has(.voiceDetect) && m.has(.ancOneEarbud) { RowDivider() }
                     if m.has(.ancOneEarbud) {
@@ -348,6 +426,9 @@ struct MoreView: View {
                                   symbol: "ear", isOn: store.values.ancOneEarbud) { store.setAncOneEarbud($0) }
                     }
                 }
+            }
+            if m.has(.ambientCustomize) {
+                AmbientCustomizationSection(experimental: m.isExperimental(.ambientCustomize))
             }
             if m.has(.inEarDetection) {
                 GlassSection(title: L("In-ear detection"), symbol: "ear.badge.checkmark") {

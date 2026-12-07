@@ -243,3 +243,10 @@
 "Stop" = "停止";
 "Off + ANC" = "オフ + ANC";
 "Off + Ambient" = "オフ + 外部音";
+"Experimental settings are new for these earbuds and not yet confirmed. The earbuds don't report their settings, so check by ear." = "試験的な設定はこのイヤホンでは新しく、まだ確認されていません。イヤホンは設定を返さないため、耳で確認してください。";
+"Siren detect" = "サイレン検知";
+"Switches to ambient sound when a siren is detected" = "サイレンを検知すると外音取り込みに切り替えます";
+"Voice detect ends after" = "音声検知の終了まで";
+"Customize ambient sound" = "外音取り込みのカスタマイズ";
+"Applies in ambient mode. Changes are sent as you make them." = "外音取り込みモードで適用されます。変更はすぐに送信されます。";
+"Tone" = "音色";

@@ -243,3 +243,10 @@
 "Stop" = "Zastaviť";
 "Off + ANC" = "Vyp. + ANC";
 "Off + Ambient" = "Vyp. + okolie";
+"Experimental settings are new for these earbuds and not yet confirmed. The earbuds don't report their settings, so check by ear." = "Experimentálne nastavenia sú pre tieto slúchadlá nové a zatiaľ nepotvrdené. Slúchadlá svoje nastavenia nehlásia, overte to teda počúvaním.";
+"Siren detect" = "Detekcia sirén";
+"Switches to ambient sound when a siren is detected" = "Pri rozpoznaní sirény prepne na okolitý zvuk";
+"Voice detect ends after" = "Detekcia hlasu skončí po";
+"Customize ambient sound" = "Prispôsobiť okolitý zvuk";
+"Applies in ambient mode. Changes are sent as you make them." = "Platí v režime okolitého zvuku. Zmeny sa odosielajú hneď.";
+"Tone" = "Tón";

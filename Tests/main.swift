@@ -561,6 +561,24 @@ for m in BudsModel.all where m.id != "buds4pro" {
     precondition(!m.has(.sirenDetect) && !m.has(.voiceDetectTimeout) && !m.has(.ambientCustomize) && m.experimentalFeatures.isEmpty)
 }
 
+// MARK: - Requested settings: settings saved by 1.12.1 / Phase 3 still decode
+
+let legacySettingsJSON = """
+{"ancLevel":2,"ambientLevel":3,"voiceDetect":true,"ancOneEarbud":false,"equalizer":6,"customEqualizer":[1,2,3,4,5,6,7,8,9],
+ "balance":16,"sidetone":false,"gamingMode":false,"pauseMediaOnRemove":true,"inEarCalls":true,"seamless":true,"neckStretch":false,
+ "edgeVolume":false,"holdLeft":2,"holdRight":3,"touch":{"enabled":true,"tap":true,"doubleTap":false,"tripleTap":true,"hold":true,
+ "callsDoubleTap":true,"callsHold":true,"swipe":true,"lighting":1},"noiseMode":1}
+"""
+let legacySettings = try! JSONDecoder().decode(BudsSettings.self, from: Data(legacySettingsJSON.utf8))
+precondition(legacySettings.ambientLevel == 3 && legacySettings.equalizer == 6 && legacySettings.holdRight == 3 && legacySettings.noiseMode == .anc)
+precondition(legacySettings.sirenDetect == nil && legacySettings.voiceDetectTimeout == nil && legacySettings.ambientCustomization == nil)
+var phase4Settings = legacySettings
+phase4Settings.sirenDetect = true
+phase4Settings.voiceDetectTimeout = .seconds15
+phase4Settings.ambientCustomization = AmbientCustomization(enabled: true, left: 2, right: 0, tone: 3)
+let roundTrip = try! JSONDecoder().decode(BudsSettings.self, from: try! JSONEncoder().encode(phase4Settings))
+precondition(roundTrip == phase4Settings)
+
 // MARK: - Command safety
 
 for id in CommandSafety.forbidden { precondition(!CommandSafety.isAllowed(id)) }

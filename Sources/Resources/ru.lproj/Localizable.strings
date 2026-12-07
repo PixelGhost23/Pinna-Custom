@@ -243,3 +243,10 @@
 "Stop" = "Остановить";
 "Off + ANC" = "Выкл. и ANC";
 "Off + Ambient" = "Выкл. и прозрачность";
+"Experimental settings are new for these earbuds and not yet confirmed. The earbuds don't report their settings, so check by ear." = "Экспериментальные настройки новые для этих наушников и ещё не подтверждены. Наушники не сообщают свои настройки, поэтому проверяйте на слух.";
+"Siren detect" = "Распознавание сирен";
+"Switches to ambient sound when a siren is detected" = "Включает окружающий звук, когда распознана сирена";
+"Voice detect ends after" = "Распознавание голоса завершается через";
+"Customize ambient sound" = "Настроить окружающий звук";
+"Applies in ambient mode. Changes are sent as you make them." = "Действует в режиме окружающего звука. Изменения отправляются сразу.";
+"Tone" = "Тембр";
