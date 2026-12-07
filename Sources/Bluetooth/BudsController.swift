@@ -18,6 +18,9 @@ struct BatteryLevels: Equatable {
     var right: Int?
     var caseLevel: Int?
     var updated: Date?
+    /// Roles (`BatteryMerge.left/right/caseRole`) whose value is fresh; the others
+    /// are last-known values (see `BatteryMerge.Reading.isFresh`). Not shown yet.
+    var fresh: Set<Int> = []
     var isEmpty: Bool { left == nil && right == nil && caseLevel == nil }
 }
 
@@ -109,6 +112,9 @@ final class BudsController: NSObject, ObservableObject {
     private var batteryInstances: [ObjectIdentifier: String] = [:]
     /// Raw Bluetooth LE record exported with the log; never feeds what is displayed.
     private var diagnostics = BLEDiagnostics()
+    /// Learns the broadcast token from weak-signal frames when evidence allows (Buds4 Pro broadcaster).
+    private var association = TokenAssociation()
+    private var lastAssociationNote: String?
     private var merge = BatteryMerge()
     private var advUpdated: Date?
     private var lowBattery = LowBatteryWatch()
@@ -221,6 +227,7 @@ final class BudsController: NSObject, ObservableObject {
         for key in ["pinna.adv.token", "pinna.peripheral", "pinna.name", "pinna.model"] { UserDefaults.standard.removeObject(forKey: key) }
         deviceName = nil; modelNumber = nil; model = .unknown; firmware = nil; volume = nil
         battery = BatteryLevels(); merge = BatteryMerge(); advUpdated = nil
+        association.reset(); lastAssociationNote = nil
         BatteryHistoryStore.shared.clear()  // the history belongs to the forgotten pair
         autoConnect = false
         note("Forgot the earbuds; staying disconnected until earbuds are picked")
@@ -253,6 +260,7 @@ final class BudsController: NSObject, ObservableObject {
         deviceName = name; modelNumber = nil; firmware = nil; model = .unknown
         detectModelByName()
         battery = BatteryLevels(); merge = BatteryMerge(); advUpdated = nil; lowBattery = LowBatteryWatch()
+        association.reset(); lastAssociationNote = nil
         BatteryHistoryStore.shared.clear()
         note("New earbuds picked: \(name ?? "?")")
     }
@@ -465,9 +473,12 @@ final class BudsController: NSObject, ObservableObject {
     }
 
     private func publishBattery() {
+        let now = Date()
+        let roles = [BatteryMerge.left, BatteryMerge.right, BatteryMerge.caseRole]
         let merged = BatteryLevels(left: merge.value(BatteryMerge.left), right: merge.value(BatteryMerge.right),
                                    caseLevel: merge.value(BatteryMerge.caseRole),
-                                   updated: merge.hasGATT ? Date() : advUpdated)
+                                   updated: merge.hasGATT ? now : advUpdated,
+                                   fresh: Set(roles.filter { merge.reading($0, now: now)?.isFresh == true }))
         let changed = (merged.left, merged.right, merged.caseLevel) != (battery.left, battery.right, battery.caseLevel)
         // Same values: refresh the "updated" time at most every 30 s, not on every packet.
         if !changed, let last = battery.updated, let now = merged.updated, now.timeIntervalSince(last) < 30 { return }
@@ -495,7 +506,7 @@ final class BudsController: NSObject, ObservableObject {
         guard hasSelection else { return }
         let budsHeader: Bool
         switch verdict.header {
-        case .verified, .variant: budsHeader = true
+        case .verified, .buds4ProExperimental, .variant: budsHeader = true
         default: budsHeader = false
         }
         let ours = p.identifier == knownID || p.identifier == peripheral?.identifier || knownIDs.contains(p.identifier)
@@ -507,6 +518,38 @@ final class BudsController: NSObject, ObservableObject {
             connectable: (a[CBAdvertisementDataIsConnectable] as? NSNumber)?.boolValue, manufacturer: manufacturer,
             serviceData: Dictionary(uniqueKeysWithValues: serviceData.map { ($0.key.uuidString, $0.value) }),
             serviceUUIDs: services.map(\.uuidString), verdict: verdict, learnedToken: token)
+    }
+
+    private func learnToken(_ t: Data) {
+        token = t
+        UserDefaults.standard.set(t, forKey: "pinna.adv.token")
+        association.reset()
+        note("Learned the battery broadcast key")
+    }
+
+    /// Feeds a weak-signal frame to `TokenAssociation`; returns a token only when
+    /// the evidence singles it out. Notes each new decision (not every packet).
+    private func associate(_ t: Data, _ d: AdvertisedBattery, frame: Data?, rssi: Int) -> Data? {
+        let frameModel = frame.flatMap(AdvertisementDecoder.modelColorID).map { BudsModel.detect(colorID: $0).id }
+        let modelMatches = model != .unknown && frameModel == model.id
+        let gatt = TokenAssociation.GATTLevels(caseLevel: merge.value(.gatt, BatteryMerge.caseRole),
+                                               left: merge.value(.gatt, BatteryMerge.left),
+                                               right: merge.value(.gatt, BatteryMerge.right))
+        let decision = association.observe(token: t, rssi: rssi, modelMatches: modelMatches,
+                                           caseLevel: d.caseLevel, left: d.a, right: d.b, gatt: gatt)
+        let text: String
+        var learned: Data?
+        switch decision {
+        case .learn(let tok, let reason): text = "learn: \(reason)"; learned = tok
+        case .wait(let why): text = "wait: \(why.hasPrefix("consistent observations") ? "collecting consistent observations" : why)"
+        case .ambiguous(let n): text = "ambiguous: \(n) candidate broadcasts, nothing learned"
+        }
+        if text != lastAssociationNote {
+            lastAssociationNote = text
+            diagnostics.record(.association, peripheral: BLEDiagnostics.noPeripheral, name: nil, detail: text)
+            if case .ambiguous = decision { note("Battery broadcast: \(text)") }
+        }
+        return learned
     }
 
     /// Starts, updates or ends the battery Live Activity to match the current state.
@@ -587,17 +630,24 @@ extension BudsController: CBCentralManagerDelegate {
         // With no earbuds chosen (after Forget) any Samsung buds nearby would show their battery.
         // The gate takes the same decision as before 1.12.1-custom and names the reason.
         let hasSelection = knownID != nil || peripheral != nil
-        let verdict = AdvertisementGate.evaluate(manufacturer: manufacturer, hasSelection: hasSelection,
-                                                 learnedToken: token, rssi: rssi.intValue)
+        var verdict = AdvertisementGate.evaluate(manufacturer: manufacturer, hasSelection: hasSelection,
+                                                 learnedToken: token, rssi: rssi.intValue, selectedModelID: model.id)
         recordAdvertisement(p, a, rssi: rssi.intValue, manufacturer: manufacturer, verdict: verdict, hasSelection: hasSelection)
-        guard let decoded = verdict.accepted, let data = manufacturer else { return }
-        if let t = verdict.learnToken {
-            token = t
-            UserDefaults.standard.set(t, forKey: "pinna.adv.token")
+        if verdict.rejection == .weakSignalBeforeTokenLearned, let d = verdict.decoded, let t = d.token,
+           let learned = associate(t, d, frame: manufacturer, rssi: rssi.intValue) {
+            // Evidence-backed association: decide again with the token as if learned.
+            verdict = AdvertisementGate.evaluate(manufacturer: manufacturer, hasSelection: hasSelection,
+                                                 learnedToken: learned, rssi: rssi.intValue, selectedModelID: model.id)
+            if verdict.accepted != nil { learnToken(learned) }
         }
-        merge.set(.adv, BatteryMerge.left, decoded.a)
-        merge.set(.adv, BatteryMerge.right, decoded.b)
-        merge.set(.adv, BatteryMerge.caseRole, decoded.caseLevel)
+        guard let decoded = verdict.accepted, let data = manufacturer else { return }
+        if let t = verdict.learnToken { learnToken(t) }
+        // Raw bytes per role: 0...100 is a level, anything above marks only that role unavailable.
+        let raw = decoded.rawValues.map(Int.init)
+        let now = Date()
+        merge.setRaw(.adv, BatteryMerge.caseRole, raw.count > 0 ? raw[0] : nil, now: now)
+        merge.setRaw(.adv, BatteryMerge.left, raw.count > 1 ? raw[1] : nil, now: now)
+        merge.setRaw(.adv, BatteryMerge.right, raw.count > 2 ? raw[2] : nil, now: now)
         advUpdated = Date()
         if let id = AdvertisementDecoder.modelColorID(data), model == .unknown {
             model = BudsModel.detect(colorID: id)
@@ -743,7 +793,7 @@ extension BudsController: CBPeripheralDelegate {
         let b = [UInt8](data)
         let role = Int(b[5]) | (Int(b[6]) << 8)
         batteryRoles[ObjectIdentifier(c)] = role
-        if let v = c.value?.first { merge.set(.gatt, role, Int(v)) }
+        if let v = c.value?.first { merge.setRaw(.gatt, role, Int(v)) }
         publishBattery()
     }
 
@@ -765,7 +815,7 @@ extension BudsController: CBPeripheralDelegate {
         switch c.uuid {
         case Self.batteryLevel:
             if let role = batteryRoles[ObjectIdentifier(c)], let v = data.first {
-                merge.set(.gatt, role, Int(v))
+                merge.setRaw(.gatt, role, Int(v))
                 publishBattery()
             }
         case Self.modelNumber:
