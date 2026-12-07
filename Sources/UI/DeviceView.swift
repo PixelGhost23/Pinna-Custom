@@ -94,6 +94,13 @@ struct LogExport: Transferable {
     }
 }
 
+/// The same export with identifiers, names and broadcast tokens pseudonymised.
+struct AnonymizedLogExport: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: { (_: AnonymizedLogExport) in BudsController.shared.sanitizedExportText })
+    }
+}
+
 /// Connection status and a shareable log for support.
 struct DiagnosticsView: View {
     @EnvironmentObject private var buds: BudsController
@@ -143,6 +150,12 @@ struct DiagnosticsView: View {
                     Spacer()
                 }
                 .padding(12)
+                RowDivider()
+                ShareLink(item: AnonymizedLogExport(), preview: SharePreview(L("Log"))) {
+                    Label(L("Share anonymized"), systemImage: "eye.slash")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(16)
                 if let url = AppInfo.issueURL(log: buds.logText) {
                     RowDivider()
                     Link(destination: url) {

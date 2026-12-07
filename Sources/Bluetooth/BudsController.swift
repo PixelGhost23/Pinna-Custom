@@ -298,6 +298,17 @@ final class BudsController: NSObject, ObservableObject {
         logText + "\n\n--- Bluetooth LE diagnostics (JSON) ---\n" + diagnosticsJSON
     }
 
+    /// `exportText` with identifiers, earbud names and broadcast tokens replaced by
+    /// consistent pseudonyms (`DiagnosticsSanitizer`), for public sharing.
+    var sanitizedExportText: String {
+        let ids = Array(knownIDs) + [knownID, peripheral?.identifier].compactMap { $0 } + alternates.map(\.identifier)
+        let sanitizer = DiagnosticsSanitizer(diagnostics: diagnostics, identifiers: ids,
+                                             names: [deviceName, peripheral?.name].compactMap { $0 },
+                                             tokenHexes: [token.map { BLEDiagnostics.hex([UInt8]($0)) }].compactMap { $0 })
+        return "SANITIZED EXPORT — identifiers, earbud names and broadcast tokens are consistent pseudonyms "
+            + "(D001…, Earbuds-1, F0 00 00 00 00 01). Other bytes are as received.\n\n" + sanitizer.apply(exportText)
+    }
+
     // MARK: - Internals
 
     private func note(_ text: String) {
