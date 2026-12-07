@@ -362,6 +362,72 @@ m4.clear(.gatt)
 precondition(m4.value(.gatt, BatteryMerge.right) == nil && m4.value(BatteryMerge.right) == 100 && m4.value(BatteryMerge.caseRole) == 70)
 precondition(BatteryMerge().reading(BatteryMerge.left) == nil && BatteryMerge().value(BatteryMerge.left) == nil)
 
+// MARK: - Token association (weak-signal Buds4 Pro broadcaster)
+
+let a0 = Date(timeIntervalSince1970: 1_800_100_000)
+let noGATT = TokenAssociation.GATTLevels()
+let rightAndCase = TokenAssociation.GATTLevels(caseLevel: 69, left: nil, right: 100)
+let learnedByGATT = TokenAssociation.Decision.learn(b4Token, reason: "matches the connected earbud's GATT battery")
+var assoc = TokenAssociation()
+// GATT corroboration (case + right) learns even at -88 dBm.
+precondition(assoc.observe(token: b4Token, rssi: -88, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                           gatt: rightAndCase, now: a0) == learnedByGATT)
+// Case alone, or a mismatching earbud, is not corroboration.
+precondition(!TokenAssociation.corroborates(caseLevel: 69, left: 80, right: 99, gatt: rightAndCase))
+precondition(!TokenAssociation.corroborates(caseLevel: 70, left: 80, right: 100, gatt: rightAndCase))
+precondition(!TokenAssociation.corroborates(caseLevel: 69, left: nil, right: nil, gatt: TokenAssociation.GATTLevels(caseLevel: 69)))
+precondition(TokenAssociation.corroborates(caseLevel: 69, left: 80, right: nil, gatt: TokenAssociation.GATTLevels(caseLevel: 69, left: 80)))
+// Consistency without GATT: one token of the right model, ≥ 8 times over ≥ 20 s.
+assoc = TokenAssociation()
+for i in 0..<7 {
+    if case .learn = assoc.observe(token: b4Token, rssi: -82, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                                   gatt: noGATT, now: a0 + Double(i) * 4) { preconditionFailure("learned too early") }
+}
+if case .learn(let t, _) = assoc.observe(token: b4Token, rssi: -82, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                                         gatt: noGATT, now: a0 + 28) { precondition(t == b4Token) } else { preconditionFailure("not learned") }
+// ...but not when the model is not confirmed, or the signal is too weak on average.
+var unconfirmed = TokenAssociation()
+for i in 0..<12 {
+    if case .learn = unconfirmed.observe(token: b4Token, rssi: -70, modelMatches: false, caseLevel: 69, left: 80, right: 100,
+                                         gatt: noGATT, now: a0 + Double(i) * 4) { preconditionFailure("learned without model") }
+}
+var weak = TokenAssociation()
+for i in 0..<12 {
+    if case .learn = weak.observe(token: b4Token, rssi: -95, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                                  gatt: noGATT, now: a0 + Double(i) * 4) { preconditionFailure("learned at -95 dBm") }
+}
+// Two candidate broadcasts and no GATT evidence: ambiguous, nothing learned.
+var crowded = TokenAssociation()
+_ = crowded.observe(token: otherToken, rssi: -80, modelMatches: true, caseLevel: 50, left: 50, right: 50, gatt: noGATT, now: a0)
+for i in 0..<12 {
+    let d = crowded.observe(token: b4Token, rssi: -80, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                            gatt: noGATT, now: a0 + Double(i) * 4)
+    if case .learn = d { preconditionFailure("learned while ambiguous") }
+    if i == 11 { precondition(d == .ambiguous(2)) }
+}
+// ...GATT singles ours out; the other one is then refused.
+precondition(crowded.observe(token: b4Token, rssi: -80, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                             gatt: rightAndCase, now: a0 + 50) == learnedByGATT)
+precondition(crowded.observe(token: otherToken, rssi: -80, modelMatches: true, caseLevel: 50, left: 50, right: 50,
+                             gatt: rightAndCase, now: a0 + 51) == .wait("another token is corroborated by GATT"))
+// Two corroborated candidates (identical levels): ambiguous.
+var twins = TokenAssociation()
+_ = twins.observe(token: otherToken, rssi: -80, modelMatches: true, caseLevel: 69, left: 80, right: 100, gatt: rightAndCase, now: a0)
+precondition(twins.observe(token: b4Token, rssi: -80, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                           gatt: rightAndCase, now: a0 + 1) == .ambiguous(2))
+// A candidate not seen for longer than the window no longer competes; reset forgets everything.
+var aging = TokenAssociation()
+_ = aging.observe(token: otherToken, rssi: -80, modelMatches: true, caseLevel: 50, left: 50, right: 50, gatt: noGATT, now: a0)
+precondition(aging.observe(token: b4Token, rssi: -80, modelMatches: true, caseLevel: 69, left: 80, right: 100,
+                           gatt: rightAndCase, now: a0 + TokenAssociation.window + 5) == learnedByGATT)
+precondition(aging.candidateCount == 1)
+aging.reset()
+precondition(aging.candidateCount == 0)
+
+// Device switching: a learned token rejects the new pair until the selection is reset.
+precondition(gate4(b4, learned: otherToken, rssi: -50).rejection == .tokenMismatch)
+precondition(gate4(b4, learned: nil, rssi: -50).learnToken == b4Token)
+
 // MARK: - Protocol (Pinna 1.0)
 
 func frameHex(_ d: Data) -> String { hex(d) }
