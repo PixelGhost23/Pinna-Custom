@@ -55,15 +55,15 @@ struct BudsProvider: TimelineProvider {
 // MARK: - Style
 
 enum WStyle {
-    static let indigo = Color(red: 0.20, green: 0.16, blue: 0.62)
-    static let teal = Color(red: 0.05, green: 0.72, blue: 0.70)
-    static let gradient = LinearGradient(colors: [indigo, teal], startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// Auralis tokens (Sources/Shared/AuralisTokens.swift), light and dark.
+    static let accent = AuralisColor.accent
+    static let label = AuralisColor.label
+    static let background = AuralisColor.plate
 
+    /// Low is amber and always paired with the number; colour is never the only signal.
     static func battery(_ level: Int?) -> Color {
-        guard let level else { return .white.opacity(0.4) }
-        if level <= 15 { return .red }
-        if level <= 35 { return .orange }
-        return .green
+        guard let level else { return AuralisColor.tertiaryLabel }
+        return level <= 15 ? AuralisColor.experimental : AuralisColor.accent
     }
 }
 
@@ -72,9 +72,9 @@ extension View {
     @ViewBuilder
     func widgetBackground() -> some View {
         if #available(iOS 17.0, *) {
-            self.containerBackground(for: .widget) { WStyle.gradient }
+            self.containerBackground(for: .widget) { WStyle.background }
         } else {
-            self.background(WStyle.gradient)
+            self.background(WStyle.background)
         }
     }
 }
@@ -89,7 +89,7 @@ struct Ring: View {
     var body: some View {
         VStack(spacing: 4) {
             ZStack {
-                Circle().stroke(.white.opacity(0.2), lineWidth: size * 0.11)
+                Circle().stroke(AuralisColor.rail, lineWidth: size * 0.11)
                 Circle()
                     .trim(from: 0, to: CGFloat(level ?? 0) / 100)
                     .stroke(WStyle.battery(level), style: StrokeStyle(lineWidth: size * 0.11, lineCap: .round))
@@ -101,7 +101,7 @@ struct Ring: View {
             .frame(width: size, height: size)
             Text(label).font(.caption2.weight(.medium)).opacity(0.85).lineLimit(1)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(WStyle.label)
     }
 }
 
@@ -115,9 +115,10 @@ struct ModeButton: View {
             Text(option.mode.title).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
         }
         .frame(maxWidth: .infinity, minHeight: 44)
-        .foregroundStyle(selected ? WStyle.indigo : .white)
+        .foregroundStyle(selected ? AuralisColor.keyOnLabel : AuralisColor.label)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .fill(selected ? Color.white : Color.white.opacity(0.16)))
+            .fill(selected ? AnyShapeStyle(AuralisColor.keyOn) : AnyShapeStyle(AuralisColor.keyRail)))
+        .accessibilityAddTraits(selected ? [.isSelected] : [])
 
         if #available(iOS 17.0, *) {
             Button(intent: WidgetSetNoiseModeIntent(mode: option)) { content }
@@ -135,9 +136,9 @@ private func modeOptions() -> [NoiseModeOption] {
 
 struct EmptyHint: View {
     var body: some View {
-        Text(L("Open Pinna once to connect."))
+        Text(L("Open Auralis once to connect."))
             .font(.caption)
-            .foregroundStyle(.white)
+            .foregroundStyle(WStyle.label)
             .multilineTextAlignment(.center)
     }
 }
@@ -147,7 +148,7 @@ struct EmptyHint: View {
 struct BatteryWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "io.github.zasaonsk.pinna.battery", provider: BudsProvider()) { entry in
-            BatteryWidgetView(entry: entry)
+            BatteryWidgetView(entry: entry).widgetURL(URL(string: "auralis://battery"))
         }
         .configurationDisplayName(L("Battery"))
         .description(L("Battery of your earbuds and the case."))
@@ -174,7 +175,7 @@ struct BatteryWidgetView: View {
             .lockScreenBackground()
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 2) {
-                Label(entry.snapshot.deviceName ?? "Pinna", systemImage: "earbuds").font(.caption.weight(.semibold)).lineLimit(1)
+                Label(entry.snapshot.deviceName ?? "Auralis", systemImage: "earbuds").font(.caption.weight(.semibold)).lineLimit(1)
                 Text("\(L("Left")) \(text(entry.snapshot.left)) · \(L("Right")) \(text(entry.snapshot.right))").font(.caption)
                 (Text("\(L("Case")) \(text(entry.snapshot.caseLevel))") + age).font(.caption).lineLimit(1)
             }
@@ -183,13 +184,13 @@ struct BatteryWidgetView: View {
             VStack(spacing: 10) {
                 HStack {
                     Image(systemName: "earbuds").font(.caption.weight(.bold))
-                    Text(entry.snapshot.deviceName ?? "Pinna").font(.caption.weight(.semibold)).lineLimit(1)
+                    Text(entry.snapshot.deviceName ?? "Auralis").font(.caption.weight(.semibold)).lineLimit(1)
                     Spacer(minLength: 0)
                     if let updated = entry.snapshot.updated {
                         Text(updated, style: .relative).font(.caption2).opacity(0.7).lineLimit(1)
                     }
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(WStyle.label)
                 if entry.hasData {
                     HStack(spacing: 6) {
                         Ring(level: entry.snapshot.left, label: L("L"), size: 38)
@@ -242,7 +243,7 @@ extension View {
 struct NoiseWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "io.github.zasaonsk.pinna.noise", provider: BudsProvider()) { entry in
-            NoiseWidgetView(entry: entry)
+            NoiseWidgetView(entry: entry).widgetURL(URL(string: "auralis://home"))
         }
         .configurationDisplayName(L("Noise control"))
         .description(L("Switch noise control from the Home Screen."))
@@ -261,7 +262,7 @@ struct NoiseWidgetView: View {
                 Text(entry.mode?.title ?? L("Noise control")).font(.subheadline.weight(.semibold)).lineLimit(1)
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(WStyle.label)
             if family == .systemSmall {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
                     ForEach(modeOptions(), id: \.self) { option in
@@ -286,7 +287,7 @@ struct NoiseWidgetView: View {
 struct BudsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "io.github.zasaonsk.pinna.buds", provider: BudsProvider()) { entry in
-            BudsWidgetView(entry: entry)
+            BudsWidgetView(entry: entry).widgetURL(URL(string: "auralis://home"))
         }
         .configurationDisplayName(L("Battery & noise control"))
         .description(L("Battery of your earbuds and the case."))
@@ -302,13 +303,13 @@ struct BudsWidgetView: View {
         VStack(alignment: .leading, spacing: family == .systemLarge ? 16 : 10) {
             HStack(spacing: 6) {
                 Image(systemName: "earbuds").font(.caption.weight(.bold))
-                Text(entry.snapshot.deviceName ?? "Pinna").font(.caption.weight(.semibold)).lineLimit(1)
+                Text(entry.snapshot.deviceName ?? "Auralis").font(.caption.weight(.semibold)).lineLimit(1)
                 Spacer(minLength: 0)
                 if let updated = entry.snapshot.updated {
                     Text(updated, style: .relative).font(.caption2).opacity(0.7)
                 }
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(WStyle.label)
             HStack(spacing: 0) {
                 let size: CGFloat = family == .systemLarge ? 64 : 40
                 Ring(level: entry.snapshot.left, label: L("Left"), size: size).frame(maxWidth: .infinity)
@@ -341,10 +342,10 @@ struct BatteryLiveActivity: Widget {
                 LiveLevel(label: L("Case"), level: context.state.caseLevel)
             }
             .padding(16)
-            .foregroundStyle(.white)
+            .foregroundStyle(WStyle.label)
             .opacity(context.isStale ? 0.55 : 1)
-            .activityBackgroundTint(WStyle.indigo.opacity(0.85))
-            .activitySystemActionForegroundColor(.white)
+            .activityBackgroundTint(AuralisColor.cell)
+            .activitySystemActionForegroundColor(AuralisColor.accent)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { LiveLevel(label: L("L"), level: context.state.left) }
@@ -401,7 +402,7 @@ struct NoiseCancellingControl: ControlWidget {
             ControlWidgetToggle(L("Noise cancelling"), isOn: isOn, action: SetNoiseCancellingIntent()) { on in
                 Label(on ? L("ANC") : L("Ambient"), systemImage: on ? "person.wave.2.fill" : "ear")
             }
-            .tint(WStyle.teal)
+            .tint(WStyle.accent)
         }
         .displayName(LocalizedStringResource(stringLiteral: L("Noise cancelling")))
         .description(LocalizedStringResource(stringLiteral: L("Switches noise cancelling on or off.")))
