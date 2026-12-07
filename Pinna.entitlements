@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.io.github.zasaonsk.pinna</string>
+		<string>$(PINNA_APP_GROUP)</string>
 	</array>
 </dict>
 </plist>

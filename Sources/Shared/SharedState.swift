@@ -24,6 +24,13 @@ enum SharedState {
                 return first
             }
         }
+        // The group this build was configured with (Config/Pinna.xcconfig → Info.plist).
+        for bundle in [Bundle.main, containingApp].compactMap({ $0 }) {
+            if let group = bundle.object(forInfoDictionaryKey: "PinnaAppGroup") as? String,
+               group.hasPrefix("group."), !group.contains("$(") {
+                return group
+            }
+        }
         return defaultGroup
     }
 

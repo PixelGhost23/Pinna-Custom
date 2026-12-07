@@ -7,3 +7,4 @@ build.log
 notes.md
 Pinna-Info.plist
 PinnaWidgets-Info.plist
+Config/Local.xcconfig

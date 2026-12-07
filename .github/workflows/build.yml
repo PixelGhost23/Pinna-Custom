@@ -86,10 +86,14 @@ jobs:
           # Unsigned builds carry no entitlements; embed the App Group with a fake
           # signature so AltStore / SideStore / Feather keep it when they re-sign.
           command -v ldid || brew install ldid
-          ldid -SPinna.entitlements "$APPEX/PinnaWidgets"
-          ldid -SPinna.entitlements Payload/Pinna.app/Pinna
-          ldid -e Payload/Pinna.app/Pinna | grep -q group.io.github.zasaonsk.pinna
-          ldid -e "$APPEX/PinnaWidgets" | grep -q group.io.github.zasaonsk.pinna
+          # Pinna.entitlements names the group as $(PINNA_APP_GROUP) (Config/Pinna.xcconfig); resolve it for ldid.
+          GROUP=$(xcodebuild -project Pinna.xcodeproj -target Pinna -configuration Release -showBuildSettings 2>/dev/null | awk -F' = ' '$1 ~ /^ *PINNA_APP_GROUP$/ {print $2; exit}')
+          test -n "$GROUP"
+          sed "s/\$(PINNA_APP_GROUP)/$GROUP/" Pinna.entitlements > resolved.entitlements
+          ldid -Sresolved.entitlements "$APPEX/PinnaWidgets"
+          ldid -Sresolved.entitlements Payload/Pinna.app/Pinna
+          ldid -e Payload/Pinna.app/Pinna | grep -qF "$GROUP"
+          ldid -e "$APPEX/PinnaWidgets" | grep -qF "$GROUP"
           zip -qry artifact/Pinna.ipa Payload
       - uses: actions/upload-artifact@v4
         with:

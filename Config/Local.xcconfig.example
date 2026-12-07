@@ -1,0 +1,11 @@
+// Copy to Config/Local.xcconfig (git-ignored) and fill in. Survives `xcodegen generate`.
+
+// Your 10-character Team ID: Xcode → Settings → Accounts → (team) or developer.apple.com → Membership.
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_STYLE = Automatic
+
+// Optional: if the bundle ID is already taken in your account, pick another one.
+// PINNA_BUNDLE_ID = io.github.yourname.pinnacustom
+
+// Optional fallback if signing fails because your team cannot use App Groups:
+// PINNA_ENTITLEMENTS =

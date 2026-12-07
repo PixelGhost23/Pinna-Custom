@@ -1,0 +1,12 @@
+// Identity of this experimental build (Pinna-Custom, Galaxy Buds4 Pro work).
+// A separate bundle ID lets it sit next to upstream Pinna on the same iPhone.
+// The App Group must belong to *your* Apple team: App Group IDs are globally
+// unique, and upstream's (group.io.github.zasaonsk.pinna) is registered to its author.
+PINNA_BUNDLE_ID = io.github.pixelghost23.pinnacustom
+PINNA_APP_GROUP = group.$(PINNA_BUNDLE_ID)
+// Entitlements file used for signing. Set it empty in Local.xcconfig only if
+// your team cannot use App Groups (widgets then show no data; the app works).
+PINNA_ENTITLEMENTS = Pinna.entitlements
+
+// Machine-specific settings (DEVELOPMENT_TEAM, overrides). Git-ignored; optional.
+#include? "Local.xcconfig"

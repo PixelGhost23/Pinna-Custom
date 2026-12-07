@@ -3,6 +3,10 @@ options:
   developmentLanguage: en
   deploymentTarget:
     iOS: "16.0"
+# Bundle ID, App Group and signing team live in Config/Pinna.xcconfig (+ optional Local.xcconfig).
+configFiles:
+  Debug: Config/Pinna.xcconfig
+  Release: Config/Pinna.xcconfig
 settings:
   base:
     MARKETING_VERSION: "1.12.1"
@@ -24,12 +28,14 @@ targets:
         # Keep the Bluetooth link to the earbuds while the app is closed, so
         # controls are ready as soon as it is opened.
         UIBackgroundModes: [bluetooth-central]
+        # Read by SharedState to find the App Group (after AltStore's ALTAppGroups).
+        PinnaAppGroup: $(PINNA_APP_GROUP)
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.zasaonsk.pinna
+        PRODUCT_BUNDLE_IDENTIFIER: $(PINNA_BUNDLE_ID)
         PRODUCT_NAME: Pinna
         GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_ENTITLEMENTS: Pinna.entitlements
+        CODE_SIGN_ENTITLEMENTS: $(PINNA_ENTITLEMENTS)
         INFOPLIST_KEY_CFBundleDisplayName: Pinna
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -53,13 +59,14 @@ targets:
       path: PinnaWidgets-Info.plist
       properties:
         CFBundleDisplayName: Pinna
+        PinnaAppGroup: $(PINNA_APP_GROUP)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.zasaonsk.pinna.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: $(PINNA_BUNDLE_ID).widgets
         PRODUCT_NAME: PinnaWidgets
         GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_ENTITLEMENTS: Pinna.entitlements
+        CODE_SIGN_ENTITLEMENTS: $(PINNA_ENTITLEMENTS)
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET_EXTENSION"
         APPLICATION_EXTENSION_API_ONLY: YES
