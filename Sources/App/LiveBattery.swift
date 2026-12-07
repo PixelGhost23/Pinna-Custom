@@ -22,7 +22,7 @@ enum LiveBattery {
             let content = ActivityContent(state: state, staleDate: connected ? nil : Date())
             if running.isEmpty {
                 guard connected, appActive, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-                _ = try? Activity.request(attributes: BatteryActivityAttributes(deviceName: name ?? "Pinna"), content: content)
+                _ = try? Activity.request(attributes: BatteryActivityAttributes(deviceName: name ?? "Auralis"), content: content)
             } else {
                 for activity in running where activity.content.state != state || (activity.content.staleDate == nil) != connected {
                     await activity.update(content)

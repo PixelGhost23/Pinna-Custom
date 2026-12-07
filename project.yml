@@ -30,19 +30,23 @@ targets:
         UIBackgroundModes: [bluetooth-central]
         # Read by SharedState to find the App Group (after AltStore's ALTAppGroups).
         PinnaAppGroup: $(PINNA_APP_GROUP)
+        # auralis://<tab>/<screen> deep links (widgets, Shortcuts). New in Auralis; no earlier scheme existed.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PINNA_BUNDLE_ID)
+            CFBundleURLSchemes: [auralis]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(PINNA_BUNDLE_ID)
         PRODUCT_NAME: Pinna
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_ENTITLEMENTS: $(PINNA_ENTITLEMENTS)
-        INFOPLIST_KEY_CFBundleDisplayName: Pinna Custom
+        INFOPLIST_KEY_CFBundleDisplayName: Auralis
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
-        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Pinna connects to your Galaxy Buds over Bluetooth to control them and show their battery and volume.
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Auralis connects to your Galaxy Buds over Bluetooth to control them and show their battery and volume.
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
   # Home Screen / Lock Screen widgets and Control Center controls (iOS 18).
@@ -58,7 +62,7 @@ targets:
     info:
       path: PinnaWidgets-Info.plist
       properties:
-        CFBundleDisplayName: Pinna Custom
+        CFBundleDisplayName: Auralis
         PinnaAppGroup: $(PINNA_APP_GROUP)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
